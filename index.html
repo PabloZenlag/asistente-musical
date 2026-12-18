@@ -3,6 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>html.lock body>*:not(#gate){display:none!important}#gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#1c0a13;font-family:Archivo,system-ui,sans-serif;color:#f6e9e0}#gate form{display:flex;flex-direction:column;gap:12px;width:min(320px,86vw);text-align:center}#gate h1{margin:0 0 4px;font-size:24px}#gate input{font:inherit;font-size:18px;padding:12px 14px;border-radius:10px;border:1px solid #5a3346;background:#2a1220;color:inherit;text-align:center}#gate button{font:inherit;font-size:17px;font-weight:700;padding:12px;border:0;border-radius:10px;background:#ff6b4a;color:#1c0a13;cursor:pointer}#gate p{margin:0;min-height:1.2em;color:#ffb199;font-size:14px}</style>
+<script>
+// Pantalla de clave: solo en el enlace de GitHub Pages (no en el programa de Windows ni en Claude).
+// Oculta la app a visitas casuales; no es seguridad real, el código es público.
+(function(){
+  var H='2950c84e1e226d442faf48478223b85818dc3438911477d4d2167ab48252277e';
+  if(!/\.github\.io$/.test(location.hostname))return;
+  if(localStorage.getItem('am-clave')===H)return;
+  document.documentElement.classList.add('lock');
+  function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('asistente-musical:'+t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+  document.addEventListener('DOMContentLoaded',function(){
+    var g=document.createElement('div');g.id='gate';
+    g.innerHTML='<form><h1>Asistente Musical</h1><input type="password" autocomplete="current-password" placeholder="Clave" aria-label="Clave" autofocus><button>Entrar</button><p></p></form>';
+    document.body.appendChild(g);
+    var f=g.querySelector('form'),i=g.querySelector('input'),m=g.querySelector('p');
+    f.onsubmit=function(e){e.preventDefault();sha(i.value.trim()).then(function(h){
+      if(h===H){localStorage.setItem('am-clave',H);g.remove();document.documentElement.classList.remove('lock')}
+      else{m.textContent='Clave incorrecta';i.select()}})};
+  });
+})();
+</script>
 <title>Asistente Musical</title>
 <meta name="claude:search" content="Asistente Musical para componer y tocar jazz, soul, funk, R&B, blues y música latina. Conectas un teclado MIDI, eliges una de decenas de progresiones armónicas y cada tecla que tocas suena con el acorde correcto, como un autotune de acordes; graba en MIDI con piano roll, exporta archivos .mid y envía notas a un VST. Tema oscuro de estudio con teclado de piano.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
