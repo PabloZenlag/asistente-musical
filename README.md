@@ -6,15 +6,17 @@ Versión 2.4.
 
 ## Qué hace
 
-- **Track:** una sola pista, estilo playlist, con la estructura de la canción. Cada parte es un bloque (B1, B2, C1…); lo tocas para escribir sus acordes y lo mantienes apretado para arrastrarlo. Los acordes quedan alineados en el tiempo, abajo de cada bloque, y el piano fijo al pie acompaña lo que suena.
+- **Pantalla tipo estudio, pensada en vertical** (celular y tablet), en el orden de trabajo de un DAW:
+  1. **Barra de transporte:** PAT / CANCIÓN, ▶, ■, contador de compás, tempo, tonalidad, género, MIDI y pantalla completa.
+  2. **Playlist:** una pista con las partes de la canción (B1, B2, C1…) y sus acordes alineados en el tiempo. Toca una parte para editarla; mantenla apretada y arrástrala para cambiar el orden.
+  3. **Ventanas:** Patrón (acordes de la parte, siguiente acorde sugerido y escala para la mano derecha), Mezclador (sonidos, volúmenes, ritmo y banda), Navegador (biblioteca de progresiones y círculo armónico) y Ajustes.
+  4. **Piano al pie** que sigue los acordes de lo que suena.
 - **Modo kiosko:** pantalla completa, vertical en celular y tablet. Se puede desactivar en Ajustes.
-- **Componer por partes:** B1 (verso), B2, C1 (coro), C2, S1 (solo), P1 (puente), F1 (final), más intro y pre-coro. Cada parte tiene su progresión, y el mapa define en qué orden suena la canción.
-- **Hoja de acordes** con compases numerados, `%` para repetir y doble barra al final.
+- **Partes de la canción:** B1 (verso), B2, C1 (coro), C2, S1 (solo), P1 (puente), F1 (final), más intro y pre-coro. Cada parte tiene su progresión, y el mapa define en qué orden suena la canción.
 - **Asesor:**
   - Para la mano izquierda, el siguiente acorde en cuatro niveles: Estándar, Atrevido, Experimental y Fusión.
   - Para la mano derecha, la escala recomendada, las notas guía (3ª y 7ª) y las tensiones.
 - **Teclado MIDI,** corrección de latencia y salida MIDI hacia un VST (con loopMIDI).
-- **Grabación MIDI con piano roll.** Al exportar, cada mano va en su propia pista.
 
 ## Archivos
 
