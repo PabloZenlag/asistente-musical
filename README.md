@@ -9,8 +9,10 @@ Versión 2.4.
 - **Pantalla tipo estudio, pensada en vertical** (celular y tablet), en el orden de trabajo de un DAW:
   1. **Barra de transporte:** PAT / CANCIÓN, ▶, ■, contador de compás, tempo, tonalidad, género, MIDI y pantalla completa.
   2. **Playlist:** una pista con las partes de la canción (B1, B2, C1…) y sus acordes alineados en el tiempo. Toca una parte para editarla; mantenla apretada y arrástrala para cambiar el orden.
-  3. **Ventanas:** Patrón (acordes de la parte, siguiente acorde sugerido y escala para la mano derecha), Mezclador (sonidos, volúmenes, ritmo y banda), Navegador (biblioteca de progresiones y círculo armónico) y Ajustes.
+  3. **Ventanas:** Patrón (acordes de la parte, siguiente acorde sugerido y escala para la mano derecha), Ritmo (cuadrícula de pasos para programar la batería), Mezclador (sonidos, volúmenes, ritmo y banda), Navegador (biblioteca de progresiones y círculo armónico) y Ajustes.
   4. **Piano al pie** que sigue los acordes de lo que suena.
+- **Ritmo:** cuadrícula de 16 o 32 pasos (bombo, caja, aro, hi-hat, ride, shaker, cencerro, clave, quinto y tumba), con golpes fuertes y suaves y swing. Se puede copiar el ritmo del estilo y modificarlo; cuando "Mi ritmo" está encendido, la banda lo toca en toda la canción. Se guarda con el proyecto.
+- **✦ Claude:** una ventanita para pedir ideas (acordes por parte, mano derecha, arreglo, ritmos). Claude ve la canción y lo que propone se aplica con un toque: el ritmo, los acordes de una parte o el tempo. Necesita una clave de la API de Anthropic (console.anthropic.com, se paga por uso); la clave queda guardada solo en el equipo donde se pega.
 - **Proyectos:** botones Nuevo, Abrir y Guardar. Guarda en un archivo propio (`.amus`): en el computador eliges dónde (por ejemplo el Escritorio); en el celular queda en Descargas. También sirve Ctrl+S.
 - **Modo kiosko:** pantalla completa, vertical en celular y tablet. Se puede desactivar en Ajustes.
 - **Partes de la canción:** B1 (verso), B2, C1 (coro), C2, S1 (solo), P1 (puente), F1 (final), más intro y pre-coro. Cada parte tiene su progresión, y el mapa define en qué orden suena la canción.
