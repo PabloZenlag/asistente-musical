@@ -72,6 +72,11 @@ html.land .wins #aiFab b{font-size:14px}
 .pmenu .pmk button[aria-pressed=true]{background:var(--c);color:#1c0a13;font-weight:800}
 .pmenu .pmdel{color:#ff9a8a}
 .tehd .tpm{font-weight:800;padding:0 12px}
+
+/* tecla apretada: verde fuerte, distinto del acorde (amarillo), el bajo (turquesa) y la escala (rosado) */
+#kb .wk.on{background:#1fd655!important;border-color:#0b7a2c;color:#04310f;font-weight:800;box-shadow:inset 0 -6px 0 #0b8f34,0 0 0 2px #0b7a2c;transform:translateY(2px)}
+#kb .bk.on{background:#14b847!important;border-color:#e9ffe9;box-shadow:inset 0 -5px 0 #087a2a,0 0 0 2px #d6ffe0;transform:translateY(2px)}
+#kb .wk.on.sc::after,#kb .bk.on.sc::after{background:#fff}
 </style>
 <script>
 // Pantalla de clave: solo en el enlace de GitHub Pages (no en el programa de Windows ni en Claude).
@@ -983,7 +988,7 @@ html.land .lcd.pos{display:none}
 
 <section class="wrap kbw">
  <div id="kb"></div>
- <p class="foot">Teclado del computador: <kbd>A W S E D F T G Y H U J K</kbd> tocan notas, <kbd>Z</kbd>/<kbd>X</kbd> cambian de octava, <kbd>Espacio</kbd> toca/para. Amarillo: el acorde · turquesa: el bajo · puntos rosados: la escala elegida · la línea roja divide las dos manos.</p>
+ <p class="foot">Teclado del computador: <kbd>A W S E D F T G Y H U J K</kbd> tocan notas, <kbd>Z</kbd>/<kbd>X</kbd> cambian de octava, <kbd>Espacio</kbd> toca/para. Verde: la tecla que estás tocando · amarillo: el acorde · turquesa: el bajo · puntos rosados: la escala elegida · la línea roja divide las dos manos.</p>
 </section>
 <div class="fmenu pmenu" id="pmenu" role="menu" hidden></div>
 <div id="toast" role="status"></div>
