@@ -317,6 +317,9 @@ body.trk #toast{bottom:calc(clamp(96px,17vh,170px) + 28px + env(safe-area-inset-
  #tsty{max-width:112px}
  .tchord .nm{font-size:28px}
 }
+/* Componer y Grabar ya no se muestran: Track las reemplaza */
+#t-comp,#t-rec,#rec{display:none!important}
+body.snd .songbar{display:none}
 /* ===== Tablets y celulares ===== */
 .kbw{overflow-x:auto;overscroll-behavior-x:contain}nav.tabs .sm{display:none}
 @media(max-width:1180px){
@@ -403,10 +406,8 @@ body.trk #toast{bottom:calc(clamp(96px,17vh,170px) + 28px + env(safe-area-inset-
 
 <nav class="tabs" aria-label="Secciones"><div class="wrap" role="tablist">
  <button role="tab" data-t="trk">Track</button>
- <button role="tab" data-t="comp">Componer</button>
- <button role="tab" data-t="rec">Grabar<span class="lg"> (piano roll)</span></button>
  <button role="tab" data-t="prog"><span class="lg">Biblioteca de p</span><span class="sm">P</span>rogresiones</button>
- <button role="tab" data-t="snd" aria-label="Ajustes"><span class="sm">⚙</span><span class="lg">Ajustes</span></button>
+ <button role="tab" data-t="snd">⚙ Ajustes</button>
 </div></nav>
 
 <!-- BARRA DE LA CANCIÓN: siempre visible -->
@@ -550,7 +551,7 @@ body.trk #toast{bottom:calc(clamp(96px,17vh,170px) + 28px + env(safe-area-inset-
   <h2>Dos manos</h2>
   <label class="chk"><input type="checkbox" id="hands"> Separar manos: la izquierda hace los acordes, la derecha la melodía</label>
   <label>Punto de división (desde esta tecla hacia arriba es la mano derecha)<select id="split"></select></label>
-  <p class="hint">El asistente reconoce los acordes solo con tu mano izquierda, así la melodía no lo confunde. En la grabación y el MIDI cada mano va en su propia pista.</p>
+  <p class="hint">El asistente reconoce los acordes solo con tu mano izquierda, así la melodía no lo confunde.</p>
   <label class="chk"><input type="checkbox" id="kiosk"> Modo kiosko: pantalla completa (vertical en celular y tablet)</label>
   <label class="chk"><input type="checkbox" id="clk"> Metrónomo sonando junto con la banda</label>
   <label>Nombres de las notas<span class="chips" id="nms"><button data-v="es">Do Re Mi</button><button data-v="en">C D E</button></span></label>
@@ -583,7 +584,7 @@ body.trk #toast{bottom:calc(clamp(96px,17vh,170px) + 28px + env(safe-area-inset-
   <p class="k">Latencia de salida medida: <b id="latv">—</b></p>
   <label>Compensación al grabar: <b id="rcv"></b><input type="range" id="rcomp" min="0" max="250" step="1" style="width:100%"></label>
   <button class="pri" id="lattest">Medir mi latencia</button>
-  <p class="k" id="latres">Suenan 4 clics de cuenta y luego 8 más: toca una tecla justo con cada uno. El programa calcula el retraso y lo corrige en tus grabaciones.</p>
+  <p class="k" id="latres">Suenan 4 clics de cuenta y luego 8 más: toca una tecla justo con cada uno. El programa calcula el retraso de tu equipo.</p>
  </div>
  <div class="card">
   <h2>VST y salida MIDI</h2>
@@ -1287,8 +1288,8 @@ function renderSel(){const c=S.prog[S.sel];if(!c){$('#seledit').innerHTML='';ret
  <label class="inl">Dura<select data-a="dur">${DUR.map(([v,t])=>`<option value="${v}"${v===c.b?' selected':''}>${t}</option>`).join('')}${DUR.some(d=>d[0]===c.b)?'':`<option value="${c.b}" selected>${c.b} tiempos</option>`}</select></label>
  <button data-a="l" aria-label="Mover antes">◀</button><button data-a="r" aria-label="Mover después">▶</button><button data-a="p">Escuchar</button><button data-a="x">✕ Quitar</button>`}
 let nowCi=-1;function paintTl(ci){if(ci===nowCi)return;nowCi=ci;$$('#tl [data-i]').forEach(e=>e.classList.toggle('now',+e.dataset.i===ci))}
-function setTab(t){S.tab=t;save();$$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
- for(const k of ['trk','comp','rec','prog','snd'])$('#t-'+k).hidden=k!==t;document.body.classList.toggle('trk',t==='trk');if(t==='trk')renderTrk();if(t==='rec')drawRoll();if(t==='snd')renderPerf();if(t==='prog')renderTpl();paintKb()}
+function setTab(t){if(!['trk','prog','snd'].includes(t))t='trk';S.tab=t;save();$$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ for(const k of ['trk','comp','rec','prog','snd'])$('#t-'+k).hidden=k!==t;document.body.classList.toggle('trk',t==='trk');document.body.classList.toggle('snd',t==='snd');if(t==='trk')renderTrk();if(t==='rec')drawRoll();if(t==='snd')renderPerf();if(t==='prog')renderTpl();paintKb()}
 
 // tocar: panel
 const MH={rehar:'Tú tocas tus cambios básicos (una nota o una tríada: Do, Sol, La menor…) y suena la versión jazz según la progresión elegida: Sol pasa a Sol13, La menor a Lam9, Do a Domaj9. Con la mano izquierda (bajo la línea roja) basta una nota: suena el bajo y el acorde completo.',full:'Cualquier tecla toca el acorde completo de la progresión. Más grave o más agudo según dónde toques: tú pones el ritmo.',snap:'Cada nota se corrige a la nota del acorde más cercana. Para bajos y melodías que nunca desafinan.',scale:'Cada nota se corrige a la escala recomendada para el acorde. Para improvisar sin miedo.',free:'Tu teclado suena tal cual lo tocas. El asesor de arriba escucha tus acordes y te va sugiriendo qué viene después.'};
@@ -1301,7 +1302,7 @@ function renderPerf(){$$('#pmode button').forEach(b=>b.setAttribute('aria-presse
 let pdKey='';
 function perfDisp(force){if(S.tab!=='snd')return;const i=playIdx();let k=i+'|'+S.names+'|'+S.key.t;let bar='';
  if(P){const b=beatAt(A.ac.currentTime);bar=b<0?'Cuenta: '+Math.ceil(-b):(P.rec?'● Grabando · ':'')+'Compás '+(Math.floor(b/4)+1)+' · tiempo '+(Math.floor(b%4)+1)}
- else bar=S.mode==='rehar'?'Puedes tocar sin ▶: el acompañamiento, si lo activas, sigue tus acordes':S.advMode==='manual'?'Acorde '+(i+1)+' de '+src().length:'Detenido: pulsa ▶ Tocar o ● Grabar';
+ else bar=S.mode==='rehar'?'Puedes tocar sin ▶: el acompañamiento, si lo activas, sigue tus acordes':S.advMode==='manual'?'Acorde '+(i+1)+' de '+src().length:'Detenido: pulsa ▶ Tocar';
  if($('#pbar').textContent!==bar)$('#pbar').textContent=bar;
  if(S.mode==='rehar'){k='rh'+RH.ver+'|'+S.names+'|'+S.key.t+'|'+S.prog.length}
  if(!force&&k===pdKey)return;pdKey=k;
@@ -1659,7 +1660,7 @@ function renderTrk(){if(S.tab!=='trk')return;
  const sc=$('#tscroll'),o=segs.find(o=>o.i===ts);if(o&&!P&&(o.x0<sc.scrollLeft||o.x0+Math.min(o.w,200)>sc.scrollLeft+sc.clientWidth))sc.scrollLeft=Math.max(0,o.x0-30)}
 function renderTedit(){const x=sec(),c=S.prog[S.sel],cc=curChord(),col=tcol(x.k),bars=secBars(x),tgt=BARS[x.k];
  let h='';
- if(S.tadd)h+=`<div><p class="tlab">Agregar una parte al final de la canción</p><div class="tkinds">${Object.entries(TN).map(([k,n])=>`<button data-a="nk" data-k="${k}" style="--c:${tcol(k)}">${n}</button>`).join('')}<button data-a="nkx">Cancelar</button></div></div>`;
+ if(S.tadd){const sp=S.secs.filter(y=>!S.song.includes(y.t));h+=`<div><p class="tlab">Agregar una parte nueva al final de la canción</p><div class="tkinds">${Object.entries(TN).map(([k,n])=>`<button data-a="nk" data-k="${k}" style="--c:${tcol(k)}">${n}</button>`).join('')}<button data-a="nkx">Cancelar</button></div>${sp.length?`<p class="tlab" style="margin-top:10px">O vuelve a poner una parte guardada</p><div class="tkinds">${sp.map(y=>`<button data-a="sp" data-t="${y.t}" style="--c:${tcol(y.k)}"><b>${y.t}</b> ${esc(secName(y))}</button>`).join('')}</div>`:''}</div>`}
  h+=`<div class="tehd"><span class="tg" style="color:${col}">${x.t}</span><b>${esc(secName(x))}</b><span class="k">${bars} c.${tgt?' · sugerido '+tgt:''}</span><span class="grow"></span>
   <button data-a="ml" aria-label="Mover a la izquierda">◀</button><button data-a="mr" aria-label="Mover a la derecha">▶</button>
   <select data-a="reps" aria-label="Repeticiones">${[1,2,3,4].map(n=>`<option value="${n}"${x.reps===n?' selected':''}>×${n}</option>`).join('')}</select>
@@ -1708,10 +1709,11 @@ $('#tscroll').addEventListener('wheel',()=>trkTouch=Date.now(),{passive:true});
 $('#tedit').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,x=sec(),p=S.prog,i=S.sel,g=S.song,ts=trkSel();
  if(a==='nk'){S.tadd=false;addSec(b.dataset.k);S.tsel=S.song.length-1;S.ttpl=false;render();return}
  if(a==='nkx'){S.tadd=false;renderTedit();return}
+ if(a==='sp'){S.tadd=false;S.song.push(b.dataset.t);S.tsel=S.song.length-1;S.cur=S.secs.findIndex(y=>y.t===b.dataset.t);S.sel=S.prog.length-1;render();return}
  if(a==='ml'&&ts>0){[g[ts-1],g[ts]]=[g[ts],g[ts-1]];S.tsel=ts-1;return render()}
  if(a==='mr'&&ts>=0&&ts<g.length-1){[g[ts+1],g[ts]]=[g[ts],g[ts+1]];S.tsel=ts+1;return render()}
  if(a==='dup'){addSec(x.k,x);S.tsel=S.song.indexOf(sec().t);return render()}
- if(a==='rm'){if(ts<0)return;g.splice(ts,1);toast(x.t+' quitada de la canción (sigue guardada en Componer)');S.tsel=Math.max(0,ts-1);const n=S.secs.findIndex(y=>y.t===g[S.tsel]);if(n>=0){S.cur=n;S.sel=S.prog.length-1}return render()}
+ if(a==='rm'){if(ts<0)return;g.splice(ts,1);toast(x.t+' quitada de la canción. La puedes volver a poner con “+ Parte”.');S.tsel=Math.max(0,ts-1);const n=S.secs.findIndex(y=>y.t===g[S.tsel]);if(n>=0){S.cur=n;S.sel=S.prog.length-1}return render()}
  if(a==='tp'){S.ttpl=false;useTpl(+b.dataset.k,false,true);return}
  if(a==='tpm'){stplSeed++;return renderTedit()}
  if(a==='tpo'){S.ttpl=true;return renderTedit()}
