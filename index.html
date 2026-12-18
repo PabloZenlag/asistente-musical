@@ -246,6 +246,81 @@ label .row button{font-size:16px}
 .foot{font-size:13px;color:var(--mut);padding:12px 0 0}
 kbd{background:var(--pan2);border-radius:4px;padding:1px 5px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#1c0a13;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+/* ===== Tablets y celulares ===== */
+.kbw{overflow-x:auto;overscroll-behavior-x:contain}nav.tabs .sm{display:none}
+@media(max-width:1180px){
+ /* el mapa de la canción pasa a ser una franja arriba */
+ .compose{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+ .coach{grid-column:auto;display:flex!important;grid-template-columns:none}
+ .map{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:14px}
+ .map h2{margin:0;flex:none}
+ .map>h2+p.k{display:none}
+ #songlen{flex:1 1 auto;margin:0;text-align:right}
+ #song{flex:1 1 100%;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;margin:2px 0;padding-bottom:4px;scroll-snap-type:x proximity;scrollbar-width:thin}
+ .songi{flex:none;width:auto;min-width:96px;max-width:none;flex-direction:column;scroll-snap-align:start}
+ .songi .go{flex:none;width:auto;padding:8px 12px}
+ .songi .go small{max-width:150px}
+ .songi .mv{flex-direction:row;border-left:0;border-top:1px solid var(--line)}
+ .songi:not(.cur) .mv{display:none}
+ .songi .mv button{min-height:34px;padding:0;font-size:0}
+ .songi .mv button::after{font-size:15px}
+ .songi .mv button[data-a=l]::after{content:'←'}
+ .songi .mv button[data-a=r]::after{content:'→'}
+ .songi .mv button[data-a=x]::after{content:'✕'}
+ .mapadd{flex-direction:row;margin:0;flex:none}
+ .mapadd select{width:auto}
+ .map>button{width:auto;margin:0}
+ #spare{flex:1 1 100%;margin:0}
+ #spare:empty{display:none}
+ .map>*{order:3}.map h2{order:0}#songlen{order:1}#song{order:2}
+}
+@media(max-width:900px){
+ header .wrap{flex-wrap:nowrap}h1{font-size:30px}#midi{font-size:13px;text-align:left}
+ .compose{grid-template-columns:minmax(0,1fr)}
+ .coach{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+}
+@media(max-width:600px){
+ .wrap{padding:0 10px}
+ .card{padding:14px;border-radius:14px}
+ header .wrap{padding-block:8px;gap:8px;flex-wrap:nowrap}
+ h1{font-size:22px}
+ header p{display:none}
+ #midi{font-size:12px;padding:6px 10px;min-height:32px;text-align:left;line-height:1.2;max-width:58%}
+ nav.tabs .wrap{gap:4px;padding-block:6px}
+ nav.tabs button{flex:1 1 auto;padding:6px 5px;font-size:13px;min-height:40px}
+ nav.tabs .lg{display:none}nav.tabs .sm{display:inline}
+ /* barra de la canción en cuadrícula */
+ .songbar .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px;padding-block:8px}
+ .songbar .wrap>*{min-width:0}
+ .songbar .wrap>:nth-child(1),.songbar .wrap>:nth-child(2){grid-column:span 3}
+ .songbar .wrap>:nth-child(3){grid-column:span 4}
+ .songbar .wrap>:nth-child(4){grid-column:span 2}
+ .songbar .wrap>:nth-child(n+5){grid-column:span 3}
+ .songbar select,.songbar input[type=number]{width:100%;min-width:0}
+ .songbar .row{flex-wrap:nowrap;gap:6px}
+ .songbar .row select{flex:1 1 0}
+ #bpm{width:100%!important}
+ .songbar button{width:100%}
+ .compose{padding-block:10px;gap:10px}
+ .songi .go b{font-size:17px}
+ .mapadd,.map>button{flex:1 1 auto}
+ .mapadd select{flex:1 1 0;min-width:0}
+ .tagbig{font-size:36px}
+ #secname{font-size:20px}
+ .guide{font-size:14px;margin:8px 0 10px}
+ .barc{min-height:80px;padding:18px 4px 6px}
+ .cc{padding:3px 4px;min-height:54px}
+ .cc .nm{font-size:22px}
+ .addc{min-height:74px;font-size:18px}
+ .seledit{gap:6px}
+ .tools{gap:8px 10px}
+ #stpl{grid-template-columns:minmax(0,1fr)}
+ .coach{grid-template-columns:minmax(0,1fr)}
+ .coach .big{font-size:46px}
+ #kb{min-width:820px;height:130px}
+ .rollsec #roll{height:300px}
+}
+@media(hover:none){.kbw .foot{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -256,9 +331,9 @@ kbd{background:var(--pan2);border-radius:4px;padding:1px 5px}
 </div></header>
 
 <nav class="tabs" aria-label="Secciones"><div class="wrap" role="tablist">
- <button role="tab" data-t="comp">1 · Componer</button>
- <button role="tab" data-t="rec">2 · Grabar (piano roll)</button>
- <button role="tab" data-t="prog">Biblioteca de progresiones</button>
+ <button role="tab" data-t="comp"><span class="lg">1 · </span>Componer</button>
+ <button role="tab" data-t="rec"><span class="lg">2 · </span>Grabar<span class="lg"> (piano roll)</span></button>
+ <button role="tab" data-t="prog"><span class="lg">Biblioteca de p</span><span class="sm">P</span>rogresiones</button>
  <button role="tab" data-t="snd">Ajustes</button>
 </div></nav>
 
@@ -1069,8 +1144,11 @@ function renderSugs(){const c=curChord();
 let stplSeed=0;
 function songItem(t,i){const x=S.secs.find(y=>y.t===t);if(!x)return '';const ch=x.prog.slice(0,4).map(c=>esc(cname(c))).join(' · ')+(x.prog.length>4?' …':'');
  return `<li class="songi${x===sec()?' cur':''}${t===playTag?' now':''}" data-i="${i}" data-t="${t}"><button class="go" data-a="o"><b>${t}</b> ${secName(x)}<small>${secBars(x)} c.${x.reps>1?' (×'+x.reps+')':''} · ${ch||'vacía'}</small></button><span class="mv"><button data-a="l" aria-label="Subir">↑</button><button data-a="r" aria-label="Bajar">↓</button><button data-a="x" aria-label="Quitar de la canción">✕</button></span></li>`}
+// en tablet y celular el mapa es una franja horizontal: deja la parte actual a la vista
+function stripCur(){const s=$('#song'),c=s.querySelector('.cur');if(!c||s.scrollWidth<=s.clientWidth+2)return;const a=s.getBoundingClientRect(),b=c.getBoundingClientRect();if(b.left<a.left||b.right>a.right)s.scrollLeft+=b.left-a.left-12}
 function renderSecs(){const x=sec();
  $('#song').innerHTML=S.song.map(songItem).join('')||'<li class="k">La canción está vacía. Agrega partes abajo.</li>';
+ stripCur();
  const spare=S.secs.filter(y=>!S.song.includes(y.t));
  $('#spare').innerHTML=spare.length?'<p class="k">Partes guardadas que no están en la canción:</p>'+spare.map(y=>`<span class="sp1"><button data-o="${y.t}"${y===x?' aria-pressed="true"':''}><b>${y.t}</b> ${secName(y)}</button><button data-s="${y.t}" title="Agregar al final de la canción">+ canción</button></span>`).join(''):'';
  const tot=S.song.reduce((a,t)=>{const y=S.secs.find(z=>z.t===t);return a+(y?secBars(y):0)},0),sec2=Math.round(tot*4*60/S.bpm);
@@ -1463,6 +1541,7 @@ function raf(){if(A&&vq.length){const now=A.ac.currentTime;let last=null;while(v
  if(S.tab==='snd')perfDisp(false);if(S.tab==='rec'&&P)drawRoll();requestAnimationFrame(raf)}
 
 buildKb();fillSplit();syncCtl();setTab(S.tab||'comp');render();midi();
+requestAnimationFrame(()=>{const w=$('.kbw');if(w.scrollWidth>w.clientWidth)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2});
 [S.liveInst,S.compInst,S.bassInst].forEach(loadInst);
 requestAnimationFrame(raf);
 if(first)toast('B1 tiene un ejemplo. Abre B2, C1… y elige una progresión sugerida o toca con la mano izquierda');
