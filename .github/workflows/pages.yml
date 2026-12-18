@@ -19,10 +19,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Preparar el sitio (solo la app y sus sonidos)
+      - name: Preparar el sitio (la app, sus sonidos e íconos)
         run: |
           mkdir _site
-          cp index.html _site/
+          cp index.html manifest.webmanifest icon-192.png icon-512.png _site/
           cp -r sf _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

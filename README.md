@@ -6,6 +6,8 @@ Versión 2.4.
 
 ## Qué hace
 
+- **Track:** una sola pista, estilo playlist, con la estructura de la canción. Cada parte es un bloque (B1, B2, C1…); lo tocas para escribir sus acordes y lo mantienes apretado para arrastrarlo. Los acordes quedan alineados en el tiempo, abajo de cada bloque, y el piano fijo al pie acompaña lo que suena.
+- **Modo kiosko:** pantalla completa, vertical en celular y tablet. Se puede desactivar en Ajustes.
 - **Componer por partes:** B1 (verso), B2, C1 (coro), C2, S1 (solo), P1 (puente), F1 (final), más intro y pre-coro. Cada parte tiene su progresión, y el mapa define en qué orden suena la canción.
 - **Hoja de acordes** con compases numerados, `%` para repetir y doble barra al final.
 - **Asesor:**
