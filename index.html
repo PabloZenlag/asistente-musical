@@ -468,11 +468,16 @@ html:not(.st) .studio{display:none}
 #pv-prog #tf{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
 #pv-prog #tf button{flex:none;min-height:36px;padding:5px 12px;font-size:14px}
 .tbx{position:relative}
-@media(min-width:421px){.tb1{justify-content:center}.tb1 .logo{position:absolute;left:8px;top:6px}}
+@media(min-width:421px){.tb1{justify-content:center}}
 @media(max-width:420px){.tb1{justify-content:space-between}}
 #slot-key{flex:0 1 auto}#tsty{flex:0 1 auto;width:190px}
 .tb2 #midi{margin-left:auto}
 @media(max-width:420px){#slot-key{flex:1 1 0}#tsty{flex:1 1 0;width:0}}
+.tb0{display:flex;align-items:center;gap:6px;min-width:0}
+.pname{flex:0 1 auto;min-width:0;min-height:34px;padding:0 6px;background:transparent;border:0;font-size:15px;font-weight:800;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb{flex:none;min-height:34px;padding:2px 12px;font-size:14px;font-weight:700;background:#0d070b;border-color:#000;border-radius:8px}
+#fsave{background:var(--acc);color:#1c0a13;border-color:var(--acc)}
+@media(max-width:420px){.fb{padding:2px 9px;font-size:13px}}
 /* piano */
 .pfoot{flex:none;background:#0d070b;border-top:1px solid #000;padding:5px 5px calc(5px + env(safe-area-inset-bottom))}
 .pfoot .kbw{padding:0;margin:0;max-width:none}
@@ -498,8 +503,14 @@ html.st #toast{bottom:calc(var(--kbh,140px) + 24px + env(safe-area-inset-bottom)
 <!-- ESTUDIO: barra de transporte · playlist · ventanas · piano (orden de trabajo de un DAW) -->
 <div class="studio" id="studio">
  <div class="tbx">
-  <div class="tb1">
+  <div class="tb0">
    <span class="logo" aria-hidden="true">AM</span>
+   <button class="pname" id="pname">Mi tema</button>
+   <span class="grow"></span>
+   <button class="fb" id="fnew">Nuevo</button><button class="fb" id="fopen">Abrir</button><button class="fb" id="fsave">Guardar</button>
+   <input type="file" id="ffile" hidden>
+  </div>
+  <div class="tb1">
    <div class="seg" id="tmode" role="group" aria-label="Qué toca el ▶"><button data-v="sec" title="Toca solo la parte elegida">PAT</button><button data-v="song" title="Toca la canción completa">CANCIÓN</button></div>
    <span id="slot-play"></span>
    <button class="tp" id="tstop" aria-label="Parar">■</button>
@@ -949,7 +960,7 @@ if(first){S.prog=[{r:9,q:'m9',b:4},{r:2,q:'m9',b:4},{r:5,q:'maj9',b:4},{r:4,q:'7
 let REC={bpm:S.bpm,notes:[],len:0,prog:null,marks:[]};
 try{const r=JSON.parse(localStorage.getItem('am-rec')||'null');if(r&&Array.isArray(r.notes))REC=Object.assign(REC,r)}catch(e){}
 let live=null,hover=null,undoSt=[];
-const save=()=>{try{localStorage.setItem('asistente-musical',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('asistente-musical',JSON.stringify(S))}catch(e){}try{renderProj()}catch(e){}};
 let recT=null;const saveRec=()=>{clearTimeout(recT);recT=setTimeout(()=>{try{localStorage.setItem('am-rec',JSON.stringify(REC))}catch(e){toast('La grabación es muy larga para guardarse sola: expórtala a MIDI')}},400)};
 const md=x=>(x%12+12)%12;
 const flats=()=>S.key.m!=='min'?[5,10,3,8,1,6].includes(S.key.t):[2,7,0,5,10,3].includes(S.key.t);
@@ -1895,6 +1906,46 @@ $('#kiosk').checked=!!S.kiosk;
  $('#tbpm').removeAttribute('style');
  document.documentElement.classList.add('st');
 })();
+// ---------- PROYECTOS: Nuevo · Abrir · Guardar (archivo .amus en el equipo)
+const PJ_KEYS=['secs','song','cur','key','style','pat','bpm','acc','tz'];
+const projSig=()=>JSON.stringify(PJ_KEYS.map(k=>S[k]));
+const pjName=()=>(S.pname||'Mi tema').trim()||'Mi tema';
+const pjDirty=()=>S.psig!==projSig();
+function renderProj(){const b=$('#pname');if(!b)return;const d=pjDirty(),t=pjName()+(d?' •':'');if(b.textContent!==t)b.textContent=t;b.title=d?'Hay cambios sin guardar · toca para cambiar el nombre':'Guardado · toca para cambiar el nombre'}
+function markSaved(){S.psig=projSig();save()}
+function projData(){const o={app:'asistente-musical',formato:1,nombre:pjName(),guardado:new Date().toISOString()};for(const k of PJ_KEYS)o[k]=S[k];return o}
+function askName(def){const n=prompt('Nombre del proyecto',def||pjName());if(n==null)return null;return n.replace(/[\\/:*?"<>|]+/g,'').trim()||'Mi tema'}
+async function saveProj(){
+ if(!S.pname){const n=askName('Mi tema');if(n==null)return;S.pname=n}
+ const name=pjName(),blob=new Blob([JSON.stringify(projData(),null,1)],{type:'application/octet-stream'});
+ // computador (Chrome/Edge): ventana para elegir dónde guardarlo, por ejemplo el Escritorio
+ if(window.showSaveFilePicker&&!matchMedia('(pointer:coarse)').matches){try{
+   const h=await showSaveFilePicker({suggestedName:name+'.amus',startIn:'desktop',types:[{description:'Proyecto de Asistente Musical',accept:{'application/json':['.amus']}}]});
+   const w=await h.createWritable();await w.write(blob);await w.close();markSaved();toast('Guardado: '+h.name);return}
+  catch(e){if(e&&e.name==='AbortError')return}}
+ // celular, tablet y otros navegadores: descarga el archivo (carpeta Descargas)
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.amus';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);markSaved();toast('Guardado en Descargas: '+name+'.amus')}
+function loadProj(txt,fname){let o;try{o=JSON.parse(txt)}catch(e){o=null}
+ if(!o||o.app!=='asistente-musical'||!Array.isArray(o.secs)||!o.secs.length)return toast('Ese archivo no es un proyecto de Asistente Musical (.amus)');
+ if(P)stop();
+ o.secs=o.secs.filter(x=>x&&x.t).map(x=>({t:String(x.t),k:x.k||String(x.t).replace(/\d+$/,''),prog:Array.isArray(x.prog)?x.prog.filter(c=>c&&c.r!=null&&Q[c.q]):[],reps:Math.min(4,Math.max(1,x.reps|0||1))}));
+ for(const k of PJ_KEYS)if(o[k]!=null)S[k]=o[k];
+ if(!Array.isArray(S.song))S.song=S.secs.map(x=>x.t);S.song=S.song.filter(t=>S.secs.some(x=>x.t===t));
+ if(!STY[S.style])S.style='neo';if(!PAT[S.pat])S.pat='neo';
+ S.pname=String(o.nombre||(fname||'').replace(/\.[^.]+$/,'')||'Mi tema');S.cur=Math.min(Math.max(0,S.cur|0),S.secs.length-1);S.sel=S.prog.length-1;S.pi=0;S.tsel=0;S.tadd=false;S.ttpl=false;
+ undoSt=[];live=null;markSaved();syncCtl();fillSplit();render();toast('Abierto: '+pjName())}
+$('#fsave').onclick=()=>saveProj();
+$('#fopen').onclick=()=>{if(pjDirty()&&!confirm('“'+pjName()+'” tiene cambios sin guardar. ¿Abrir otro proyecto igual?'))return;$('#ffile').value='';$('#ffile').click()};
+$('#ffile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>loadProj(String(r.result),f.name);r.readAsText(f)};
+$('#fnew').onclick=()=>{if(pjDirty()&&!confirm('¿Empezar un proyecto nuevo? Los cambios sin guardar de “'+pjName()+'” se pierden.'))return;
+ const n=askName('Mi tema');if(n==null)return;if(P)stop();
+ S.secs=['B1','B2','C1','C2','S1','P1','F1'].map(t=>({t,k:t.replace(/\d+$/,''),prog:[],reps:1}));S.song=S.secs.map(x=>x.t);
+ S.cur=0;S.sel=-1;S.pi=0;S.tsel=0;S.tadd=false;S.ttpl=false;S.pname=n;undoSt=[];live=null;markSaved();setTab('trk');render();
+ toast('Proyecto nuevo “'+n+'”: elige una progresión para B1 o tócala con la mano izquierda')};
+$('#pname').onclick=()=>{const n=askName();if(n==null)return;S.pname=n;save()};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveProj()}});
+renderProj();
 function setMode(v){S.scope=v;$('#scope').value=v;$('#scope').dispatchEvent(new Event('change'));$$('#tmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.scope))}
 $('#tmode').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.v)};
 $('#tstop').onclick=()=>{if(P)stop()};

@@ -11,6 +11,7 @@ Versión 2.4.
   2. **Playlist:** una pista con las partes de la canción (B1, B2, C1…) y sus acordes alineados en el tiempo. Toca una parte para editarla; mantenla apretada y arrástrala para cambiar el orden.
   3. **Ventanas:** Patrón (acordes de la parte, siguiente acorde sugerido y escala para la mano derecha), Mezclador (sonidos, volúmenes, ritmo y banda), Navegador (biblioteca de progresiones y círculo armónico) y Ajustes.
   4. **Piano al pie** que sigue los acordes de lo que suena.
+- **Proyectos:** botones Nuevo, Abrir y Guardar. Guarda en un archivo propio (`.amus`): en el computador eliges dónde (por ejemplo el Escritorio); en el celular queda en Descargas. También sirve Ctrl+S.
 - **Modo kiosko:** pantalla completa, vertical en celular y tablet. Se puede desactivar en Ajustes.
 - **Partes de la canción:** B1 (verso), B2, C1 (coro), C2, S1 (solo), P1 (puente), F1 (final), más intro y pre-coro. Cada parte tiene su progresión, y el mapa define en qué orden suena la canción.
 - **Asesor:**
