@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descargar Asistente Musical</title>
+<meta name="claude:search" content="Página de descarga del instalador de Asistente Musical 2.0 para Windows 10 y 11: progresiones de jazz, soul, funk, blues y latino, autotune de acordes, grabación MIDI y piano roll. Un botón arma el archivo zip del instalador y lo guarda en el computador, con los pasos para instalarlo. Fondo oscuro con un bloque coral.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1c0a13;color:#fbefe8;font:17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif}
+header{background:#ff6a4a;color:#1c0a13;padding:34px 18px}
+.w{max-width:760px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:900}
+header p{margin:0;font-weight:700}
+main{padding:28px 18px 50px}
+button{font:inherit;font-weight:700;font-size:19px;background:#f4c04e;color:#1c0a13;border:0;border-radius:12px;padding:16px 26px;min-height:56px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bar{height:12px;background:#371a2b;border-radius:6px;margin:18px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#43d3c8;transition:width .2s}
+#st{color:#cfadb9;min-height:26px}
+ol{padding-inline-start:22px}
+li{margin:8px 0}
+.box{background:#2a1220;border-radius:14px;padding:18px 20px;margin-top:26px}
+b.k{color:#f4c04e}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Descargar Asistente Musical</h1><p>Versión 2.4 · Instalador para Windows 10 y 11 · 100 MB</p></div></header>
+<main class="w">
+ <button id="dl">Descargar instalador (.zip)</button>
+ <div class="bar"><i id="pb"></i></div>
+ <p id="st">Abre esta página en el navegador de tu PC con Windows y pulsa el botón.</p>
+ <div class="box">
+  <strong>Cómo instalarlo</strong>
+  <ol>
+   <li>Busca <b class="k">AsistenteMusical-Instalador.zip</b> en tu carpeta Descargas.</li>
+   <li>Clic derecho → <b class="k">Extraer todo…</b> → Extraer.</li>
+   <li>Abre <b class="k">AsistenteMusical-Instalador.exe</b>.</li>
+   <li>Si aparece “Windows protegió su PC”: <b class="k">Más información → Ejecutar de todas formas</b>.</li>
+   <li>Siguiente → Instalar → Terminar. Queda en el Escritorio y en el menú Inicio.</li>
+   <li>Es un programa aparte: el Asistente Soul anterior sigue instalado. Si ya no lo quieres, desinstálalo desde Configuración → Aplicaciones.</li>
+  </ol>
+ </div>
+</main>
+<script>
+{
+const parts=['/_blob/3f19e545f9a0ca22bd13cf5564d846b3','/_blob/c8abc6cfd9bedfd59a01014f495c9681','/_blob/78e86830c088a8a05acb2d4028337409','/_blob/01121aceca03082da1fb74e2cee27f3a'];
+const total=105197489,SHA='5bc1c56f1c614d4de39d2d9a0fe963bb5842844af5e7c9ca901e1b77a8fafe6b';
+const st=document.getElementById('st'),pb=document.getElementById('pb'),bt=document.getElementById('dl');
+let blob=null;
+async function get(url,done){const r=await fetch(url);if(!r.ok)throw new Error('No se pudo leer una parte ('+r.status+'). Recarga la página y prueba otra vez.');
+ const rd=r.body.getReader(),ch=[];let n=0;
+ for(;;){const {done:d,value}=await rd.read();if(d)break;ch.push(value);n+=value.length;show(done+n)}
+ const b=new Uint8Array(n);let o=0;for(const c of ch){b.set(c,o);o+=c.length}return b}
+function show(n){pb.style.width=Math.min(100,n/(total+440)*100).toFixed(1)+'%';st.textContent='Preparando… '+(n/1048576).toFixed(1)+' de '+(total/1048576).toFixed(1)+' MB'}
+async function build(){let got=0;const out=[];
+ for(const u of parts){const b=await get(u,got);got+=b.length;const v=new DataView(b.buffer);
+  if(v.getUint32(0,true)!==0x04034b50)throw new Error('Una parte llegó dañada. Recarga la página.');
+  const size=v.getUint32(18,true),start=30+v.getUint16(26,true)+v.getUint16(28,true);
+  out.push(b.subarray(start,start+size))}
+ const len=out.reduce((a,b)=>a+b.length,0);if(len!==total)throw new Error('El archivo llegó incompleto. Recarga la página y prueba otra vez.');
+ if(crypto.subtle){st.textContent='Comprobando el archivo…';const all=new Uint8Array(total);let o=0;for(const c of out){all.set(c,o);o+=c.length}
+  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',all))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(h!==SHA)throw new Error('El archivo no coincide con el original. Recarga la página y prueba otra vez.');return new Blob([all])}
+ return new Blob(out)}
+bt.addEventListener('click',async()=>{bt.disabled=true;
+ try{
+  const dl=window.claude?await window.claude.use('downloads'):null;
+  if(!dl){st.textContent='Aquí no se puede descargar. Abre esta página en claude.ai desde el navegador de tu PC (Edge o Chrome).';return}
+  if(!blob)blob=await build();
+  pb.style.width='100%';st.textContent='Confirma la descarga en la ventana que aparece…';
+  await dl.save({filename:'AsistenteMusical-Instalador.zip',data:blob});
+  st.textContent='¡Listo! Revisa tu carpeta Descargas y sigue los pasos de abajo.';
+ }catch(e){const c=e&&e.code;
+  st.textContent=c==='declined'?'Cancelaste la descarga. Pulsa el botón otra vez cuando quieras.':c==='rate_limited'?'Espera unos segundos y vuelve a intentarlo.':c==='host_unavailable'||c==='unavailable'?'Esta app no puede guardar archivos. Abre la página en el navegador de tu PC.':(e&&e.message)||'Algo falló. Recarga la página y prueba otra vez.'}
+ finally{bt.disabled=false}});
+}
+</script>
+</body>
+</html>

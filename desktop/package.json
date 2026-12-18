@@ -1,0 +1,51 @@
+{
+  "name": "asistente-musical",
+  "productName": "Asistente Musical",
+  "version": "2.4.0",
+  "description": "Asistente musical para jazz, soul, funk, R&B, blues y latino con MIDI, grabación y piano roll",
+  "author": "Asistente Musical",
+  "main": "main.js",
+  "scripts": {
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "app.asistentemusical",
+    "productName": "Asistente Musical",
+    "files": [
+      "main.js",
+      "app/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Asistente Musical",
+      "uninstallDisplayName": "Asistente Musical",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "es_ES"
+      ],
+      "language": "3082",
+      "artifactName": "AsistenteMusical-Instalador.exe"
+    }
+  },
+  "devDependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}
