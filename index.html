@@ -61,6 +61,17 @@ html.land .wins #aiFab b{font-size:14px}
 .fmenu small{font-size:11px;color:var(--mut);font-weight:500}
 .libr{display:inline-block;font-size:13px;font-weight:700;color:#1c0a13;background:var(--gold);border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 @media(max-width:480px){.rkgrid{grid-template-columns:1fr}.gst button{padding:0 10px;font-size:13px}#rknext{flex:1 1 100%}}
+
+.pmenu{width:min(300px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto}
+.pmenu[hidden]{display:none}
+.pmh{margin:2px 6px 6px;font-size:13px;color:var(--mut);border-left:3px solid var(--c);padding-left:8px}.pmh b{color:var(--ink)}
+.pmenu button:disabled{opacity:.4}
+.pmk{display:flex;flex-wrap:wrap;gap:4px;padding:6px 4px;border-top:1px solid #0006;border-bottom:1px solid #0006;margin:2px 0}
+.pmk span{flex:1 1 100%;font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin:0 2px 2px}
+.pmenu .pmk button{min-height:30px;padding:0 9px;font-size:12px;flex-direction:row;border-left:3px solid var(--c)}
+.pmenu .pmk button[aria-pressed=true]{background:var(--c);color:#1c0a13;font-weight:800}
+.pmenu .pmdel{color:#ff9a8a}
+.tehd .tpm{font-weight:800;padding:0 12px}
 </style>
 <script>
 // Pantalla de clave: solo en el enlace de GitHub Pages (no en el programa de Windows ni en Claude).
@@ -974,6 +985,7 @@ html.land .lcd.pos{display:none}
  <div id="kb"></div>
  <p class="foot">Teclado del computador: <kbd>A W S E D F T G Y H U J K</kbd> tocan notas, <kbd>Z</kbd>/<kbd>X</kbd> cambian de octava, <kbd>Espacio</kbd> toca/para. Amarillo: el acorde · turquesa: el bajo · puntos rosados: la escala elegida · la línea roja divide las dos manos.</p>
 </section>
+<div class="fmenu pmenu" id="pmenu" role="menu" hidden></div>
 <div id="toast" role="status"></div>
 
 
@@ -1298,7 +1310,7 @@ if(!Array.isArray(S.song))S.song=S.secs.map(x=>x.t);S.cur=Math.min(Math.max(0,S.
  S.secs=[{t:'B1',k:'B',prog:[],reps:1}];S.song=['B1'];S.cur=0;S.sel=-1;S.pi=0;S.pname='';S.rhy=null;S.meter='4/4';S.pat='neo';S.bpm=90;S.key={...DEF.key};S.style='neo';S.tf='all';
  S.beat={on:true,L:16,sw:50,u:16,r:{}};S.scope='sec';S.tab='trk';S.rkv='bank';S._fresh=1}
 delete S.prog;Object.defineProperty(S,'prog',{get(){return S.secs[S.cur].prog},set(v){S.secs[S.cur].prog=v},enumerable:false,configurable:true});
-const sec=()=>S.secs[S.cur],tnum=x=>x.t.slice(x.k.length),secName=x=>(TN[x.k]||x.k)+' '+tnum(x),secBars=x=>x.prog.reduce((a,c)=>a+c.b,0)*x.reps/4;
+const sec=()=>S.secs[S.cur],tnum=x=>x.t.slice(x.k.length),secName=x=>x.n||(TN[x.k]||x.k)+' '+tnum(x),secBars=x=>x.prog.reduce((a,c)=>a+c.b,0)*x.reps/4;
 function strip(c){const o={r:c.r,q:c.q,b:c.b};if(c.bass!=null)o.bass=c.bass;return o}
 function src(){const out=[];const addSec=si=>{const x=S.secs[si];for(let k=0;k<x.reps;k++)x.prog.forEach((c,i)=>out.push({...strip(c),_s:si,_i:i,_t:x.t}))};
  if(S.scope==='song'&&S.song.length){for(const t of S.song){const si=S.secs.findIndex(x=>x.t===t);if(si>=0)addSec(si)}}else addSec(S.cur);
@@ -2164,7 +2176,7 @@ function renderTedit(){const x=sec(),c=S.prog[S.sel],cc=curChord(),col=tcol(x.k)
  if(S.tadd){const sp=S.secs.filter(y=>!S.song.includes(y.t));h+=`<div><p class="tlab">Agregar una parte nueva al final de la canción</p><div class="tkinds">${Object.entries(TN).map(([k,n])=>`<button data-a="nk" data-k="${k}" style="--c:${tcol(k)}">${n}</button>`).join('')}<button data-a="nkx">Cancelar</button></div>${sp.length?`<p class="tlab" style="margin-top:10px">O vuelve a poner una parte guardada</p><div class="tkinds">${sp.map(y=>`<button data-a="sp" data-t="${y.t}" style="--c:${tcol(y.k)}"><b>${y.t}</b> ${esc(secName(y))}</button>`).join('')}</div>`:''}</div>`}
  h+=`<div class="tehd"><span class="tg" style="color:${col}">${x.t}</span><b>${esc(secName(x))}</b><span class="k">${bars} c.${tgt?' · sugerido '+tgt:''}</span><span class="grow"></span>
   <select data-a="reps" aria-label="Repeticiones">${[1,2,3,4].map(n=>`<option value="${n}"${x.reps===n?' selected':''}>×${n}</option>`).join('')}</select>
-  <button data-a="dup" aria-label="Duplicar parte" title="Duplicar">⧉</button><button data-a="rm" aria-label="Quitar de la canción" title="Quitar de la canción">✕</button></div>`;
+  <button data-a="dup" aria-label="Duplicar parte" title="Duplicar">⧉</button><button data-a="rm" aria-label="Quitar de la canción" title="Quitar de la canción">✕</button><button data-a="pm" class="tpm" aria-label="Copiar, pegar, nombre y tipo" title="Copiar, pegar, cambiar nombre o tipo">⋯ Más</button></div>`;
  if(!x.prog.length||S.ttpl){const L=secTpls().slice(0,4);
   h+=`<div><p class="tlab">${x.prog.length?'Cambiar la progresión de':'Empieza'} ${x.t} con una progresión de ${esc(STY[S.style].n)}</p><div class="ttpl">${L.map(({t,i})=>`<button data-a="tp" data-k="${i}"><b>${t.n}</b><small>${build(t).cs}</small></button>`).join('')}</div>
    <div class="row" style="margin-top:6px"><button data-a="tpm">Otras</button><button data-a="idea">Idea nueva</button>${x.prog.length?'<button data-a="tpx">Cerrar</button>':''}</div></div>`}
@@ -2191,7 +2203,53 @@ $('#tin').onclick=e=>{if(trkDragged)return;const b=e.target.closest('button');
  if(b&&b.classList.contains('tcc')){const si=+b.dataset.s;S.cur=si;live=null;if(b.dataset.add){S.sel=-1;S.ttpl=false;render();return}
   S.sel=+b.dataset.j;S.pi=S.sel;preview(S.prog[S.sel]);render();return}
  const sg=e.target.closest('.tseg');if(sg){const i=+sg.dataset.i,si=S.secs.findIndex(x=>x.t===S.song[i]);if(si<0)return;S.tsel=i;S.cur=si;S.sel=S.prog.length-1;S.pi=0;live=null;S.ttpl=false;render()}};
-$('#tin').oncontextmenu=e=>e.preventDefault();
+// ---------- menú de parte y de acorde: copiar, pegar, renombrar, cambiar tipo
+let CLIP=null;try{const c=JSON.parse(localStorage.getItem('am-clip')||'null');if(c&&Array.isArray(c.prog))CLIP=c}catch(e){}
+const clone=o=>JSON.parse(JSON.stringify(o));
+const nAc=n=>n+(n===1?' acorde':' acordes');
+function setClip(from,prog,one){CLIP={from,prog:prog.map(strip),one:!!one};try{localStorage.setItem('am-clip',JSON.stringify(CLIP))}catch(e){}}
+function retype(x,k){if(x.k===k)return;const old=x.t,n=1+Math.max(0,...S.secs.filter(y=>y.k===k).map(y=>+tnum(y)||0));x.k=k;x.t=k+n;delete x.n;S.song=S.song.map(t=>t===old?x.t:t);toast(old+' ahora es '+x.t+' ('+secName(x)+')')}
+const KW={intro:'I',verso:'B',estrofa:'B',base:'B','pre-coro':'PC',precoro:'PC',coro:'C',puente:'P',solo:'S',final:'F',fin:'F'};
+function renamePart(x){const v=prompt('Nombre de '+x.t+' (por ejemplo: Coro, Intro de piano, Verso triste). Vacío = nombre normal.',x.n||secName(x));if(v==null)return;
+ const t=v.trim().slice(0,40),kw=KW[t.toLowerCase()];if(kw&&kw!==x.k)retype(x,kw);else if(!t||t===(TN[x.k]||x.k)+' '+tnum(x))delete x.n;else x.n=t}
+function openPM(si,j,cx,cy){const x=S.secs[si];if(!x)return;S.cur=si;if(j>=0){S.sel=j;S.pi=j}const ti=S.song.indexOf(x.t);if(ti>=0)S.tsel=ti;render();
+ const c=j>=0?x.prog[j]:null,cl=CLIP&&CLIP.prog.length?CLIP:null,m=$('#pmenu');
+ let h=`<p class="pmh" style="--c:${tcol(x.k)}"><b>${x.t}</b> ${esc(secName(x))}${c?' · <b>'+esc(cname(c))+'</b>':''}</p>`;
+ if(c)h+=`<button data-pm="cc">Copiar este acorde</button>`;
+ h+=`<button data-pm="pc"${x.prog.length?'':' disabled'}>Copiar los acordes de ${x.t}<small>${nAc(x.prog.length)}</small></button>`;
+ if(cl){const w=cl.one?'el acorde '+cname(cl.prog[0]):nAc(cl.prog.length)+' de '+cl.from;
+  if(c)h+=`<button data-pm="pj">Pegar después de este acorde<small>${esc(w)}</small></button>`;
+  h+=`<button data-pm="pa">Pegar al final de ${x.t}<small>${esc(w)}</small></button>`;
+  if(x.prog.length&&!cl.one)h+=`<button data-pm="pp">Pegar y reemplazar lo de ${x.t}<small>${esc(w)}</small></button>`}
+ h+=`<button data-pm="dup">Duplicar ${x.t}<small>crea una copia nueva con los mismos acordes</small></button><button data-pm="ren">Cambiar el nombre…<small>${esc(x.n?'ahora: '+x.n:'por ejemplo “Coro” o “Intro de piano”')}</small></button>
+  <div class="pmk"><span>Tipo de parte</span>${Object.entries(TN).map(([k,n])=>`<button data-pm="ty" data-k="${k}" style="--c:${tcol(k)}"${k===x.k?' aria-pressed="true"':''}>${n}</button>`).join('')}</div>`;
+ if(c)h+=`<button data-pm="cx" class="pmdel">Borrar este acorde</button>`;
+ h+=`<button data-pm="rm" class="pmdel">Quitar ${x.t} de la canción</button>`;
+ m.innerHTML=h;m.dataset.si=si;m.dataset.j=j;m.hidden=false;
+ const w=m.offsetWidth,hh=m.offsetHeight;m.style.left=Math.max(8,Math.min(innerWidth-w-8,cx))+'px';m.style.top=Math.max(8,Math.min(innerHeight-hh-8,cy))+'px'}
+$('#pmenu').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b||b.disabled)return;const m=$('#pmenu'),si=+m.dataset.si,j=+m.dataset.j,x=S.secs[si],a=b.dataset.pm;if(!x)return;
+ m.hidden=true;S.cur=si;
+ if(a==='cc'){setClip(x.t,[x.prog[j]],true);return toast('Copiado: '+cname(x.prog[j])+' · ahora mantén apretada otra parte y elige Pegar')}
+ if(a==='pc'){setClip(x.t,x.prog);return toast('Copiados '+nAc(x.prog.length)+' de '+x.t+' · ahora mantén apretada otra parte y elige Pegar')}
+ if(a==='pj'||a==='pa'||a==='pp'){if(!CLIP)return;pushU();const add=clone(CLIP.prog);
+  if(a==='pp')x.prog=add;else if(a==='pj')x.prog.splice(j+1,0,...add);else x.prog.push(...add);
+  S.sel=a==='pj'?j+add.length:x.prog.length-1;live=null;S.ttpl=false;render();return toast('Pegado en '+x.t+': '+add.map(cname).join(' – '))}
+ if(a==='dup'){addSec(x.k,x);S.tsel=S.song.indexOf(sec().t);return render()}
+ if(a==='ren'){renamePart(x);return render()}
+ if(a==='ty'){retype(x,b.dataset.k);return render()}
+ if(a==='cx'||a==='rm'){S.sel=j>=0?j:S.sel;render();const t=$(`#tedit [data-a="${a}"]`);if(t)t.click()}};
+addEventListener('pointerdown',e=>{if(!e.target.closest('#pmenu'))$('#pmenu').hidden=true},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#pmenu').hidden=true});
+// clic derecho (mouse) en una parte o un acorde de la Playlist
+let lastPT='mouse',CT=null;
+$('#tin').addEventListener('pointerdown',e=>{lastPT=e.pointerType;const c=e.target.closest('.tcc');
+ if(c&&!c.dataset.add&&e.pointerType!=='mouse'){const x0=e.clientX,y0=e.clientY;CT={id:e.pointerId,x:x0,y:y0,tm:setTimeout(()=>{CT.fired=true;navigator.vibrate&&navigator.vibrate(15);openPM(+c.dataset.s,+c.dataset.j,x0,y0)},450)}}},true);
+addEventListener('pointermove',e=>{if(CT&&e.pointerId===CT.id&&(Math.abs(e.clientX-CT.x)>8||Math.abs(e.clientY-CT.y)>8)){clearTimeout(CT.tm);CT=null}});
+const ctEnd=()=>{if(!CT)return;clearTimeout(CT.tm);if(CT.fired){trkDragged=true;setTimeout(()=>trkDragged=false,80)}CT=null};
+addEventListener('pointerup',ctEnd);addEventListener('pointercancel',()=>{if(CT){clearTimeout(CT.tm);CT=null}});
+$('#tin').oncontextmenu=e=>{e.preventDefault();if(lastPT!=='mouse')return;const c=e.target.closest('.tcc'),sg=e.target.closest('.tseg');
+ if(c&&!c.dataset.add)return openPM(+c.dataset.s,+c.dataset.j,e.clientX,e.clientY);
+ if(sg){const si=S.secs.findIndex(x=>x.t===S.song[+sg.dataset.i]);if(si>=0)openPM(si,-1,e.clientX,e.clientY)}};
 // mantener apretado un bloque y arrastrarlo para cambiar el orden
 $('#tin').addEventListener('pointerdown',e=>{trkTouch=Date.now();const k=e.target.closest('.tblk');if(!k)return;const seg=k.parentNode,mouse=e.pointerType==='mouse';
  TD={seg,i:+seg.dataset.i,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,dx:0,mouse};
@@ -2199,14 +2257,16 @@ $('#tin').addEventListener('pointerdown',e=>{trkTouch=Date.now();const k=e.targe
 addEventListener('pointermove',e=>{if(!TD||e.pointerId!==TD.id)return;const dx=e.clientX-TD.x,dy=e.clientY-TD.y;
  if(!TD.on){if(Math.abs(dx)>8||Math.abs(dy)>8){clearTimeout(TD.tm);if(TD.mouse&&Math.abs(dx)>8){TD.on=true;TD.seg.classList.add('drag')}else{TD=null;return}}else return}
  TD.dx=dx;TD.seg.style.transform=`translateX(${dx}px)`});
-function trkDrop(ok){if(!TD)return;clearTimeout(TD.tm);const d=TD;TD=null;if(!d.on)return;d.seg.style.transform='';d.seg.classList.remove('drag');if(!ok||Math.abs(d.dx)<10)return;
+function trkDrop(ok){if(!TD)return;clearTimeout(TD.tm);const d=TD;TD=null;if(!d.on)return;d.seg.style.transform='';d.seg.classList.remove('drag');
+ if(ok&&!d.mouse&&Math.abs(d.dx)<10){trkDragged=true;setTimeout(()=>trkDragged=false,80);const si=S.secs.findIndex(x=>x.t===S.song[d.i]);if(si>=0)openPM(si,-1,d.x,d.y);return}
+ if(!ok||Math.abs(d.dx)<10)return;
  const segs=TRK.segs,me=segs.find(o=>o.i===d.i);if(!me)return;const cx=me.x0+me.w/2+d.dx,to=segs.filter(o=>o.i!==d.i&&o.x0+o.w/2<cx).length;
  const g=S.song,[t]=g.splice(d.i,1);g.splice(to,0,t);S.tsel=to;trkDragged=true;setTimeout(()=>trkDragged=false,60);render();toast(t+' movida a la posición '+(to+1))}
 addEventListener('pointerup',()=>trkDrop(true));addEventListener('pointercancel',()=>trkDrop(false));
 $('#tscroll').addEventListener('touchmove',e=>{if(TD&&TD.on)e.preventDefault()},{passive:false});
 $('#tscroll').addEventListener('wheel',()=>trkTouch=Date.now(),{passive:true});
 // editor de la parte
-$('#tedit').onclick=e=>{const b0=e.target.closest('button');if(b0){const a0=b0.dataset.a;if(a0==='g1'){S.rkv='bank';setTab('beat');$('#panel').scrollTop=0;return}if(a0==='g2'){setTab('prog');$('#panel').scrollTop=0;return}if(a0==='rec')return recoverPrev()}
+$('#tedit').onclick=e=>{const b0=e.target.closest('button');if(b0){const a0=b0.dataset.a;if(a0==='g1'){S.rkv='bank';setTab('beat');$('#panel').scrollTop=0;return}if(a0==='g2'){setTab('prog');$('#panel').scrollTop=0;return}if(a0==='rec')return recoverPrev();if(a0==='pm'){const r=b0.getBoundingClientRect();return openPM(S.cur,-1,r.right-250,r.bottom+6)}}
  const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,x=sec(),p=S.prog,i=S.sel,g=S.song,ts=trkSel();
  if(a==='nk'){S.tadd=false;addSec(b.dataset.k);S.tsel=S.song.length-1;S.ttpl=false;render();return}
  if(a==='nkx'){S.tadd=false;renderTedit();return}
@@ -2563,7 +2623,7 @@ async function saveProj(){
 function loadProj(txt,fname){let o;try{o=JSON.parse(txt)}catch(e){o=null}
  if(!o||o.app!=='asistente-musical'||!Array.isArray(o.secs)||!o.secs.length)return toast('Ese archivo no es un proyecto de Asistente Musical (.amus)');
  if(P)stop();
- o.secs=o.secs.filter(x=>x&&x.t).map(x=>({t:String(x.t),k:x.k||String(x.t).replace(/\d+$/,''),prog:Array.isArray(x.prog)?x.prog.filter(c=>c&&c.r!=null&&Q[c.q]):[],reps:Math.min(4,Math.max(1,x.reps|0||1))}));
+ o.secs=o.secs.filter(x=>x&&x.t).map(x=>({...(x.n?{n:String(x.n).slice(0,40)}:{}),t:String(x.t),k:x.k||String(x.t).replace(/\d+$/,''),prog:Array.isArray(x.prog)?x.prog.filter(c=>c&&c.r!=null&&Q[c.q]):[],reps:Math.min(4,Math.max(1,x.reps|0||1))}));
  for(const k of PJ_KEYS)if(o[k]!=null)S[k]=o[k];
  if(!Array.isArray(S.song))S.song=S.secs.map(x=>x.t);S.song=S.song.filter(t=>S.secs.some(x=>x.t===t));
  if(!STY[S.style])S.style='neo';if(!METERS[S.meter])S.meter='4/4';if(!PAT[S.pat]||PAT[S.pat].m!==S.meter)S.pat=patsOf(S.meter)[0];S.beat=o.beat&&o.beat.on!==false?beatClean(o.beat):beatFromPat(S.pat);S.rhy=o.rhy&&o.rhy.n?o.rhy:{k:S.pat,v:'base',n:PAT[S.pat].n};fillPat();$('#tmeter').value=S.meter;

@@ -19,6 +19,7 @@ Versión 3.0.
 - **Proyectos:** botones Nuevo, Abrir y Guardar. Guarda en un archivo propio (`.amus`): en el computador eliges dónde (por ejemplo el Escritorio); en el celular queda en Descargas. También sirve Ctrl+S.
 - **Modo kiosko:** pantalla completa, que gira con el equipo (vertical u horizontal); en el celular acostado las ventanas pasan a una barra lateral. Se puede desactivar en Ajustes.
 - **Partes de la canción:** B1 (verso), B2, C1 (coro), C2, S1 (solo), P1 (puente), F1 (final), más intro y pre-coro. Cada parte tiene su progresión, y el mapa define en qué orden suena la canción.
+- **Menú de cada parte y acorde:** clic derecho en el computador, o mantener apretado y soltar en el celular (también el botón **⋯ Más** de la parte). Copiar y pegar acordes entre partes (al final, después de un acorde o reemplazando), duplicar, cambiar el nombre (por ejemplo "Intro de piano"), cambiar el tipo (Verso → Coro) y quitar.
 - **Asesor:**
   - Para la mano izquierda, el siguiente acorde en cuatro niveles: Estándar, Atrevido, Experimental y Fusión.
   - Para la mano derecha, la escala recomendada, las notas guía (3ª y 7ª) y las tensiones.
