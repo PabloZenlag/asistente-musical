@@ -105,6 +105,27 @@ html.land .imp{flex-direction:row;align-items:center;gap:8px;padding:0 4px 3px}h
 .tmemo{width:100%;resize:vertical;min-height:38px;margin:2px 0 10px;padding:8px 10px;border-radius:8px;border:1px solid #000;background:#140a10;color:var(--ink);font:inherit;font-size:14px}
 html.st #toast{bottom:calc(var(--kbh,140px) + 86px + env(safe-area-inset-bottom))}html.land #toast{bottom:calc(var(--kbh) + 50px)}
 #gmenu[hidden]{display:none}#gmenu{max-width:min(340px,calc(100vw - 16px))}
+
+/* ---- mástil de guitarra ---- */
+.instv{flex:none}.instv button{min-height:28px;padding:0 8px;font-size:13px}
+@media(max-width:700px){.instv button span{display:none}}
+.pfoot.gtr .kbw{display:none}.pfoot:not(.gtr) .gfb{display:none}
+.gfb{height:calc(var(--kbh,140px) + 22px);display:flex;flex-direction:column;background:#0d070b}
+.gfh{display:flex;align-items:center;gap:6px;height:24px;padding:0 4px;font-size:12.5px;color:var(--mut)}.gfh b{color:var(--gold);font-size:13px}
+.gfh button{min-height:22px;min-width:28px;padding:0 6px;font-size:11px}.gfh button:disabled{opacity:.35}
+.gfbd{position:relative;flex:1;margin:2px 4px 14px;background:linear-gradient(90deg,#140a0f 0 22px,transparent 22px),linear-gradient(180deg,#3a2418,#2a180f);border-radius:4px}.gnut{position:absolute;top:0;bottom:0;left:20px;width:5px;background:#e9dcc8;border-radius:2px}
+.gfr{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(90deg,#8d8a86,#d8d4cc,#8d8a86)}
+.gin{position:absolute;width:9px;height:9px;border-radius:50%;background:#d9cbb4;opacity:.45;transform:translate(-50%,-50%)}
+.gstr{position:absolute;left:0;right:0;background:linear-gradient(#f2eee6,#9a948a);transform:translateY(-50%);box-shadow:0 1px 1px #0008}
+.gsl{position:absolute;left:-18px;font-size:10px;color:var(--mut);transform:translateY(-50%);width:12px;text-align:right}
+.gfn{position:absolute;bottom:-14px;font-size:10px;color:var(--mut);transform:translateX(-50%)}
+.gsc{position:absolute;width:9px;height:9px;border-radius:50%;background:#e0457b;transform:translate(-50%,-50%);opacity:.85}.gsc.r{background:#7a0f3b;box-shadow:0 0 0 2px #ffd6e6}
+.gch{position:absolute;min-width:22px;height:22px;padding:0 3px;border-radius:11px;background:#f3c14b;color:#1c0a13;font-size:11px;font-weight:800;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #1c0a13}
+.gch.r{background:#ff8a5c}
+.gmx{position:absolute;left:11px;font-size:11px;color:#ff9a8a;transform:translate(-50%,-50%)}
+.gon{position:absolute;min-width:24px;height:24px;padding:0 3px;border-radius:12px;background:#1fd655;color:#04310f;font-size:11px;font-weight:800;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #0b7a2c,0 0 12px #1fd65588;z-index:3}
+.gfbd{margin-left:24px}
+.gfb{min-height:150px}html.land .gfb{height:calc(var(--kbh) + 20px);min-height:124px}html.land .gch,html.land .gon{min-width:16px;height:16px;font-size:9px;box-shadow:0 0 0 1px #1c0a13}html.land .gsc{width:7px;height:7px}
 </style>
 <script>
 // Pantalla de clave: solo en el enlace de GitHub Pages (no en el programa de Windows ni en Claude).
@@ -767,7 +788,7 @@ html.land .lcd.pos{display:none}
   <div class="pv" id="pv-prog" hidden></div>
   <div class="pv" id="pv-snd" hidden><div class="pgrid" id="setgrid"></div></div>
  </main>
- <footer class="pfoot" id="slot-kb"><div class="imp" id="imp"><div class="imp1"><span class="impl">IMPROVISA</span><span class="impc" id="impc"></span><b id="impn"></b><span class="grow"></span><button id="impp" aria-label="Escala anterior">◀</button><span id="impi"></span><button id="impx" aria-label="Otra escala">▶</button><button id="impv" title="Mostrar la escala en el teclado (puntos rosados)">Teclado</button></div><div class="imp2" id="imp2"></div></div></footer>
+ <footer class="pfoot" id="slot-kb"><div class="imp" id="imp"><div class="imp1"><div class="seg instv" id="instv" role="group" aria-label="Instrumento de abajo"><button data-v="piano" title="Piano">🎹<span> Piano</span></button><button data-v="guitar" title="Guitarra: mástil">🎸<span> Guitarra</span></button></div><span class="impl">IMPROVISA</span><span class="impc" id="impc"></span><b id="impn"></b><span class="grow"></span><button id="impp" aria-label="Escala anterior">◀</button><span id="impi"></span><button id="impx" aria-label="Otra escala">▶</button><button id="impv" title="Mostrar la escala en el teclado y en el mástil (puntos rosados)">Escala</button></div><div class="imp2" id="imp2"></div></div><div class="gfb" id="gfb"><div class="gfh"><span id="gfc"></span><span class="grow"></span><button id="gfp" aria-label="Forma anterior">◀</button><button id="gfn" aria-label="Otra forma del acorde">▶</button></div><div class="gfbd"></div></div></footer>
  <button id="aiFab" aria-haspopup="dialog" aria-controls="ai" title="Pedir ideas a Claude"><b>✦</b>Claude</button>
  <section class="ais" id="ai" role="dialog" aria-label="Claude, asistente de composición" hidden>
   <div class="aih"><h2><b>✦</b> Claude <span class="aisub">· ideas para tu tema</span></h2><button id="ainew" title="Empezar otra conversación">Nueva</button><button id="aicfg" title="Clave de la API">Clave</button><button id="aix" aria-label="Cerrar">✕</button></div>
@@ -1933,6 +1954,52 @@ function impStep(d){const n=IMP.L.length;if(!n)return;S.impK=((Math.min(S.impK||
  const x=IMP.L[S.impK];if(x&&!P){audio();A.ac.resume();const t0=A.ac.currentTime+.03,b=60+x.r-(x.r>6?12:0);[...SC[x.k].i,12].forEach((v,j)=>play(S.liveInst,b+v,t0+j*.14,.5,A.live)(t0+j*.14+.2))}}
 $('#impp').onclick=()=>impStep(-1);$('#impx').onclick=()=>impStep(1);
 $('#impv').onclick=()=>{S.impShow=S.impShow===false;save();IMP.k='';paintKb()};
+// ---------- GUITARRA: mástil que muestra en guitarra lo que tocas en el piano
+const GT=[64,59,55,50,45,40];                       // afinación estándar, de la 1ª (Mi agudo) a la 6ª (Mi grave)
+const GV={};let gPos=0,gLast=5;
+function gFrets(){const w=($('#gfb')||{}).clientWidth||innerWidth;return Math.max(12,Math.min(17,Math.floor(w/52)))}
+function gVoicings(c,maxF){const key=c.r+c.q+(c.bass??'')+'|'+maxF;if(GV[key])return GV[key];
+ const r=c.r,iv=[...new Set(Q[c.q].i.map(md))],has=x=>iv.includes(x),bp=c.bass!=null?md(c.bass):r;
+ const th=has(3)?3:has(4)?4:has(5)?5:has(2)?2:null,sv=has(10)?10:has(11)?11:(has(9)&&!has(10)&&!has(11)?9:null);
+ const req=[0,th,sv].filter(x=>x!=null);if(has(6)&&!has(7))req.push(6);if(has(8)&&!has(7)&&!has(9))req.push(8);
+ const col=[1,th===4&&has(3)?3:-1,2,sv===10&&has(9)?9:-1,th===3&&has(5)?5:-1,has(7)?6:-1].find(x=>x>=0&&has(x)&&!req.includes(x));
+ const best=[];
+ for(let b=0;b<=maxF-3;b++){const opts=GT.map(o=>{const a=[-1];for(let f=b===0?0:b;f<=b+3;f++)if(f===0||f>=Math.max(1,b))if(has(md(o+f-r)))a.push(f);if(b>0&&has(md(o-r)))a.push(0);return [...new Set(a)]});
+  let top=null;const cur=Array(6);
+  const ev=()=>{let lo=-1;for(let s=5;s>=0;s--)if(cur[s]>=0){lo=s;break}if(lo<0)return;
+   if(md(GT[lo]+cur[lo])!==bp)return;let n=0,inner=0,span=[99,-1],fr=[],got=new Set(),dup=0;
+   for(let s=lo;s>=0;s--){const f=cur[s];if(f<0){if(n>0)inner++;continue}n++;const i=md(GT[s]+f-r);if(got.has(i)&&(i===th||i===sv))dup++;got.add(i);if(f>0){fr.push(f);span[0]=Math.min(span[0],f);span[1]=Math.max(span[1],f)}}
+   if(n<3||inner>1||!req.every(x=>got.has(x)))return;if(fr.length&&span[1]-span[0]>3)return;
+   const mn=span[0],barre=fr.filter(f=>f===mn).length;if(fr.length-(barre>1?barre-1:0)>4)return;
+   if(fr.length&&mn>4&&cur.some(f=>f===0))return;
+   const sc=n*2+(col!=null&&got.has(col)?3:0)-(fr.length?span[1]-span[0]:0)-(fr.length?mn:0)*.3-inner*2.5-dup*1.5-(n===3?2:0)+(lo>=4?1:0);
+   if(!top||sc>top.sc)top={f:[...cur],sc,lo:fr.length?mn:0}};
+  const rec=s=>{if(s<0)return ev();for(const f of opts[s]){cur[s]=f;rec(s-1)}};rec(5);
+  if(top&&!best.some(x=>x.f.join()===top.f.join()))best.push(top)}
+ const out=best.sort((a,b)=>b.sc-a.sc).slice(0,5).sort((a,b)=>a.lo-b.lo);return GV[key]=out}
+function gPlace(n,anchor,maxF){while(n<40)n+=12;while(n>GT[0]+maxF)n-=12;let bst=null;
+ GT.forEach((o,s)=>{const f=n-o;if(f<0||f>maxF)return;const d=Math.abs(f-anchor)+(s===0||s===5?.3:0);if(!bst||d<bst.d)bst={s,f,d}});return bst}
+function paintFb(){const box=$('#gfb');if(!box||!$('.pfoot').classList.contains('gtr'))return;const F=gFrets(),c=IMP.c,sc=IMP.sc;
+ const V=c?gVoicings(c,F):[];if(gPos>=V.length)gPos=0;const v=V[gPos];
+ const col=f=>f===0?'11px':`calc(22px + (100% - 22px) * ${((f-.5)/F).toFixed(4)})`,fx=f=>`calc(22px + (100% - 22px) * ${(f/F).toFixed(4)})`,y=s=>8+s*(84/5),lab=n=>nn(md(n));let h='';
+ h+='<i class="gnut"></i>';for(let f=1;f<=F;f++)h+=`<i class="gfr" style="left:${fx(f)}"></i>`;
+ for(const f of [3,5,7,9,12,15,17])if(f<=F)h+=f===12?`<i class="gin" style="left:${col(f)};top:29%"></i><i class="gin" style="left:${col(f)};top:71%"></i>`:`<i class="gin" style="left:${col(f)};top:50%"></i>`;
+ GT.forEach((o,s)=>{h+=`<i class="gstr" style="top:${y(s)}%;height:${1+s*.4}px"></i><b class="gsl" style="top:${y(s)}%">${lab(o)}</b>`});
+ for(let f=1;f<=F;f++)h+=`<small class="gfn" style="left:${col(f)}">${f}</small>`;
+ if(sc&&S.impShow!==false)GT.forEach((o,s)=>{for(let f=0;f<=F;f++){const pc=md(o+f);if(sc.p.includes(pc))h+=`<i class="gsc${pc===sc.r?' r':''}" style="left:${col(f)};top:${y(s)}%"></i>`}});
+ if(v)v.f.forEach((f,s)=>{if(f<0){h+=`<b class="gmx" style="top:${y(s)}%">✕</b>`;return}const i=md(GT[s]+f-c.r);h+=`<b class="gch${i===0?' r':''}" style="left:${col(f)};top:${y(s)}%">${ivName(c,i)}</b>`});
+ const notes=[...held].sort((a,b)=>a-b),LH=S.hands?notes.filter(n=>n<S.split):[],RH=S.hands?notes.filter(n=>n>=S.split):notes;
+ const anc=v?Math.max(1,v.lo+1):gLast;
+ for(const n of (live?RH:notes)){const p=gPlace(n,anc,F);if(!p)continue;if(RH.includes(n))gLast=p.f;h+=`<b class="gon" style="left:${col(p.f)};top:${y(p.s)}%">${nn(md(n))}</b>`}
+ box.querySelector('.gfbd').innerHTML=h;
+ $('#gfc').innerHTML=c?`<b>${esc(cname(c))}</b> ${v?(v.lo&&!(v.lo<=4&&v.f.includes(0))?'desde el traste '+v.lo:'en posición abierta'):'sin forma cómoda'}${V.length>1?` · forma ${gPos+1}/${V.length}`:''}`:'Toca un acorde con la mano izquierda o elige una progresión';
+ $('#gfp').disabled=$('#gfn').disabled=V.length<2}
+function setInst(v){S.inst=v==='guitar'?'guitar':'piano';save();$('.pfoot').classList.toggle('gtr',S.inst==='guitar');$$('#instv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.inst));paintKb()}
+$('#instv').onclick=e=>{const b=e.target.closest('button');if(b)setInst(b.dataset.v)};
+$('#gfp').onclick=()=>{const n=gVoicings(IMP.c,gFrets()).length;if(n){gPos=(gPos-1+n)%n;paintFb()}};
+$('#gfn').onclick=()=>{const n=gVoicings(IMP.c,gFrets()).length;if(n){gPos=(gPos+1)%n;paintFb()}};
+addEventListener('resize',()=>paintFb());
+window.AMG={shapes:()=>IMP.c?gVoicings(IMP.c,gFrets()).map(x=>x.f.slice().reverse().map(f=>f<0?'x':f).join('-')):[]};
 // progresiones y círculo
 function build(T){const old=S.key.m;S.key.m=T.m;const p=T.s.map(([g,fm,b,q])=>({r:md(S.key.t+g),q:q||mk(md(S.key.t+g),fm),b:b||4}));
  const rs=p.map(roman).join(' – '),cs=p.map(c=>cname(c)).join(' – ');S.key.m=old;return {p,rs,cs}}
@@ -1976,7 +2043,8 @@ function relabel(){$$('.wk span').forEach(s=>{const m=+s.parentNode.dataset.m;s.
 function paintKb(v){if(!v){let h=hover;if(!h&&S.mode==='rehar')h=RH.cur;if(!h&&(P||S.mode!=='free')&&S.mode!=='rehar')h=playChord();if(!h&&!live)h=S.prog[S.sel];v=h?voice(h,(timeline().V[S.sel]||{}).up):{up:[],bass:-1}}
  const perf=S.mode!=='free'&&S.bassZone;renderImp();const so=IMP.sc||scOn;
  for(const m in KE){const e=KE[m],n=+m;e.classList.toggle('on',!!vo[n]||held.has(n));e.classList.toggle('h',v.up.includes(n));e.classList.toggle('bs',v.bass===n);
-  e.classList.toggle('sc',!!so&&so.p.includes(n%12));e.classList.toggle('scr',!!so&&so.r===n%12);e.classList.toggle('sp',(S.hands||perf)&&n===S.split);e.classList.toggle('lz',!!S.hands&&n<S.split)}}
+  e.classList.toggle('sc',!!so&&so.p.includes(n%12));e.classList.toggle('scr',!!so&&so.r===n%12);e.classList.toggle('sp',(S.hands||perf)&&n===S.split);e.classList.toggle('lz',!!S.hands&&n<S.split)}
+ try{paintFb()}catch(err){}}
 
 // ---------- piano roll
 const RO={x0:0,sel:new Set(),drag:null},cv=$('#roll'),g2=cv.getContext('2d'),GUT=48,LANE=34;
@@ -2735,7 +2803,7 @@ function studioTick(){let s='1:1';
   s=(Math.floor(b/4)+1)+':'+(Math.floor((b%4)/4*BS()/PULSE())+1)}
  if(s!==posK){posK=s;$('#tpos').textContent=s}
  const on=!!P;if($('#tplay').classList.contains('on')!==on){$('#tplay').classList.toggle('on',on);$('#tplay').textContent=on?'❚❚':'▶'}}
-buildKb();fillSplit();syncCtl();setTab(S.tab||'trk');render();midi();
+buildKb();fillSplit();syncCtl();setInst(S.inst);setTab(S.tab||'trk');render();midi();
 requestAnimationFrame(()=>{const w=$('.kbw');if(w.scrollWidth>w.clientWidth)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2});
 [S.liveInst,S.compInst,S.bassInst].forEach(loadInst);
 requestAnimationFrame(raf);
