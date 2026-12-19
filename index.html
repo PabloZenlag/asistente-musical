@@ -126,6 +126,25 @@ html.st #toast{bottom:calc(var(--kbh,140px) + 86px + env(safe-area-inset-bottom)
 .gon{position:absolute;min-width:24px;height:24px;padding:0 3px;border-radius:12px;background:#1fd655;color:#04310f;font-size:11px;font-weight:800;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #0b7a2c,0 0 12px #1fd65588;z-index:3}
 .gfbd{margin-left:24px}
 .gfb{min-height:150px}html.land .gfb{height:calc(var(--kbh) + 20px);min-height:124px}html.land .gch,html.land .gon{min-width:16px;height:16px;font-size:9px;box-shadow:0 0 0 1px #1c0a13}html.land .gsc{width:7px;height:7px}
+
+/* ---- tonalidad: campo armónico ---- */
+.kp{margin-bottom:14px}.kph{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.kph h2{margin:0;flex:1 1 auto}.kph select{min-height:38px}
+.kpsc{margin:8px 0;font-size:14px}.kpo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}.kpo .seg[hidden]{display:none}
+.kfield{display:grid;grid-template-columns:repeat(7,minmax(108px,1fr));gap:6px;overflow-x:auto;padding-bottom:4px}
+.kd{position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 8px 10px;border-radius:10px;background:#1c0f17;border:1px solid #000;border-top:4px solid var(--fc);cursor:pointer;min-width:0}
+.kd.fT{--fc:#43d3c8}.kd.fSD{--fc:#f4c04e}.kd.fD{--fc:#ff6a4a}.kd.cur{box-shadow:0 0 0 2px #fff inset}
+.kd:hover{background:#26131f}.kdr{font-weight:900;font-size:18px;color:var(--fc)}.kd b{font-size:15px}
+.kdf{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--fc)}.kdm{font-size:12px;color:var(--txt,#fbefe8)}.kdw{font-size:11.5px;color:var(--mut);line-height:1.3}
+.kd [data-add],.kx [data-add]{position:absolute;top:4px;right:4px;min-height:26px;min-width:26px;padding:0;border-radius:50%;font-size:14px}
+b.fT{color:#43d3c8}b.fSD{color:#f4c04e}b.fD{color:#ff6a4a}
+.kmore{margin-top:10px;border-top:1px solid #000;padding-top:8px}.kmore summary{cursor:pointer;font-weight:800;font-size:14.5px;padding:4px 0}.kmore summary .k{font-weight:400;font-size:12.5px}
+.kxs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kx{position:relative;display:flex;flex-direction:column;padding:6px 34px 6px 10px;border-radius:9px;background:#1c0f17;border:1px solid #000;cursor:pointer;min-width:96px}.kx:hover{background:#26131f}
+.kx b{font-size:12px;color:var(--gold)}.kx>span{font-size:14px;font-weight:700}
+.kcad{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #00000066}.kcad>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.kcad .krn{font-size:12.5px;color:var(--gold);font-weight:800}.kcad .kcn{font-size:15px;font-weight:700}.kcad small{font-size:12px;color:var(--mut)}.kcad button{flex:none;min-height:36px;padding:0 10px}
+#kplib{margin-top:12px;width:100%}.tmo{min-height:32px;padding:0 10px;font-size:12.5px}.tmo[aria-pressed=true]{background:var(--gold);color:#1c0a13}
+@media(max-width:700px){.kfield{grid-template-columns:repeat(7,124px)}.kdf{font-size:10px;letter-spacing:0}.kph h2{font-size:18px}}
 </style>
 <script>
 // Pantalla de clave: solo en el enlace de GitHub Pages (no en el programa de Windows ni en Claude).
@@ -935,7 +954,16 @@ html.land .lcd.pos{display:none}
 
 <!-- BIBLIOTECA -->
 <section class="tab circ" id="t-prog" hidden><div class="wrap">
- <div class="sgh"><h2 id="libh">Biblioteca de progresiones</h2><span class="chips" id="tf"><button data-v="all">Todas</button><button data-v="jazz">Jazz</button><button data-v="blues">Blues</button><button data-v="funk">Funk</button><button data-v="soul">Soul y R&amp;B</button><button data-v="neo">Neo-soul</button><button data-v="gospel">Gospel</button><button data-v="hiphop">Hip hop</button><button data-v="reggae">Reggae</button><button data-v="bossa">Bossa nova</button><button data-v="latin">Latino</button><button data-v="odd">3/4 · 6/8 · otros</button></span></div>
+ <div class="card kp" id="kp">
+  <div class="kph"><h2>Tonalidad: <span id="kpt"></span></h2><select id="kpk" aria-label="Tónica"></select><div class="seg" id="kpm"><button data-v="maj">Mayor</button><button data-v="min">Menor</button><button data-v="blues">Blues</button></div></div>
+  <p class="kpsc" id="kpsc"></p>
+  <div class="kpo"><span class="k">Campo armónico</span><div class="seg" id="kps"><button data-v="3">Tríadas</button><button data-v="7">Con 7ª</button><button data-v="x">Extendidos</button></div><div class="seg" id="kpmm"><button data-v="nat">Natural</button><button data-v="har">Armónica</button><button data-v="mel">Melódica</button></div></div>
+  <div class="kfield" id="kfield"></div>
+  <p class="k">Toca un acorde para oírlo · ＋ lo agrega a la parte · <b class="fT">Tónica</b> = reposo · <b class="fSD">Subdominante</b> = se aleja · <b class="fD">Dominante</b> = tensión que pide volver. Debajo de cada acorde, el modo para improvisar.</p>
+  <div id="kres"></div>
+  <button class="pri" id="kplib"></button>
+ </div>
+ <div class="sgh"><h2 id="libh">Biblioteca de progresiones</h2><button id="tmo" class="tmo"></button><span class="chips" id="tf"><button data-v="all">Todas</button><button data-v="jazz">Jazz</button><button data-v="blues">Blues</button><button data-v="funk">Funk</button><button data-v="soul">Soul y R&amp;B</button><button data-v="neo">Neo-soul</button><button data-v="gospel">Gospel</button><button data-v="hiphop">Hip hop</button><button data-v="reggae">Reggae</button><button data-v="bossa">Bossa nova</button><button data-v="latin">Latino</button><button data-v="odd">3/4 · 6/8 · otros</button></span></div>
  <div class="cg">
   <div><svg id="wheel" viewBox="0 0 320 320" role="img" aria-label="Círculo de quintas"></svg>
    <p class="k" style="text-align:center">Círculo de quintas: toca una nota para cambiar la tonalidad. Resaltados: los acordes de tu tonalidad.</p></div>
@@ -1055,9 +1083,9 @@ const Q={
  maj7:{i:[0,4,7,11],s:'maj7'},maj9:{i:[0,4,7,11,14],s:'maj9'},'69':{i:[0,4,7,9,14],s:'6/9'},'6':{i:[0,4,7,9],s:'6'},add9:{i:[0,4,7,14],s:'add9'},
  m7:{i:[0,3,7,10],s:'m7'},m9:{i:[0,3,7,10,14],s:'m9'},m11:{i:[0,3,7,10,14,17],s:'m11'},m6:{i:[0,3,7,9],s:'m6'},mmaj7:{i:[0,3,7,11],s:'m(maj7)'},
  '7':{i:[0,4,7,10],s:'7'},'9':{i:[0,4,7,10,14],s:'9'},'13':{i:[0,4,7,10,14,21],s:'13'},'7b9':{i:[0,4,7,10,13],s:'7(b9)'},'7s9':{i:[0,4,7,10,15],s:'7(#9)'},'9sus':{i:[0,5,7,10,14],s:'9sus4'},'7sus':{i:[0,5,7,10],s:'7sus4'},
- m7b5:{i:[0,3,6,10],s:'m7(b5)'},dim7:{i:[0,3,6,9],s:'°7'},dim:{i:[0,3,6],s:'°'}
+ m7b5:{i:[0,3,6,10],s:'m7(b5)'},dim7:{i:[0,3,6,9],s:'°7'},dim:{i:[0,3,6],s:'°'},aug:{i:[0,4,8],s:'+'},maj7s5:{i:[0,4,8,11],s:'maj7(#5)'}
 };
-const FAM={maj:'maj',maj7:'maj',maj9:'maj','69':'maj','6':'maj',add9:'maj',m:'min',m7:'min',m9:'min',m11:'min',m6:'min',mmaj7:'min','7':'dom','9':'dom','13':'dom','7b9':'dom','7s9':'dom','9sus':'dom','7sus':'dom',m7b5:'hdim',dim7:'dim',dim:'dim'};
+const FAM={maj:'maj',maj7:'maj',maj9:'maj','69':'maj','6':'maj',add9:'maj',m:'min',m7:'min',m9:'min',m11:'min',m6:'min',mmaj7:'min','7':'dom','9':'dom','13':'dom','7b9':'dom','7s9':'dom','9sus':'dom','7sus':'dom',m7b5:'hdim',dim7:'dim',dim:'dim',aug:'maj',maj7s5:'maj'};
 const STY={
  jazz:{n:'Jazz',maj:'maj7',min:'m7',dom:'13',hdim:'m7b5',dim:'dim7'},
  blues:{n:'Blues',maj:'7',min:'m7',dom:'9',hdim:'m7b5',dim:'dim7'},
@@ -2004,8 +2032,9 @@ window.AMG={shapes:()=>IMP.c?gVoicings(IMP.c,gFrets()).map(x=>x.f.slice().revers
 function build(T){const old=S.key.m;S.key.m=T.m;const p=T.s.map(([g,fm,b,q])=>({r:md(S.key.t+g),q:q||mk(md(S.key.t+g),fm),b:b||4}));
  const rs=p.map(roman).join(' – '),cs=p.map(c=>cname(c)).join(' – ');S.key.m=old;return {p,rs,cs}}
 const TF={odd:/Compás/,jazz:/Jazz/,soul:/Soul|R&B/,rnb:/R&B/,neo:/Neo-soul|Lo-fi/,gospel:/Gospel/,funk:/Funk/,blues:/Blues/,hiphop:/Hip hop/,reggae:/Reggae/,bossa:/Bossa/,latin:/Latino/};
-function renderTpl(){const F=S.tf;$('#libh').innerHTML=S.rhy?'Progresiones para tu ritmo <span class="libr">'+esc(rhyName())+' · '+mtr()+'</span>':'Biblioteca de progresiones';$$('#tf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F));
- $('#tpls').innerHTML=TPL.map((T,i)=>[T,i]).filter(([T])=>F==='all'||TF[F].test(T.g)).map(([T,i])=>{const b=build(T);
+function renderTpl(){const F=S.tf;try{renderKey()}catch(err){console.error(err)}$('#tmo').textContent=S.tmo===false?'Todas las tonalidades':'Solo '+nn(S.key.t)+MODE[S.key.m];$('#tmo').setAttribute('aria-pressed',S.tmo!==false);$('#libh').innerHTML=S.rhy?'Progresiones para tu ritmo <span class="libr">'+esc(rhyName())+' · '+mtr()+'</span>':'Biblioteca de progresiones';$$('#tf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F));
+ const okM=T=>S.key.m==='min'?T.m==='min':T.m!=='min';let LT=TPL.map((T,i)=>[T,i]).filter(([T])=>F==='all'||TF[F].test(T.g)),nm='';if(S.tmo!==false){const L2=LT.filter(([T])=>okM(T));if(L2.length)LT=L2;else nm=`<p class="k">No hay progresiones de este estilo en ${nn(S.key.t)}${MODE[S.key.m]}: se muestran las del otro modo.</p>`}
+ $('#tpls').innerHTML=nm+LT.map(([T,i])=>{const b=build(T);
   return `<div class="tp"><span class="tag">${T.g.replace(/ · Compás [0-9/]+/,'')}${T.r&&!S.rhy?' · '+PAT[T.r].n:''}${(T.ts||'4/4')!=='4/4'?' · <b>'+T.ts+'</b>':''}</span><h3>${T.n}</h3><div class="rs">${b.rs}</div><div class="cs">${b.cs}</div><p>${T.d}</p><div class="row"><button class="pri" data-i="${i}" data-a="t">▶ Usar en ${sec().t}</button></div></div>`}).join('')}
 const RSTY={...RSTY2,funk:'funk',bossa:'bossa',salsa:'latin',bolero:'latin',gosp:'gospel',shuf:'blues',slow:'blues',jazz:'jazz',swing:'jazz',neo:'neo',rnb:'rnb',bbap:'hiphop',soul:'soul',reggae:'reggae'};
 function useTpl(i,playIt,keep){const T=TPL[i];pushU();if(playIt)S.scope='sec',$('#scope').value='sec';const others=S.secs.some(x=>x!==sec()&&x.prog.length);if(!keep&&!others)S.key.m=T.m;S.prog=build(T).p;S.sel=S.prog.length-1;S.pi=0;live=null;
@@ -2032,6 +2061,73 @@ function wheel(){const cx=160,cy=160,t=S.key.t,c=curChord(),cf=fam(c),cmin=cf===
    if(inK||ton)h+=`<text x="${x}" y="${y+8}" fill="${ink}" style="font-size:10px;font-weight:500">${roman({r:root,q:isMin?(df==='hdim'?'m7b5':'m'):(df==='dom'?'7':'maj')})}</text>`}});
  h+=`<circle cx="${cx}" cy="${cy}" r="58" fill="#1c0a13"/><text x="${cx}" y="${cy-10}" fill="#cfadb9" style="font-size:11px;font-weight:500">Tonalidad</text><text x="${cx}" y="${cy+10}" fill="#fbefe8" style="font-size:15px">${nn(t)}${MODE[S.key.m]}</text>`;
  $('#wheel').innerHTML=h}
+
+// ---------- TONALIDAD: campo armónico, funciones y recursos de la tonalidad elegida
+const KSC={maj:[0,2,4,5,7,9,11],nat:[0,2,3,5,7,8,10],har:[0,2,3,5,7,8,11],mel:[0,2,3,5,7,9,11]};
+const KSN={maj:'Escala mayor',nat:'Menor natural (eólica)',har:'Menor armónica',mel:'Menor melódica (jazz)'};
+const KMOD={maj:['Jónica','Dórica','Frigia','Lidia','Mixolidia','Eólica','Locria'],
+ nat:['Eólica','Locria','Jónica','Dórica','Frigia','Lidia','Mixolidia'],
+ har:['Menor armónica','Locria 6ª natural','Jónica #5','Dórica #4','Frigia dominante','Lidia #2','Disminuida'],
+ mel:['Menor melódica','Dórica b2','Lidia aumentada','Lidia b7','Mixolidia b6','Locria #2','Alterada']};
+const KFN={maj:['T','SD','T','SD','D','T','D'],nat:['T','SD','T','SD','D','SD','D'],har:['T','SD','T','SD','D','SD','D'],mel:['T','SD','T','SD','D','SD','D']};
+const KFL={T:'Tónica',SD:'Subdominante',D:'Dominante'};
+const KWHY={maj:['Casa: reposo total','Prepara al V (el ii–V del jazz)','Reemplaza al I con color suave','Se aleja de casa, abre la frase','Tensión máxima: pide volver al I','Relativo menor: reemplaza al I, más triste','Dominante sin raíz (suena como V9)'],
+ nat:['Casa en menor','Prepara al V: el iiø–V del menor','Relativo mayor: luz dentro del menor','Subdominante menor: melancolía','v menor: cierre suave, sonido modal','Color épico: va al V o al i','Subtónica: cierre modal bVI–bVII–i'],
+ har:['Tónica menor con sensible (suena clásico)','Prepara al V7: iiø–V7–i','Aumentado: tensión de cine','IV menor con #4: color flamenco','V7 real con sensible: resuelve fuerte al i','bVI con #2: color árabe/andaluz','Disminuido: dominante sin raíz, resuelve al i'],
+ mel:['i(maj7): tónica menor de cine y jazz','ii con b9: sonido sus(b9)','Aumentado lidio: muy moderno','IV7 lidio b7: sabor soul y bossa en menor','V7 con b13: dominante oscuro','viø: prepara al V','viiø alterado: el V7alt disfrazado']};
+function kChord(sc,i,set){const r=sc[i],iv=k=>md(sc[(i+k)%7]-r),t3=iv(2),t5=iv(4),t7=iv(6),t9=iv(1),t11=iv(3),t13=iv(5);
+ let q=t3===4?(t5===8?'aug':'maj'):(t5===6?'dim':'m');if(set==='3')return q;
+ q={maj:t7===11?'maj7':'7',m:t7===11?'mmaj7':'m7',dim:t7===10?'m7b5':'dim7',aug:'maj7s5'}[q];if(set!=='x')return q;
+ if(q==='maj7'&&t9===2)return 'maj9';
+ if(q==='m7'&&t9===2)return i&&t11===5&&t13===9?'m11':'m9';
+ if(q==='7')return t9===1?'7b9':t13===9?'13':'9';
+ return q}
+const KSUF={maj:'',m:'',dim:'°',aug:'+',maj7:'maj7',maj9:'maj9','69':'6/9',m7:'7',m9:'9',m11:'11',m6:'6',mmaj7:'(maj7)','7':'7','9':'9','13':'13','7b9':'7(b9)','7s9':'7(#9)',m7b5:'ø7',dim7:'°7',maj7s5:'+maj7'};
+function kRN(d,q){let s=RN[md(d)];const f=FAM[q];if(f==='min'||f==='hdim'||f==='dim')s=s.replace(/[IV]+/,m=>m.toLowerCase());return s+(KSUF[q]??'')}
+const kSet=()=>S.kset||'7',kMM=()=>S.kmm||'nat',kScale=()=>S.key.m==='min'?kMM():'maj';
+function kField(){const t=S.key.t,k=kScale(),sc=KSC[k],set=kSet();
+ return sc.map((iv,i)=>{let q=kChord(sc,i,set);if(S.key.m==='blues'&&(i===0||i===3))q=set==='3'?'maj':set==='x'?(i?'9':'13'):'7';
+  return {r:md(t+iv),q,d:iv,fn:KFN[k][i],mode:KMOD[k][i],why:S.key.m==='blues'&&(i===0||i===3)?'En el blues el '+(i?'IV':'I')+' también es dominante (7)':KWHY[k][i]}})}
+function kChip(c,lab,why){return `<span class="kx" data-r="${c.r}" data-q="${c.q}"${why?` title="${esc(why)}"`:''}><b>${lab}</b><span>${esc(cname(c))}</span><button data-add aria-label="Agregar ${esc(cname(c))} a la parte">＋</button></span>`}
+function kSeq(n,L,why){const s=L.map(c=>c.r+':'+c.q).join(','),rn=L.map(c=>kRN(c.r-S.key.t,c.q)).join(' – ');
+ return `<div class="kcad"><div><b>${n}</b><span class="krn">${rn}</span><span class="kcn">${L.map(c=>esc(cname(c))).join(' – ')}</span><small>${why}</small></div><button data-seq="${s}" data-hear>▶</button><button data-seq="${s}">＋ ${sec().t}</button></div>`}
+function renderKey(){if(!$('#kp'))return;const t=S.key.t,min=S.key.m==='min',k=kScale(),F=kField(),cc=curChord(),C=(d,q)=>({r:md(t+d),q});
+ $$('#kpm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.key.m==='blues'?'blues':S.key.m)));[...$('#kpk').options].forEach((o,i)=>o.textContent=nn(i));$('#kpk').value=t;
+ $$('#kps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===kSet()));$$('#kpmm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===kMM()));$('#kpmm').hidden=!min;
+ $('#kpt').textContent=nn(t)+MODE[S.key.m];
+ $('#kpsc').innerHTML=`<b>${KSN[k]}${S.key.m==='blues'?' + 7ª en I y IV':''}:</b> `+KSC[k].map(iv=>nn(t+iv)).join(' · ')+(min?` <span class="k">· ${{nat:'la base del menor; suena modal',har:'sube la 7ª: da el V7 que resuelve fuerte',mel:'sube 6ª y 7ª: la menor del jazz'}[k]}</span>`:'');
+ $('#kfield').innerHTML=F.map(c=>`<div class="kd f${c.fn}${c.r===cc.r&&FAM[c.q]===FAM[cc.q]?' cur':''}" data-r="${c.r}" data-q="${c.q}" title="${esc(c.why)}"><span class="kdr">${kRN(c.d,c.q)}</span><b>${esc(cname(c))}</b><span class="kdf">${KFL[c.fn]}</span><span class="kdm">${c.mode}</span><span class="kdw">${esc(c.why)}</span><button data-add aria-label="Agregar ${esc(cname(c))}">＋</button></div>`).join('');
+ // recursos
+ const tri=KSC[min?'nat':'maj'].map((iv,i)=>({d:iv,q:kChord(KSC[min?'nat':'maj'],i,'3')}));
+ let h='<details class="kmore" open><summary>Dominantes secundarias <span class="k">· el V7 de cada acorde: lo anuncia y lo empuja</span></summary><div class="kxs">';
+ for(const x of tri){if(!x.d||x.q==='dim'||(min&&x.d===7))continue;const tg=C(x.d,x.q==='m'?'m7':'maj7'),dm=C(x.d+7,FAM[tg.q]==='min'?'7b9':'7');h+=kChip(dm,'V7/'+kRN(x.d,x.q),'Resuelve en '+cname(tg))}
+ h+='</div><div class="kxs">';
+ for(const x of tri.slice(1,6)){if(x.q==='dim')continue;const tg=C(x.d,x.q==='m'?'m7':'maj7'),mn=FAM[tg.q]==='min';h+=kChip(C(x.d+2,mn?'m7b5':'m7'),'ii/'+kRN(x.d,x.q),(mn?'iiø–V7 ':'ii–V ')+'hacia '+cname(tg))}
+ h+='</div><p class="k">Arriba: el V7 de cada grado. Abajo: su ii, para armar el ii–V secundario (ej. '+(min?esc(cname(C(7,'m7b5')))+' – '+esc(cname(C(0,'7b9')))+' – '+esc(cname(C(5,'m7'))):esc(cname(C(4,'m7b5')))+' – '+esc(cname(C(9,'7b9')))+' – '+esc(cname(C(2,'m7'))))+').</p></details>';
+ h+='<details class="kmore"><summary>Sustitutos tritonales <span class="k">· cambia un V7 por el 7 que está a 3 tonos: bajo cromático</span></summary><div class="kxs">'+
+  (min?[[0,'m'],[7,'maj'],[5,'m'],[3,'maj'],[8,'maj']]:[[0,'maj'],[7,'maj'],[2,'m'],[5,'maj'],[9,'m']]).map(([d,q])=>kChip(C(d+1,'7'),d?'subV7/'+kRN(d,q):'subV7','En vez de '+cname(C(d+7,'7'))+': baja por semitono a '+cname(C(d,q)))).join('')+'</div></details>';
+ const BOR=min?[[5,'7','IV7','Dórico: el IV mayor del soul y funk en menor'],[2,'m7','ii7','Dórico: ii menor en vez de iiø'],[7,'7b9','V7(b9)','De la armónica: la dominante fuerte'],[0,'maj7','Imaj7','Picardía: terminar en mayor'],[1,'maj7','bIImaj7','Napolitano: color frigio y latino'],[11,'dim7','vii°7','Disminuido de la armónica']]
+  :[[5,'m7','iv7','Subdominante menor: el "amén" melancólico del gospel'],[8,'maj7','bVImaj7','Del menor: color épico, va al V o al I'],[10,'7','bVII7','Backdoor: iv–bVII7–I, muy soul'],[3,'maj7','bIIImaj7','Del menor: sonido rock y neo-soul'],[2,'m7b5','iiø7','ii menor prestado: oscurece el ii–V'],[7,'m7','v7','v menor: prepara al IV como ii–V (v–I7–IV)'],[1,'maj7','bIImaj7','Napolitano: cromático elegante']];
+ h+=`<details class="kmore"><summary>Acordes prestados <span class="k">· intercambio modal: color de ${min?'la tonalidad mayor y de las otras menores':'la tonalidad menor'}</span></summary><div class="kxs">`+BOR.map(([d,q,l,w])=>kChip(C(d,q),l,w)).join('')+'</div></details>';
+ const DIM=min?[[11,'vii°7','Sensible: resuelve al i'],[6,'#iv°7','Entre iv y V'],[1,'#i°7','Del i al ii, cromático']]:[[1,'#i°7','Entre I y ii: I – #i°7 – ii'],[3,'#ii°7','Entre ii y iii: ii – #ii°7 – iii'],[6,'#iv°7','Entre IV y V (o I/5): gospel y blues'],[8,'bvi°7','Bajando: vi – bvi°7 – V']];
+ h+='<details class="kmore"><summary>Disminuidos de paso <span class="k">· unen dos acordes con el bajo por semitono</span></summary><div class="kxs">'+DIM.map(([d,l,w])=>kChip(C(d,'dim7'),l,w)).join('')+'</div></details>';
+ const CAD=min?[['ii–V–i menor',[C(2,'m7b5'),C(7,'7b9'),C(0,'m9')],'La cadencia del jazz en menor'],['Andaluza',[C(0,'m'),C(10,'maj'),C(8,'maj'),C(7,'7')],'Bajada flamenca y latina: i–bVII–bVI–V'],['Eólica',[C(8,'maj7'),C(10,'7'),C(0,'m7')],'bVI–bVII–i: cierre épico, pop y hip hop'],['Plagal menor',[C(5,'m7'),C(0,'m9')],'iv–i: suave y triste'],['Dórica (soul / funk)',[C(0,'m9'),C(5,'9')],'i–IV9: el vaivén del funk y neo-soul'],['Blues menor (final)',[C(8,'7'),C(7,'7s9'),C(0,'m7')],'bVI7–V7–i: el remate del blues menor'],['Picardía',[C(2,'m7b5'),C(7,'7b9'),C(0,'maj9')],'Termina en mayor: final luminoso']]
+  :[['ii–V–I',[C(2,'m9'),C(7,'13'),C(0,'maj9')],'La cadencia del jazz y el soul'],['Turnaround I–vi–ii–V',[C(0,'maj7'),C(9,'7b9'),C(2,'m7'),C(7,'7')],'Para volver al inicio: el vi como dominante'],['Plagal (amén)',[C(5,'maj7'),C(0,'maj7')],'IV–I: gospel e himnos'],['Plagal menor',[C(5,'maj7'),C(5,'m6'),C(0,'maj9')],'IV–iv–I: el clásico del gospel y el soul'],['Backdoor',[C(5,'m7'),C(10,'9'),C(0,'maj9')],'iv–bVII7–I: el final suave del neo-soul'],['Tritonal',[C(2,'m7'),C(1,'7'),C(0,'maj7')],'ii–bII7–I: bajo cromático, muy jazz y bossa'],['Rota (engañosa)',[C(7,'7'),C(9,'m7')],'V–vi: sorprende, la canción sigue'],['Blues (cierre)',[C(7,'9'),C(5,'9'),C(0,'7'),C(7,'7s9')],'V7–IV7–I7–V7: los últimos 4 compases del blues']];
+ h+='<details class="kmore" open><summary>Cadencias y fórmulas <span class="k">· ▶ escucha · ＋ la agrega al final de '+sec().t+'</span></summary>'+CAD.map(([n,L,w])=>kSeq(n,L,w)).join('')+'</details>';
+ $('#kres').innerHTML=h;$('#kplib').textContent='Ver progresiones de jazz, blues, soul… en '+nn(t)+MODE[S.key.m]+' ↓'}
+function kHearSeq(L){audio();A.ac.resume();L.forEach((c,i)=>setTimeout(()=>preview(c),i*900))}
+$('#kp').addEventListener('click',e=>{const sq=e.target.closest('[data-seq]');
+ if(sq){const L=sq.dataset.seq.split(',').map(x=>{const[r,q]=x.split(':');return {r:+r,q}});if(sq.hasAttribute('data-hear'))return kHearSeq(L);
+  pushU();L.forEach(c=>S.prog.push({r:c.r,q:c.q,b:4}));S.sel=S.prog.length-1;live=null;render();toast(L.map(c=>cname(c)).join(' – ')+' → '+sec().t);return}
+ const el=e.target.closest('[data-r]');if(!el)return;const c={r:+el.dataset.r,q:el.dataset.q};
+ if(e.target.closest('[data-add]')){addChord(c);toast(cname(c)+' → '+sec().t)}else preview(c)});
+$('#kpm').onclick=e=>{const b=e.target.closest('button');if(b){$('#km').value=b.dataset.v;$('#km').dispatchEvent(new Event('change'))}};
+$('#kpk').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}"></option>`).join('');
+$('#kpk').onchange=e=>{$('#kt').value=e.target.value;$('#kt').dispatchEvent(new Event('change'))};
+$('#kps').onclick=e=>{const b=e.target.closest('button');if(b){S.kset=b.dataset.v;save();renderKey()}};
+$('#kpmm').onclick=e=>{const b=e.target.closest('button');if(b){S.kmm=b.dataset.v;save();renderKey()}};
+$('#kplib').onclick=()=>{S.tmo=true;S.tf='all';save();renderTpl();$('#libh').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#tmo').onclick=()=>{S.tmo=S.tmo===false;save();renderTpl()};
 
 // teclado en pantalla
 const LO=36,HI=84,isB=m=>[1,3,6,8,10].includes(md(m)),KE={};
