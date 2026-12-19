@@ -103,7 +103,7 @@ html.land .imp{flex-direction:row;align-items:center;gap:8px;padding:0 4px 3px}h
 .tscl button[aria-pressed=true]{border-color:#e0457b;box-shadow:inset 0 -3px 0 #e0457b;background:#3a1626}
 .tscw{font-size:12.5px;color:var(--mut);margin:4px 2px 0}
 .tmemo{width:100%;resize:vertical;min-height:38px;margin:2px 0 10px;padding:8px 10px;border-radius:8px;border:1px solid #000;background:#140a10;color:var(--ink);font:inherit;font-size:14px}
-html.st #toast{bottom:calc(var(--kbh,140px) + 86px + env(safe-area-inset-bottom))}html.land #toast{bottom:calc(var(--kbh) + 50px)}
+html.st #toast{bottom:calc(var(--kbh,140px) + 108px + env(safe-area-inset-bottom))}html.land #toast{bottom:calc(var(--kbh) + 50px)}
 #gmenu[hidden]{display:none}#gmenu{max-width:min(340px,calc(100vw - 16px))}
 
 /* ---- mástil de guitarra ---- */
@@ -156,6 +156,21 @@ b.fT{color:#43d3c8}b.fSD{color:#f4c04e}b.fD{color:#ff6a4a}
 .jschool{margin-bottom:14px}.jsc{border-top:1px solid #000;padding:6px 0}.jsc summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:4px 0;font-size:15px}
 .jsn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0d070b;color:var(--gold);font-weight:900;font-size:13px}
 .jsc p{margin:6px 0 4px;font-weight:700}.jsc ul{margin:0 0 8px;padding-left:20px;line-height:1.45;font-size:14px;color:var(--txt,#fbefe8)}.jsc li{margin:3px 0}
+
+/* ---- guía en vivo ---- */
+.imp3{display:none}.pfoot.guide .imp2{display:none}.pfoot.guide.fbk .imp2{display:flex;min-height:42px;white-space:normal}.pfoot.guide.fbk .imp3{display:none!important}
+.pfoot.guide .imp3{display:flex;align-items:stretch;gap:5px;min-height:42px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:1px}
+.imp3::-webkit-scrollbar{display:none}
+#guidev[aria-pressed=true]{background:#123a52;color:#bfe6ff;border-color:#3aa0ff}
+.gvh{flex:none;align-self:center;font-size:12.5px;color:var(--mut)}.gvh b{color:var(--txt,#fbefe8)}
+.gva{flex:none;min-height:40px;padding:0 9px;font-size:12px;border-radius:8px}.gva.on{background:#14b847;color:#04310f;border-color:#0b7a2c}
+.gvc{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:40px;max-width:230px;padding:2px 9px;border-radius:8px;border:1px solid #000;border-left:4px solid var(--c);background:#1c0f17;text-align:left}
+.gvc em{font-style:normal;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--c)}.gvc b{font-size:13px;line-height:1.15}
+.gvc small{font-size:10.5px;color:var(--mut);max-width:212px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gvm{flex:none;align-self:center;font-size:12.5px;padding:0 6px;color:#bfe6ff}.gvm i{font-style:normal;color:#3aa0ff}
+#kb .wk.gh{background:linear-gradient(#f3ece6 55%,#3aa0ff 55%)!important}#kb .bk.gh{background:linear-gradient(#1c0a13 45%,#3aa0ff 45%)!important}
+#kb .wk.gh.on,#kb .bk.gh.on{background:#1fd655!important}
+@media(max-width:420px){.impl,#impi{display:none}}@media(max-width:700px){#guidev span{display:none}.gvc small{display:none}.gvc{max-width:160px}}
 </style>
 <script>
 // Pantalla de clave: solo en el enlace de GitHub Pages (no en el programa de Windows ni en Claude).
@@ -818,7 +833,7 @@ html.land .lcd.pos{display:none}
   <div class="pv" id="pv-prog" hidden></div>
   <div class="pv" id="pv-snd" hidden><div class="pgrid" id="setgrid"></div></div>
  </main>
- <footer class="pfoot" id="slot-kb"><div class="imp" id="imp"><div class="imp1"><div class="seg instv" id="instv" role="group" aria-label="Instrumento de abajo"><button data-v="piano" title="Piano">🎹<span> Piano</span></button><button data-v="guitar" title="Guitarra: mástil">🎸<span> Guitarra</span></button></div><span class="impl">IMPROVISA</span><span class="impc" id="impc"></span><b id="impn"></b><span class="grow"></span><button id="impp" aria-label="Escala anterior">◀</button><span id="impi"></span><button id="impx" aria-label="Otra escala">▶</button><button id="impv" title="Mostrar la escala en el teclado y en el mástil (puntos rosados)">Escala</button></div><div class="imp2" id="imp2"></div></div><div class="gfb" id="gfb"><div class="gfh"><span id="gfc"></span><span class="grow"></span><button id="gfp" aria-label="Forma anterior">◀</button><button id="gfn" aria-label="Otra forma del acorde">▶</button></div><div class="gfbd"></div></div></footer>
+ <footer class="pfoot" id="slot-kb"><div class="imp" id="imp"><div class="imp1"><div class="seg instv" id="instv" role="group" aria-label="Instrumento de abajo"><button data-v="piano" title="Piano">🎹<span> Piano</span></button><button data-v="guitar" title="Guitarra: mástil">🎸<span> Guitarra</span></button></div><span class="impl">IMPROVISA</span><span class="impc" id="impc"></span><b id="impn"></b><span class="grow"></span><button id="impp" aria-label="Escala anterior">◀</button><span id="impi"></span><button id="impx" aria-label="Otra escala">▶</button><button id="impv" title="Mostrar la escala en el teclado y en el mástil (puntos rosados)">Escala</button><button id="guidev" title="Guía en vivo: siguiente acorde, acordes y notas de paso">🧭<span> Guía</span></button></div><div class="imp2" id="imp2"></div><div class="imp3" id="gvrow" aria-live="polite"></div></div><div class="gfb" id="gfb"><div class="gfh"><span id="gfc"></span><span class="grow"></span><button id="gfp" aria-label="Forma anterior">◀</button><button id="gfn" aria-label="Otra forma del acorde">▶</button></div><div class="gfbd"></div></div></footer>
  <button id="aiFab" aria-haspopup="dialog" aria-controls="ai" title="Pedir ideas a Claude"><b>✦</b>Claude</button>
  <section class="ais" id="ai" role="dialog" aria-label="Claude, asistente de composición" hidden>
   <div class="aih"><h2><b>✦</b> Claude <span class="aisub">· ideas para tu tema</span></h2><button id="ainew" title="Empezar otra conversación">Nueva</button><button id="aicfg" title="Clave de la API">Clave</button><button id="aix" aria-label="Cerrar">✕</button></div>
@@ -1703,7 +1718,7 @@ let dt=null,at2=null;
 const chordNotes=()=>{const a=[...held];if(!S.hands)return a;const l=a.filter(n=>n<S.split);return l.length>=2?l:[]};
 function onHeld(){paintKb();if(S.mode!=='free')return;clearTimeout(dt);dt=setTimeout(()=>{
  const CN=chordNotes();if(CN.length>=3||(S.hands&&CN.length===2)){const d=detect(CN);if(d){const nl={r:d.r,q:d.q,bass:d.bass};const ch=!live||live.r!==nl.r||live.q!==nl.q||live.bass!==nl.bass;live=nl;
-  if(ch){renderCur();renderSugs();$('#live').textContent='Detectado: '+cname(live)+' ('+CN.sort((a,b)=>a-b).map(x=>nn(x)).join(' ')+')'}
+  if(ch){if(GH.c&&live.r===GH.c.r&&FAM[live.q]===FAM[GH.c.q]){toast('¡Eso! '+cname(live));ghClear()}renderCur();renderSugs();try{renderImp()}catch(err){}$('#live').textContent='Detectado: '+cname(live)+' ('+CN.sort((a,b)=>a-b).map(x=>nn(x)).join(' ')+')'}
   clearTimeout(at2);if(S.auto)at2=setTimeout(()=>{const l=S.prog[S.sel];if(live&&chordNotes().length>=2&&(!l||l.r!==live.r||l.q!==live.q))addChord(live)},700)}}},90)}
 
 // ---------- UI general
@@ -1970,7 +1985,7 @@ const IMP={k:'',sc:null,c:null,L:[],fbT:0};
 function ivName(c,iv){const ct=Q[c.q].i.map(md),inC=ct.includes(iv),f=fam(c);
  return ({0:'R',1:'b9',2:'9',3:ct.includes(4)?'#9':'3',4:'3',5:'11',6:inC?'b5':'#11',7:'5',8:inC?'#5':'b13',9:inC?(f==='dim'?'7':'6'):'13',10:'7',11:'7M'})[iv]}
 function impChord(){const c=P?playChord():null;return c||live||S.prog[S.sel]||null}
-function renderImp(){const box=$('#imp');if(!box)return;const c=impChord();
+function renderImp(){const box=$('#imp');if(!box)return;try{renderGuide()}catch(err){console.error(err)}const c=impChord();
  if(!c){IMP.sc=null;IMP.c=null;const k='none'+S.key.t+S.key.m;if(IMP.k===k)return;IMP.k=k;
   $('#impc').textContent='Sin acorde';$('#impn').textContent='Elige una progresión o toca un acorde con la mano izquierda';$('#impi').textContent='';$('#imp2').innerHTML='';return}
  const L=scales(c),i=Math.min(S.impK||0,L.length-1),x=L[i];IMP.c=c;IMP.L=L;IMP.sc=S.impShow!==false&&x?{k:x.k,r:x.r,p:SC[x.k].i.map(v=>md(x.r+v))}:null;
@@ -1989,8 +2004,8 @@ function impFeed(n){if(S.hands&&n<S.split)return;const c=IMP.c;if(!c)return;cons
  else if(inS){cls='ok';t=`${nm} es ${ordN(lab)}: tensión de la escala, suena moderna. Resuélvela a una nota del acorde.`}
  else{const near=ct.map(v=>md(c.r+v)).find(p=>md(p-pc)===1||md(pc-p)===1);cls='out';
   t=near!=null?`${nm} está fuera de ${SC[x.k].n}: sirve como nota de paso cromática hacia ${nn(near)}.`:`${nm} está fuera de ${SC[x.k].n}: suena “afuera”. Prueba ${nn(md(pc+1))} o ${nn(md(pc-1))}.`}
- IMP.fbT=Date.now()+2200;$('#imp2').innerHTML=`<b class="fb ${cls}">${cls==='ok'?'✓':cls==='warn'?'⚠':'↗'} ${esc(t)}</b>`;
- clearTimeout(IMP.tm);IMP.tm=setTimeout(()=>{IMP.fbT=0;impNotes()},2300)}
+ IMP.fbT=Date.now()+2200;$('.pfoot').classList.add('fbk');$('#imp2').innerHTML=`<b class="fb ${cls}">${cls==='ok'?'✓':cls==='warn'?'⚠':'↗'} ${esc(t)}</b>`;
+ clearTimeout(IMP.tm);IMP.tm=setTimeout(()=>{IMP.fbT=0;$('.pfoot').classList.remove('fbk');impNotes()},2300)}
 function impStep(d){const n=IMP.L.length;if(!n)return;S.impK=((Math.min(S.impK||0,n-1)+d)%n+n)%n;save();IMP.k='';IMP.fbT=0;paintKb();
  const x=IMP.L[S.impK];if(x&&!P){audio();A.ac.resume();const t0=A.ac.currentTime+.03,b=60+x.r-(x.r>6?12:0);[...SC[x.k].i,12].forEach((v,j)=>play(S.liveInst,b+v,t0+j*.14,.5,A.live)(t0+j*.14+.2))}}
 $('#impp').onclick=()=>impStep(-1);$('#impx').onclick=()=>impStep(1);
@@ -2223,6 +2238,48 @@ function jsTry(a){const c=curChord();const go=t=>{S.jv=t;save();jvPrev(c,t);rend
 $('#jsch').addEventListener('click',e=>{const b=e.target.closest('[data-js]');if(b)jsTry(b.dataset.js)});
 
 renderSchool();
+// ---------- GUÍA EN VIVO: mientras compones, sugiere el siguiente acorde, acordes de paso y notas de paso
+const GH={c:null,notes:new Set(),t:0,last:null,k:''};
+function gvUp(c){return jvPlace(c,S.jv&&S.jv!=='auto'?S.jv:'lh')||voice(c).up}
+function ghShow(L){GH.c=L[L.length-1];GH.notes=new Set(L.flatMap(c=>gvUp(c)));GH.t=Date.now()+9000;paintKb();setTimeout(()=>{if(GH.c&&Date.now()>=GH.t)ghClear()},9100)}
+function ghClear(){if(!GH.c)return;GH.c=null;GH.notes.clear();paintKb()}
+function gvPassing(c,T){const o=[],seen=new Set(),tf=FAM[T.q],d=md(T.r-c.r),add=(L,why,tag)=>{const k=L.map(x=>x.r+FAM[x.q]).join();if(seen.has(k)||L.some(x=>x.r===c.r&&FAM[x.q]===FAM[c.q]))return;seen.add(k);o.push({L,why,tag})};
+ if(tf!=='dim'&&tf!=='hdim'){
+  const V={r:md(T.r+7),q:tf==='min'?'7b9':'7'};if(!(V.r===c.r&&fam(c)==='dom'))add([V],`Dominante de ${cname(T)}: lo anuncia y lo empuja (V7/${kRN(T.r-S.key.t,tf==='min'||tf==='hdim'?'m':'maj')})`,'dom');
+  add([{r:md(T.r+1),q:'7'}],`Sustituto tritonal: el bajo baja medio tono hasta ${cname(T)}`,'sub');
+  add([{r:md(T.r+2),q:tf==='min'?'m7b5':'m7'},V],`ii–V hacia ${cname(T)}: la forma jazz de llegar`,'iiv')}
+ if(d===2)add([{r:md(c.r+1),q:'dim7'}],`Disminuido de paso: el bajo sube por semitonos ${nn(c.r)} – ${nn(c.r+1)} – ${nn(T.r)}`,'dim');
+ if(d===10)add([{r:md(c.r-1),q:'dim7'}],`Disminuido de paso bajando: ${nn(c.r)} – ${nn(c.r-1)} – ${nn(T.r)}`,'dim');
+ if(d===5&&fam(c)!=='dom'&&!o.some(x=>x.L.length===1&&x.L[0].r===c.r))add([{r:c.r,q:'7'}],`Haz dominante el acorde que tienes (${cname({r:c.r,q:'7'})}) para caer al ${cname(T)}`,'dom');
+ add([{r:md(T.r+1),q:T.q}],`Mismo acorde medio tono arriba: llegada cromática, muy neo-soul`,'cro');
+ return o}
+function gvMelody(c,T){const ct=Q[c.q].i.map(md),g=[ct.find(v=>v===3||v===4),ct.find(v=>v===10||v===11||v===9)].filter(v=>v!=null).map(v=>md(c.r+v));
+ const tt=Q[T.q].i.map(v=>md(T.r+v));return g.map(p=>{let best=null;for(const t of tt){let dd=md(t-p);if(dd>6)dd-=12;if(!best||Math.abs(dd)<Math.abs(best.dd))best={t,dd}}
+  if(!best)return '';const s=best.dd>0?1:-1;return best.dd===0?`${nn(p)} se queda`:Math.abs(best.dd)===2?`${nn(p)} – <i>${nn(p+s)}</i> – ${nn(best.t)}`:`${nn(p)} → ${nn(best.t)}`}).filter(Boolean)}
+function gvStart(){const t=S.key.t,min=S.key.m==='min',C=(d,q)=>({r:md(t+d),q:mk(md(t+d),q)});
+ return min?[[C(0,'min'),'i: la casa, para empezar'],[C(8,'maj'),'bVI: épico'],[C(5,'min'),'iv: melancólico']]:[[C(0,'maj'),'I: la casa, para empezar'],[C(9,'min'),'vi: empieza en menor'],[C(2,'min'),'ii: empieza en movimiento (ii–V–I)'],[C(5,'maj'),'IV: empieza abierto']]}
+const GTAG={sig:['Sigue','var(--gold)'],dom:['De paso','#ff6a4a'],sub:['De paso','#ff6a4a'],iiv:['De paso','#ff6a4a'],dim:['De paso','#43d3c8'],cro:['Color','#c58bff'],ini:['Empieza','var(--gold)']};
+function gvChip(L,why,tag,i){const t=GTAG[tag];return `<button class="gvc" data-g="${i}" style="--c:${t[1]}" title="${esc(why)}"><em>${t[0]}</em><b>${L.map(x=>esc(cname(x))).join(' – ')}</b><small>${esc(why)}</small></button>`}
+function renderGuide(){const box=$('#gvrow');if(!box||!S.guide)return;const c=impChord();
+ const key=(c?cname(c):'-')+S.key.t+S.key.m+S.style+(S.jv||'')+S.prog.length+'|'+S.sel+'|'+S.auto+S.names;if(GH.k===key)return;GH.k=key;
+ const items=[];let h=`<button class="gva${S.auto?' on':''}" data-g="auto" title="Escribe en la parte cada acorde que tocas con la izquierda">✍ ${S.auto?'Escribiendo':'Escribir lo que toco'}</button>`;
+ if(!c){for(const [x,w] of gvStart())items.push({L:[x],why:w,tag:'ini'});h+='<span class="gvh">Toca un acorde con la izquierda y te guío. Para empezar:</span>'}
+ else{const A=advise(c).filter(o=>o.lv==='est'||o.lv==='atr').slice(0,3);
+  h+=`<span class="gvh"><b>${esc(cname(c))}</b> ${roman(c)} →</span>`;
+  A.forEach(o=>items.push({L:[{r:o.r,q:o.q}],why:o.why.replace(/<[^>]+>/g,''),tag:'sig'}));
+  const T=A[0];if(T){gvPassing(c,T).slice(0,4).forEach(p=>items.push(p));GH.mel=gvMelody(c,T);GH.T=T}}
+ GH.items=items;h+=items.map((o,i)=>gvChip(o.L,o.why,o.tag,i)).join('');
+ if(c&&GH.T&&GH.mel&&GH.mel.length)h+=`<span class="gvm" title="Notas guía: la 3ª y la 7ª se mueven lo mínimo al siguiente acorde">🎵 Mano derecha hacia ${esc(cname(GH.T))}: ${GH.mel.join(' · ')}</span>`;
+ box.innerHTML=h}
+function gvPlay(L){L.forEach((c,i)=>setTimeout(()=>{audio();A.ac.resume();const up=gvUp(c),tm=A.ac.currentTime+.02,bs=40+md((c.bass??c.r)-4);up.forEach((n,k)=>play(S.compInst,n,tm+k*.02,.7,A.keys)(tm+1.4));if(S.bassInst==='syn')bassSyn(bs,tm,1.4);else play(S.bassInst,bs,tm,.8,A.bass)(tm+1.4)},i*750))}
+$('#gvrow').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;
+ if(b.dataset.g==='auto'){S.auto=!S.auto;$('#auto').checked=S.auto;save();GH.k='';renderGuide();return toast(S.auto?'Lo que toques con la izquierda se escribe en '+sec().t:'Ya no se escribe solo')}
+ const o=GH.items[+b.dataset.g];if(!o)return;const sig=o.L.map(cname).join();
+ if(GH.last===sig&&Date.now()-GH.lt<6000){pushU();o.L.forEach(c=>{const i=S.sel>=0?S.sel+1:S.prog.length;S.prog.splice(i,0,{r:c.r,q:c.q,b:4});S.sel=i});live=null;GH.last=null;ghClear();render();return toast(sig.replace(/,/g,' – ')+' → '+sec().t)}
+ GH.last=sig;GH.lt=Date.now();gvPlay(o.L);ghShow(o.L);toast('Teclas en azul: tócalo. Toca la sugerencia otra vez para escribirla.')});
+function setGuide(v){S.guide=!!v;save();$('.pfoot').classList.toggle('guide',S.guide);$('#guidev').setAttribute('aria-pressed',S.guide);GH.k='';renderGuide();paintKb()}
+$('#guidev').onclick=()=>setGuide(!S.guide);
+
 // teclado en pantalla
 const LO=36,HI=84,isB=m=>[1,3,6,8,10].includes(md(m)),KE={};
 function buildKb(){const wh=[];for(let m=LO;m<=HI;m++)if(!isB(m))wh.push(m);const W=100/wh.length;let h='';
@@ -2233,7 +2290,7 @@ function relabel(){$$('.wk span').forEach(s=>{const m=+s.parentNode.dataset.m;s.
 function paintKb(v){if(!v){let h=hover;if(!h&&S.mode==='rehar')h=RH.cur;if(!h&&(P||S.mode!=='free')&&S.mode!=='rehar')h=playChord();if(!h&&!live)h=S.prog[S.sel];v=h?voice(h,(timeline().V[S.sel]||{}).up):{up:[],bass:-1}}
  const perf=S.mode!=='free'&&S.bassZone;renderImp();const so=IMP.sc||scOn;
  for(const m in KE){const e=KE[m],n=+m;e.classList.toggle('on',!!vo[n]||held.has(n));e.classList.toggle('h',v.up.includes(n));e.classList.toggle('bs',v.bass===n);
-  e.classList.toggle('sc',!!so&&so.p.includes(n%12));e.classList.toggle('scr',!!so&&so.r===n%12);e.classList.toggle('sp',(S.hands||perf)&&n===S.split);e.classList.toggle('lz',!!S.hands&&n<S.split)}
+  e.classList.toggle('sc',!!so&&so.p.includes(n%12));e.classList.toggle('scr',!!so&&so.r===n%12);e.classList.toggle('sp',(S.hands||perf)&&n===S.split);e.classList.toggle('lz',!!S.hands&&n<S.split);e.classList.toggle('gh',!!GH.c&&GH.notes.has(n))}
  try{paintFb()}catch(err){}}
 
 // ---------- piano roll
@@ -3011,7 +3068,7 @@ function studioTick(){let s='1:1';
   s=(Math.floor(b/4)+1)+':'+(Math.floor((b%4)/4*BS()/PULSE())+1)}
  if(s!==posK){posK=s;$('#tpos').textContent=s}
  const on=!!P;if($('#tplay').classList.contains('on')!==on){$('#tplay').classList.toggle('on',on);$('#tplay').textContent=on?'❚❚':'▶'}}
-buildKb();fillSplit();syncCtl();setInst(S.inst);setTab(S.tab||'trk');render();midi();
+buildKb();fillSplit();syncCtl();setInst(S.inst);setGuide(S.guide!==false);setTab(S.tab||'trk');render();midi();
 requestAnimationFrame(()=>{const w=$('.kbw');if(w.scrollWidth>w.clientWidth)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2});
 [S.liveInst,S.compInst,S.bassInst].forEach(loadInst);
 requestAnimationFrame(raf);
