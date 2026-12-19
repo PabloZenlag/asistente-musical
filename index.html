@@ -77,6 +77,34 @@ html.land .wins #aiFab b{font-size:14px}
 #kb .wk.on{background:#1fd655!important;border-color:#0b7a2c;color:#04310f;font-weight:800;box-shadow:inset 0 -6px 0 #0b8f34,0 0 0 2px #0b7a2c;transform:translateY(2px)}
 #kb .bk.on{background:#14b847!important;border-color:#e9ffe9;box-shadow:inset 0 -5px 0 #087a2a,0 0 0 2px #d6ffe0;transform:translateY(2px)}
 #kb .wk.on.sc::after,#kb .bk.on.sc::after{background:#fff}
+
+/* ---- improvisa ---- */
+.imp{display:flex;flex-direction:column;gap:3px;padding:2px 4px 6px}
+.imp1{display:flex;align-items:center;gap:6px;min-width:0}
+.impl{font-size:9.5px;letter-spacing:.14em;font-weight:800;color:#e0457b;flex:none}
+.impc{flex:none;font-weight:800;font-size:13px;background:#2a1520;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.impc em{font-style:normal;color:var(--gold);margin-right:5px}
+#impn{font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp1 button{flex:none;min-height:28px;min-width:30px;padding:0 8px;font-size:12px;border-radius:7px}
+#impi{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+#impv[aria-pressed=true]{background:#5a1f3a;color:#ffd6e6;border-color:#e0457b}
+.imp2{display:flex;align-items:center;gap:4px;min-height:24px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.imp2::-webkit-scrollbar{display:none}
+.imp2 span{flex:none;font-size:13px;font-weight:700;background:#1c0f17;border:1px solid #000;border-radius:6px;padding:1px 6px}
+.imp2 span small{font-size:10px;color:var(--mut);margin-left:3px;font-weight:600}
+.imp2 span.ct{border-color:#7a6320;color:#ffe6a3}.imp2 span.gd{background:#f3c14b;color:#1c0a13}.imp2 span.gd small{color:#5a3d00}
+.impw{font-style:normal;font-size:11.5px;color:var(--mut);margin-left:6px}
+.imp2 .fb{font-size:13px;white-space:normal;line-height:1.25}.fb.ok{color:#5ee08a}.fb.warn{color:#f3c14b}.fb.out{color:#ff9a8a}
+html.land .imp{flex-direction:row;align-items:center;gap:8px;padding:0 4px 3px}html.land .imp1{flex:none;max-width:55%}html.land .imp2{flex:1}html.land .impw,html.land .impl{display:none}
+@media(max-width:480px){.impw{display:none}.impl{display:none}}
+.tscl{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:thin}
+.tscl button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:0;padding:6px 10px;text-align:left;border-radius:8px}
+.tscl button em{font-style:normal;font-size:10px;color:var(--gold);font-weight:800}.tscl button small{font-size:11px;color:var(--mut)}
+.tscl button[aria-pressed=true]{border-color:#e0457b;box-shadow:inset 0 -3px 0 #e0457b;background:#3a1626}
+.tscw{font-size:12.5px;color:var(--mut);margin:4px 2px 0}
+.tmemo{width:100%;resize:vertical;min-height:38px;margin:2px 0 10px;padding:8px 10px;border-radius:8px;border:1px solid #000;background:#140a10;color:var(--ink);font:inherit;font-size:14px}
+html.st #toast{bottom:calc(var(--kbh,140px) + 86px + env(safe-area-inset-bottom))}html.land #toast{bottom:calc(var(--kbh) + 50px)}
+#gmenu[hidden]{display:none}#gmenu{max-width:min(340px,calc(100vw - 16px))}
 </style>
 <script>
 // Pantalla de clave: solo en el enlace de GitHub Pages (no en el programa de Windows ni en Claude).
@@ -696,6 +724,7 @@ html.land .lcd.pos{display:none}
    <span class="grow"></span>
    <button class="fb" id="fnew">Nuevo</button><button class="fb" id="fopen">Abrir</button><button class="fb" id="fsave">Guardar</button>
    <input type="file" id="ffile" hidden>
+   <div class="fmenu" id="gmenu" hidden><button data-g="amus">Guardar el proyecto (.amus)<small>para seguir trabajando después · Ctrl+S</small></button><button data-g="mid">Exportar la canción a MIDI (.mid)<small>acordes, bajo y batería en pistas, con las partes marcadas: listo para FL Studio</small></button><button data-g="txt">Copiar la hoja de acordes<small>texto con partes, acordes, ritmo y apuntes</small></button></div>
    <div class="fmenu" id="fmenu" hidden><button data-m="file">Abrir un archivo .amus…</button><button data-m="prev">Recuperar la sesión anterior<small id="fprevn"></small></button></div>
   </div>
   <div class="tb1">
@@ -738,7 +767,7 @@ html.land .lcd.pos{display:none}
   <div class="pv" id="pv-prog" hidden></div>
   <div class="pv" id="pv-snd" hidden><div class="pgrid" id="setgrid"></div></div>
  </main>
- <footer class="pfoot" id="slot-kb"></footer>
+ <footer class="pfoot" id="slot-kb"><div class="imp" id="imp"><div class="imp1"><span class="impl">IMPROVISA</span><span class="impc" id="impc"></span><b id="impn"></b><span class="grow"></span><button id="impp" aria-label="Escala anterior">◀</button><span id="impi"></span><button id="impx" aria-label="Otra escala">▶</button><button id="impv" title="Mostrar la escala en el teclado (puntos rosados)">Teclado</button></div><div class="imp2" id="imp2"></div></div></footer>
  <button id="aiFab" aria-haspopup="dialog" aria-controls="ai" title="Pedir ideas a Claude"><b>✦</b>Claude</button>
  <section class="ais" id="ai" role="dialog" aria-label="Claude, asistente de composición" hidden>
   <div class="aih"><h2><b>✦</b> Claude <span class="aisub">· ideas para tu tema</span></h2><button id="ainew" title="Empezar otra conversación">Nueva</button><button id="aicfg" title="Clave de la API">Clave</button><button id="aix" aria-label="Cerrar">✕</button></div>
@@ -1604,7 +1633,7 @@ function inputOn(n,vel,ts){audio();A.ac.resume();const rt=tsToAudio(ts);
  if(LT&&LT.on){LT.taps.push(rt);return}
  if(learn){learn=false;S.advKey=n;save();renderPerf();toast('Tecla para avanzar: '+oct(n));return}
  if(S.advMode==='manual'&&S.advKey===n){advance(1);return}
- held.add(n);if(S.mode==='rehar'){rhOn(n,vel,rt);onHeld();return}const outs=mapNote(n);liveMap[n]=outs;outs.forEach(o=>vOn(o,vel,n,rt));onHeld()}
+ held.add(n);try{impFeed(n)}catch(e){}if(S.mode==='rehar'){rhOn(n,vel,rt);onHeld();return}const outs=mapNote(n);liveMap[n]=outs;outs.forEach(o=>vOn(o,vel,n,rt));onHeld()}
 function inputOff(n,ts){if(S.advMode==='manual'&&S.advKey===n)return;const rt=tsToAudio(ts);held.delete(n);const lm=liveMap[n];if(lm&&!Array.isArray(lm)){delete liveMap[n];if(lm.done&&![...lm.keys].some(k=>held.has(k)))rhRelease(lm,rt);onHeld();return}const outs=lm||[];delete liveMap[n];
  outs.forEach(o=>{if(vo[o]&&vo[o].owner===n){if(pedal)sus.add(o);else vOff(o,rt)}});onHeld()}
 function pedalSet(on,ts){pedal=on;if(S.mo.live)mo([0xB0,64,on?127:0]);if(!on){const rt=tsToAudio(ts);for(const o of [...sus])if(vo[o]&&!ownHeld(vo[o].owner))vOff(o,rt);sus.clear()}}
@@ -1874,6 +1903,36 @@ function pickScale(i){const x=renderScales.L[i];if(!x)return;
   [...SC[x.k].i,12].forEach((v,j)=>play(S.liveInst,b+v,t0+j*.16,.55,A.live)(t0+j*.16+.22))}
  renderScales();paintKb()}
 
+// ---------- IMPROVISA: escala para la mano derecha que sigue a cada acorde, con retroalimentación
+const IMP={k:'',sc:null,c:null,L:[],fbT:0};
+function ivName(c,iv){const ct=Q[c.q].i.map(md),inC=ct.includes(iv),f=fam(c);
+ return ({0:'R',1:'b9',2:'9',3:ct.includes(4)?'#9':'3',4:'3',5:'11',6:inC?'b5':'#11',7:'5',8:inC?'#5':'b13',9:inC?(f==='dim'?'7':'6'):'13',10:'7',11:'7M'})[iv]}
+function impChord(){const c=P?playChord():null;return c||live||S.prog[S.sel]||null}
+function renderImp(){const box=$('#imp');if(!box)return;const c=impChord();
+ if(!c){IMP.sc=null;IMP.c=null;const k='none'+S.key.t+S.key.m;if(IMP.k===k)return;IMP.k=k;
+  $('#impc').textContent='Sin acorde';$('#impn').textContent='Elige una progresión o toca un acorde con la mano izquierda';$('#impi').textContent='';$('#imp2').innerHTML='';return}
+ const L=scales(c),i=Math.min(S.impK||0,L.length-1),x=L[i];IMP.c=c;IMP.L=L;IMP.sc=S.impShow!==false&&x?{k:x.k,r:x.r,p:SC[x.k].i.map(v=>md(x.r+v))}:null;
+ const key=cname(c)+'|'+i+'|'+S.style+'|'+S.key.t+S.key.m+'|'+S.names+'|'+(S.impShow!==false);if(IMP.k===key)return;IMP.k=key;
+ $('#impc').innerHTML=`<em>${roman(c)}</em>${esc(cname(c))}`;$('#impn').textContent=x?SC[x.k].n+' de '+nn(x.r):'';$('#impi').textContent=(i+1)+'/'+L.length;
+ $('#impv').setAttribute('aria-pressed',S.impShow!==false);
+ if(Date.now()>IMP.fbT)impNotes()}
+function impNotes(){const c=IMP.c,L=IMP.L,x=L[Math.min(S.impK||0,L.length-1)];if(!c||!x){$('#imp2').innerHTML='';return}const ct=Q[c.q].i.map(md),g=[ct.find(v=>v===3||v===4),ct.find(v=>v===10||v===11||(v===9&&fam(c)==='dim'))];
+ $('#imp2').innerHTML=SC[x.k].i.map(v=>{const pc=md(x.r+v),iv=md(pc-c.r),cls=g.includes(iv)?'gd':ct.includes(iv)?'ct':'';return `<span class="${cls}">${nn(pc)}<small>${ivName(c,iv)}</small></span>`}).join('')+`<i class="impw">${esc(x.why)}</i>`}
+const ordN=l=>l==='R'?'la raíz':l==='7M'?'la 7ª mayor':/^\d+$/.test(l)?'la '+l+'ª':'la '+l;
+function impFeed(n){if(S.hands&&n<S.split)return;const c=IMP.c;if(!c)return;const x=IMP.L[Math.min(S.impK||0,IMP.L.length-1)];if(!x)return;
+ const pc=md(n),iv=md(pc-c.r),ct=Q[c.q].i.map(md),inS=SC[x.k].i.map(v=>md(x.r+v)).includes(pc),nm=nn(pc),lab=ivName(c,iv),f=fam(c);let cls,t;
+ if(iv===3&&ct.includes(3)||iv===4&&ct.includes(4)||iv===10||iv===11&&ct.includes(11)){cls='ok';t=`${nm} es ${ordN(lab)} del acorde: nota guía, define el color de ${cname(c)}. Perfecta para terminar una frase.`}
+ else if(ct.includes(iv)){cls='ok';t=`${nm} es ${ordN(lab)} del acorde: nota segura, puedes quedarte en ella.`}
+ else if(iv===5&&(f==='maj'||(f==='dom'&&!/sus/.test(c.q)))){cls='warn';t=`${nm} es la 11ª sobre ${cname(c)}: choca con la 3ª. Úsala de paso y baja a ${nn(c.r+4)}.`}
+ else if(inS){cls='ok';t=`${nm} es ${ordN(lab)}: tensión de la escala, suena moderna. Resuélvela a una nota del acorde.`}
+ else{const near=ct.map(v=>md(c.r+v)).find(p=>md(p-pc)===1||md(pc-p)===1);cls='out';
+  t=near!=null?`${nm} está fuera de ${SC[x.k].n}: sirve como nota de paso cromática hacia ${nn(near)}.`:`${nm} está fuera de ${SC[x.k].n}: suena “afuera”. Prueba ${nn(md(pc+1))} o ${nn(md(pc-1))}.`}
+ IMP.fbT=Date.now()+2200;$('#imp2').innerHTML=`<b class="fb ${cls}">${cls==='ok'?'✓':cls==='warn'?'⚠':'↗'} ${esc(t)}</b>`;
+ clearTimeout(IMP.tm);IMP.tm=setTimeout(()=>{IMP.fbT=0;impNotes()},2300)}
+function impStep(d){const n=IMP.L.length;if(!n)return;S.impK=((Math.min(S.impK||0,n-1)+d)%n+n)%n;save();IMP.k='';IMP.fbT=0;paintKb();
+ const x=IMP.L[S.impK];if(x&&!P){audio();A.ac.resume();const t0=A.ac.currentTime+.03,b=60+x.r-(x.r>6?12:0);[...SC[x.k].i,12].forEach((v,j)=>play(S.liveInst,b+v,t0+j*.14,.5,A.live)(t0+j*.14+.2))}}
+$('#impp').onclick=()=>impStep(-1);$('#impx').onclick=()=>impStep(1);
+$('#impv').onclick=()=>{S.impShow=S.impShow===false;save();IMP.k='';paintKb()};
 // progresiones y círculo
 function build(T){const old=S.key.m;S.key.m=T.m;const p=T.s.map(([g,fm,b,q])=>({r:md(S.key.t+g),q:q||mk(md(S.key.t+g),fm),b:b||4}));
  const rs=p.map(roman).join(' – '),cs=p.map(c=>cname(c)).join(' – ');S.key.m=old;return {p,rs,cs}}
@@ -1915,9 +1974,9 @@ function buildKb(){const wh=[];for(let m=LO;m<=HI;m++)if(!isB(m))wh.push(m);cons
  $('#kb').innerHTML=h;$$('#kb [data-m]').forEach(e=>KE[e.dataset.m]=e);relabel()}
 function relabel(){$$('.wk span').forEach(s=>{const m=+s.parentNode.dataset.m;s.textContent=m%12===0?oct(m):''})}
 function paintKb(v){if(!v){let h=hover;if(!h&&S.mode==='rehar')h=RH.cur;if(!h&&(P||S.mode!=='free')&&S.mode!=='rehar')h=playChord();if(!h&&!live)h=S.prog[S.sel];v=h?voice(h,(timeline().V[S.sel]||{}).up):{up:[],bass:-1}}
- const perf=S.mode!=='free'&&S.bassZone;
+ const perf=S.mode!=='free'&&S.bassZone;renderImp();const so=IMP.sc||scOn;
  for(const m in KE){const e=KE[m],n=+m;e.classList.toggle('on',!!vo[n]||held.has(n));e.classList.toggle('h',v.up.includes(n));e.classList.toggle('bs',v.bass===n);
-  e.classList.toggle('sc',!!scOn&&scOn.p.includes(n%12));e.classList.toggle('scr',!!scOn&&scOn.r===n%12);e.classList.toggle('sp',(S.hands||perf)&&n===S.split);e.classList.toggle('lz',!!S.hands&&n<S.split)}}
+  e.classList.toggle('sc',!!so&&so.p.includes(n%12));e.classList.toggle('scr',!!so&&so.r===n%12);e.classList.toggle('sp',(S.hands||perf)&&n===S.split);e.classList.toggle('lz',!!S.hands&&n<S.split)}}
 
 // ---------- piano roll
 const RO={x0:0,sel:new Set(),drag:null},cv=$('#roll'),g2=cv.getContext('2d'),GUT=48,LANE=34;
@@ -1976,7 +2035,7 @@ function buildMidi(){const PPQ=480,tk=b=>Math.max(0,Math.round(b*PPQ)),has=REC.n
   for(const [nm,hh] of H){const ev=[[0,[0xC0,GMP[S.liveInst]??4],1]];for(const n of REC.notes){if(hh&&(n.h||'R')!==hh)continue;ev.push([tk(n.s),[0x90,n.p,Math.max(1,Math.round(n.v*127))],1],[tk(n.s+n.d),[0x80,n.p,0],0])}if(ev.length>1)tr.push(trkBytes(nm,ev))}}
  let pr=has?recProg():src();
  const mk2=has&&REC.marks&&REC.marks.length?REC.marks:null,pr0=pr;if(mk2)pr=mk2.map(m=>m.c||pr0[m.ci]).filter(Boolean);
- if(pr.length&&(S.exp.comp||S.exp.bass||S.exp.drums)){const T=timeline(pr),lenB=has?REC.len:Math.max(1,Math.ceil(T.at.length/16))*(S.scope==='song'?1:2),marks=has&&REC.marks&&REC.marks.length?REC.marks:null;
+ if(pr.length&&(S.exp.comp||S.exp.bass||S.exp.drums)){const T=timeline(pr),lenB=has?REC.len:Math.max(1,Math.ceil(T.at.length/4))*(S.scope==='song'?1:2),marks=has&&REC.marks&&REC.marks.length?REC.marks:null;
   const C=[[0,[0xC1,GMP[S.compInst]??4],1]],B=[[0,[0xC2,GMP[S.bassInst]??33],1]],Dr=[],spb=bpm/60;let last=-1,mi=0;
   for(let pos=0;pos<lenB*4;pos++){const b=pos/4;let ci;if(marks){while(mi+1<marks.length&&marks[mi+1].s<=b+1e-6)mi++;ci=mi}else ci=T.at[pos%T.at.length];
    const fst=ci!==last||(!marks&&pos%T.at.length===T.st[ci]);last=ci;if(marks&&!pr[ci])continue;
@@ -2047,7 +2106,10 @@ function syncCtl(){$('#pat').value=S.pat;$('#bpm').value=S.bpm;$('#acc').value=S
  $('#mdel').value=S.moutDelay;$('#mdv').textContent=S.moutDelay+' ms';$('#mol').checked=S.mo.live;$('#moc').checked=S.mo.comp;$('#mob').checked=S.mo.bass;$('#mod').checked=S.mo.drums;
  $('#prec').checked=S.playRec;$('#odub').checked=S.overdub;$('#cin').checked=S.countIn;$('#grid').value=String(S.grid);$('#zoom').value=S.zoom;$('#ec').checked=S.exp.comp;$('#eb').checked=S.exp.bass;$('#ed').checked=S.exp.drums}
 $$('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
-$('#kt').onchange=e=>{S.key.t=+e.target.value;fillSplit();render()};$('#km').onchange=e=>{S.key.m=e.target.value;render()};
+$('#kt').onchange=e=>{const nt=+e.target.value,d=md(nt-S.key.t);
+ if(d&&S.secs.some(x=>x.prog.length)&&confirm('¿Transportar también todos los acordes a '+nn(nt)+'?\n\nAceptar: la canción suena en la nueva tonalidad.\nCancelar: solo cambia la tonalidad de referencia.')){
+  pushU();for(const x of S.secs)for(const c of x.prog){c.r=md(c.r+d);if(c.bass!=null)c.bass=md(c.bass+d)}if(live)live=null;S.key.t=nt;toast('Canción transportada a '+nn(nt)+MODE[S.key.m])}
+ S.key.t=nt;fillSplit();render()};$('#km').onchange=e=>{S.key.m=e.target.value;render()};
 $('#sty').onchange=e=>{S.style=e.target.value;stplSeed=0;render()};
 $('#hands').onchange=e=>{S.hands=e.target.checked;save();paintKb()};
 $('#nms').onclick=e=>{const b=e.target.closest('button');if(b){S.names=b.dataset.v;relabel();fillSplit();render()}};
@@ -2171,7 +2233,7 @@ function renderTrk(){if(!$('#tin'))return;
  renderTedit();
  // deja a la vista la parte elegida
  const sc=$('#tscroll'),o=segs.find(o=>o.i===ts);if(o&&!P&&(o.x0<sc.scrollLeft||o.x0+Math.min(o.w,200)>sc.scrollLeft+sc.clientWidth))sc.scrollLeft=Math.max(0,o.x0-30)}
-function renderTedit(){const x=sec(),c=S.prog[S.sel],cc=curChord(),col=tcol(x.k),bars=secBars(x),tgt=BARS[x.k];
+function renderTedit(){if(document.activeElement&&document.activeElement.classList.contains('tmemo')&&document.activeElement.isConnected&&renderTedit.si===S.cur)return;renderTedit.si=S.cur;const x=sec(),c=S.prog[S.sel],cc=curChord(),col=tcol(x.k),bars=secBars(x),tgt=BARS[x.k];
  let h='';
  if(!S.secs.some(y=>y.prog.length)&&!live){const pv=prevProj(),r=!!S.rhy;
   h+=`<div class="gsteps"><div class="gst${r?' ok':' cur'}"><i>${r?'✓':'1'}</i><div><b>Elige el ritmo</b><span>${r?esc(rhyName())+' · '+mtr()+' · '+S.bpm+' BPM':'Más de '+(Math.floor(rkTotal()/50)*50)+' ritmos: soul, R&amp;B, hip hop, funk, gospel, jazz, latino, afro…'}</span></div><button data-a="g1"${r?'':' class="pri"'}>${r?'Cambiar':'Abrir el banco'}</button></div>
@@ -2185,6 +2247,7 @@ function renderTedit(){const x=sec(),c=S.prog[S.sel],cc=curChord(),col=tcol(x.k)
  if(!x.prog.length||S.ttpl){const L=secTpls().slice(0,4);
   h+=`<div><p class="tlab">${x.prog.length?'Cambiar la progresión de':'Empieza'} ${x.t} con una progresión de ${esc(STY[S.style].n)}</p><div class="ttpl">${L.map(({t,i})=>`<button data-a="tp" data-k="${i}"><b>${t.n}</b><small>${build(t).cs}</small></button>`).join('')}</div>
    <div class="row" style="margin-top:6px"><button data-a="tpm">Otras</button><button data-a="idea">Idea nueva</button>${x.prog.length?'<button data-a="tpx">Cerrar</button>':''}</div></div>`}
+ h+=`<textarea class="tmemo" rows="1" placeholder="Ideas, letra o apuntes para ${x.t}…" aria-label="Apuntes de ${x.t}">${esc(x.memo||'')}</textarea>`;
  if(c){const di=DUR.findIndex(d=>d[0]===c.b);
   h+=`<div class="tchord"><span class="nm">${chtml(c)}</span><span class="rn">${roman(c)}</span><span class="grow"></span>
    <button data-a="cl" aria-label="Mover acorde a la izquierda">◀</button><button data-a="cr" aria-label="Mover acorde a la derecha">▶</button>
@@ -2192,7 +2255,7 @@ function renderTedit(){const x=sec(),c=S.prog[S.sel],cc=curChord(),col=tcol(x.k)
    <button data-a="pl" aria-label="Escuchar">🔊</button><button data-a="cx" aria-label="Borrar acorde">🗑</button></div>`}
  if(x.prog.length||live){const L=advise(cc).filter(o=>S.lv[o.lv]!==false).slice(0,8);TRK.sug=L;
   h+=`<div><p class="tlab">Siguiente acorde después de ${esc(cname(cc))} <span>· toca para agregarlo</span></p><div class="tsug">${L.map((o,i)=>`<button data-a="sg" data-k="${i}" style="--c:${LV[o.lv][1]}"><b>${chtml(o)}</b><small>${LV[o.lv][0]}</small></button>`).join('')}</div></div>`;
-  const sc=scales(cc)[0];if(sc)h+=`<div class="tsc"><span class="tlab">Mano derecha</span> <b>${SC[sc.k].n} de ${nn(sc.r)}</b>: ${SC[sc.k].i.map(v=>nn(sc.r+v)).join(' · ')}</div>`;
+  const SL=scales(cc),si=Math.min(S.impK||0,SL.length-1);if(SL.length)h+=`<div class="tsc"><span class="tlab">Mano derecha · improvisa sobre ${esc(cname(cc))} (${roman(cc)})</span><div class="tscl">${SL.map((x,k)=>`<button data-a="sc" data-k="${k}"${k===si?' aria-pressed="true"':''}>${x.tag?'<em>'+x.tag+'</em>':''}<b>${SC[x.k].n} de ${nn(x.r)}</b><small>${SC[x.k].i.map(v=>nn(x.r+v)).join(' ')}</small></button>`).join('')}</div><p class="tscw">${esc((SL[si]||{}).why||'')}</p></div>`;
   h+=`<div class="row"><button data-a="jz">Jazzear ${x.t}</button><button data-a="tpo">Otra progresión</button><button data-a="un">Deshacer</button></div>`}
  if(live)h=`<div class="tlive"><span class="tlab">Mano izquierda</span> <b>${chtml(live)}</b> <button class="pri" data-a="lv">+ Escribir en ${x.t}</button></div>`+h;
  $('#tedit').innerHTML=h}
@@ -2271,7 +2334,7 @@ addEventListener('pointerup',()=>trkDrop(true));addEventListener('pointercancel'
 $('#tscroll').addEventListener('touchmove',e=>{if(TD&&TD.on)e.preventDefault()},{passive:false});
 $('#tscroll').addEventListener('wheel',()=>trkTouch=Date.now(),{passive:true});
 // editor de la parte
-$('#tedit').onclick=e=>{const b0=e.target.closest('button');if(b0){const a0=b0.dataset.a;if(a0==='g1'){S.rkv='bank';setTab('beat');$('#panel').scrollTop=0;return}if(a0==='g2'){setTab('prog');$('#panel').scrollTop=0;return}if(a0==='rec')return recoverPrev();if(a0==='pm'){const r=b0.getBoundingClientRect();return openPM(S.cur,-1,r.right-250,r.bottom+6)}}
+$('#tedit').onclick=e=>{const b0=e.target.closest('button');if(b0){const a0=b0.dataset.a;if(a0==='g1'){S.rkv='bank';setTab('beat');$('#panel').scrollTop=0;return}if(a0==='g2'){setTab('prog');$('#panel').scrollTop=0;return}if(a0==='rec')return recoverPrev();if(a0==='sc'){S.impK=+b0.dataset.k;save();IMP.k='';renderTedit();paintKb();return impStep(0)}if(a0==='pm'){const r=b0.getBoundingClientRect();return openPM(S.cur,-1,r.right-250,r.bottom+6)}}
  const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,x=sec(),p=S.prog,i=S.sel,g=S.song,ts=trkSel();
  if(a==='nk'){S.tadd=false;addSec(b.dataset.k);S.tsel=S.song.length-1;S.ttpl=false;render();return}
  if(a==='nkx'){S.tadd=false;renderTedit();return}
@@ -2297,6 +2360,7 @@ $('#tedit').onclick=e=>{const b0=e.target.closest('button');if(b0){const a0=b0.d
  else if(a==='cx'){p.splice(i,1);S.sel=Math.min(i,p.length-1);S.pi=Math.min(S.pi,Math.max(0,p.length-1))}
  else if(a==='dm'||a==='dp'){const L=DUR.map(d=>d[0]);let k=L.indexOf(p[i].b);if(k<0)k=2;k=Math.max(0,Math.min(L.length-1,k+(a==='dp'?1:-1)));p[i].b=L[k]}
  render()};
+$('#tedit').addEventListener('input',e=>{if(e.target.classList.contains('tmemo')){sec().memo=e.target.value.slice(0,4000);if(!sec().memo)delete sec().memo;save()}});
 $('#tedit').onchange=e=>{if(e.target.dataset.a==='reps'){sec().reps=+e.target.value;render()}};
 // barra de la pista: usa los mismos controles de la app
 const tpx=(a,b)=>$(a).onchange=e=>{const o=$(b);o.value=e.target.value;o.dispatchEvent(new Event('change'))};
@@ -2628,13 +2692,23 @@ async function saveProj(){
 function loadProj(txt,fname){let o;try{o=JSON.parse(txt)}catch(e){o=null}
  if(!o||o.app!=='asistente-musical'||!Array.isArray(o.secs)||!o.secs.length)return toast('Ese archivo no es un proyecto de Asistente Musical (.amus)');
  if(P)stop();
- o.secs=o.secs.filter(x=>x&&x.t).map(x=>({...(x.n?{n:String(x.n).slice(0,40)}:{}),t:String(x.t),k:x.k||String(x.t).replace(/\d+$/,''),prog:Array.isArray(x.prog)?x.prog.filter(c=>c&&c.r!=null&&Q[c.q]):[],reps:Math.min(4,Math.max(1,x.reps|0||1))}));
+ o.secs=o.secs.filter(x=>x&&x.t).map(x=>({...(x.n?{n:String(x.n).slice(0,40)}:{}),...(x.memo?{memo:String(x.memo).slice(0,4000)}:{}),t:String(x.t),k:x.k||String(x.t).replace(/\d+$/,''),prog:Array.isArray(x.prog)?x.prog.filter(c=>c&&c.r!=null&&Q[c.q]):[],reps:Math.min(4,Math.max(1,x.reps|0||1))}));
  for(const k of PJ_KEYS)if(o[k]!=null)S[k]=o[k];
  if(!Array.isArray(S.song))S.song=S.secs.map(x=>x.t);S.song=S.song.filter(t=>S.secs.some(x=>x.t===t));
  if(!STY[S.style])S.style='neo';if(!METERS[S.meter])S.meter='4/4';if(!PAT[S.pat]||PAT[S.pat].m!==S.meter)S.pat=patsOf(S.meter)[0];S.beat=o.beat&&o.beat.on!==false?beatClean(o.beat):beatFromPat(S.pat);S.rhy=o.rhy&&o.rhy.n?o.rhy:{k:S.pat,v:'base',n:PAT[S.pat].n};fillPat();$('#tmeter').value=S.meter;
  S.pname=String(o.nombre||(fname||'').replace(/\.[^.]+$/,'')||'Mi tema');S.cur=Math.min(Math.max(0,S.cur|0),S.secs.length-1);S.sel=S.prog.length-1;S.pi=0;S.tsel=0;S.tadd=false;S.ttpl=false;
  undoSt=[];live=null;markSaved();syncCtl();fillSplit();render();toast('Abierto: '+pjName())}
-$('#fsave').onclick=()=>saveProj();
+$('#fsave').onclick=e=>{e.stopPropagation();const m=$('#gmenu');if(!m.hidden){m.hidden=true;return}$('#fmenu').hidden=true;const r=e.currentTarget.getBoundingClientRect();m.hidden=false;m.style.top=(r.bottom+6)+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px'};
+function chartText(){const L=[pjName(),'Tonalidad: '+nn(S.key.t)+MODE[S.key.m]+' · '+S.bpm+' BPM · compás '+mtr()+(S.rhy?' · ritmo: '+rhyName():''),''];
+ for(const t of S.song){const x=S.secs.find(y=>y.t===t);if(!x)continue;L.push(x.t+' · '+secName(x)+(x.reps>1?' (×'+x.reps+')':'')+':  '+(x.prog.length?x.prog.map(c=>cname(c)+(c.b!==4?' ('+durName(c.b)+')':'')).join(' | '):'(vacía)'));
+  if(x.prog.length)L.push('   '+x.prog.map(roman).join(' – '));if(x.memo)L.push('   Apuntes: '+x.memo.replace(/\n/g,' / '))}
+ return L.join('\n')}
+function exportSong(){if(!S.secs.some(x=>x.prog.length))return toast('La canción no tiene acordes todavía');if(P)stop();const r=REC,sc=S.scope;let bytes;
+ REC={...REC,notes:[],marks:[]};S.scope='song';try{bytes=buildMidi()}finally{REC=r;S.scope=sc}saveFile(pjName().replace(/[\\/:*?"<>|]+/g,'')+'.mid',bytes)}
+$('#gmenu').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;$('#gmenu').hidden=true;const g=b.dataset.g;
+ if(g==='amus')return saveProj();if(g==='mid')return exportSong();
+ const t=chartText();try{await navigator.clipboard.writeText(t);toast('Hoja de acordes copiada: pégala en WhatsApp, notas o donde quieras')}catch(err){prompt('Copia la hoja de acordes:',t)}};
+addEventListener('click',e=>{if(!e.target.closest('#gmenu'))$('#gmenu').hidden=true});
 const prevProj=()=>{try{const o=JSON.parse(localStorage.getItem('am-prev')||'null');return o&&Array.isArray(o.secs)?o:null}catch(e){return null}};
 function recoverPrev(){const o=prevProj();if(!o)return toast('No hay una sesión anterior guardada');if(pjDirty()&&!confirm('“'+pjName()+'” tiene cambios sin guardar. ¿Recuperar la sesión anterior igual?'))return;loadProj(JSON.stringify(o),'');S.psig='';save()}
 function openFile(){if(pjDirty()&&!confirm('“'+pjName()+'” tiene cambios sin guardar. ¿Abrir otro proyecto igual?'))return;$('#ffile').value='';$('#ffile').click()}

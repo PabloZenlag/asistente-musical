@@ -19,6 +19,10 @@ Versión 3.0.
 - **Proyectos:** botones Nuevo, Abrir y Guardar. Guarda en un archivo propio (`.amus`): en el computador eliges dónde (por ejemplo el Escritorio); en el celular queda en Descargas. También sirve Ctrl+S.
 - **Modo kiosko:** pantalla completa, que gira con el equipo (vertical u horizontal); en el celular acostado las ventanas pasan a una barra lateral. Se puede desactivar en Ajustes.
 - **Partes de la canción:** B1 (verso), B2, C1 (coro), C2, S1 (solo), P1 (puente), F1 (final), más intro y pre-coro. Cada parte tiene su progresión, y el mapa define en qué orden suena la canción.
+- **Improvisa (barra sobre el teclado):** para el acorde que suena o el elegido muestra su grado (ii, V7…), la escala para improvisar según el estilo, sus notas con la función de cada una (raíz, 3ª, 7ª, tensiones) y las marca en el teclado. Con ◀ ▶ eliges otra escala. Al tocar con la mano derecha te dice si la nota es del acorde, una tensión, una nota que choca o una nota de paso.
+- **Guardar:** proyecto (.amus), **canción completa a MIDI** (acordes, bajo y batería en pistas, con las partes marcadas) o **hoja de acordes** en texto para compartir.
+- **Transportar:** al cambiar la tonalidad pregunta si también se mueven todos los acordes.
+- **Apuntes por parte:** un cuadro para ideas o letra en cada parte; se guarda en el proyecto.
 - **Menú de cada parte y acorde:** clic derecho en el computador, o mantener apretado y soltar en el celular (también el botón **⋯ Más** de la parte). Copiar y pegar acordes entre partes (al final, después de un acorde o reemplazando), duplicar, cambiar el nombre (por ejemplo "Intro de piano"), cambiar el tipo (Verso → Coro) y quitar.
 - **Asesor:**
   - Para la mano izquierda, el siguiente acorde en cuatro niveles: Estándar, Atrevido, Experimental y Fusión.
