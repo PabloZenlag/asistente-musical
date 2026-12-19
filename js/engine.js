@@ -194,9 +194,14 @@
     if (o.bars) { const B = o.bars * 4, fit = L.filter(m => { const t = m.p.reduce((a, x) => a + x[2], 0); if (t <= B) return true; let k = t; while (k > B) k /= 2; return k === B && m.p.every(x => x[2] * B / t >= 2); }); if (fit.length) L = fit; }
     return L;
   }
+  // Función del primer acorde de un molde (para que cada sección empiece donde le corresponde).
+  function startFn(m) { const d = m.p[0][0], q = m.p[0][1], x = T.degSemi(d), f = Q[q].f, maj = famOfMode(m.mode) === 'maj';
+    if (x === 0 && f !== 'dom') return 'T'; if (x === 0) return 'T'; if (maj && ((x === 9 && f === 'min') || (x === 4 && f === 'min'))) return 'T'; if (!maj && x === 3) return 'T';
+    if (x === 7 || x === 11 || (x === 1 && f === 'dom')) return 'D'; return 'SD'; }
   function weight(m, o) {
     let w = 1; if (o.mood && m.emo === o.mood) w += 3; if (m.kind === 'doc' || m.kind === 'guia') w += 1.5; if (o.cx && m.lvl === o.cx) w += 1;
     const P = o.prefs || {}; if (P.moldW && P.moldW[m.id]) w += Math.min(2, P.moldW[m.id] * .5); if (P.techW) for (const t of m.tech) if (P.techW[t]) w += Math.min(1.5, P.techW[t] * .3);
+    if (o.start) { const sf = startFn(m), ok = o.start === 'noT' ? sf !== 'T' : sf === o.start; w *= ok ? 4 : .25; }
     return w;
   }
   function pickMold(o, R, avoid) {
@@ -311,5 +316,5 @@
   }
   function transpose(prog, semis) { return { ...prog, key: { ...prog.key, t: md(prog.key.t + semis) } }; }
   function fromMold(id, key, o) { return generate({ ...(o || {}), key, mold: id, cx: (o && o.cx) || 2, res: 'auto' }); }
-  return { generate, ideas, alternatives, validate, voicings, transpose, colorize, TX, RES, CX, TF, cadenceChords, endsAs, moldChords, candidates, total, rng, fromMold, KEYS };
+  return { generate, ideas, alternatives, validate, voicings, transpose, colorize, TX, RES, CX, TF, cadenceChords, startFn, endsAs, moldChords, candidates, total, rng, fromMold, KEYS };
 });

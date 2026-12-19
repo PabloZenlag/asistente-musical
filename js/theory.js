@@ -56,8 +56,9 @@
 
   function oddShift(sp, key) {
     const odd = Math.abs(sp.acc) >= 2 || (sp.acc === -1 && (sp.li === 0 || sp.li === 3)) || (sp.acc === 1 && (sp.li === 2 || sp.li === 6));
-    if (!odd) return 0; const dia = (MODES[key.m] || MODES.maj).i.map(x => md(key.t + x));
-    if (Math.abs(sp.acc) < 2 && dia.includes(sp.pc)) return 0;
+    if (!odd) return 0; const sc = (MODES[key.m] || MODES.maj).i, k = sc.indexOf(md(sp.pc - key.t));
+    // se conserva solo si la escala misma la escribe así (p. ej. Dob en Solb mayor)
+    if (Math.abs(sp.acc) < 2 && k >= 0 && sp.li === (tonicLi(key.t, key.m) + k) % 7) return 0;
     return sp.acc < 0 ? -1 : 1;
   }
   // Acorde de la app: {d:'bVII', q:'maj7', b:4, inv:0, pb:null}. La raíz se calcula desde la tonalidad.
