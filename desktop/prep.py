@@ -11,6 +11,8 @@ assert 'fonts.googleapis' not in src
 open('app/index.html','w').write(src)
 if os.path.exists('app/sf'): shutil.rmtree('app/sf')
 shutil.copytree('../sf','app/sf')
+if os.path.exists('app/js'): shutil.rmtree('app/js')
+shutil.copytree('../js','app/js')
 # Iconos: icon.png para la ventana, icon.ico para el instalador
 shutil.copy('assets/icon.png','app/icon.png')
 os.makedirs('dist',exist_ok=True)
