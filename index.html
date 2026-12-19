@@ -145,6 +145,17 @@ b.fT{color:#43d3c8}b.fSD{color:#f4c04e}b.fD{color:#ff6a4a}
 .kcad .krn{font-size:12.5px;color:var(--gold);font-weight:800}.kcad .kcn{font-size:15px;font-weight:700}.kcad small{font-size:12px;color:var(--mut)}.kcad button{flex:none;min-height:36px;padding:0 10px}
 #kplib{margin-top:12px;width:100%}.tmo{min-height:32px;padding:0 10px;font-size:12.5px}.tmo[aria-pressed=true]{background:var(--gold);color:#1c0a13}
 @media(max-width:700px){.kfield{grid-template-columns:repeat(7,124px)}.kdf{font-size:10px;letter-spacing:0}.kph h2{font-size:18px}}
+
+/* ---- jazz piano ---- */
+.jvx{margin:6px 0}.jvl{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:6px}
+.jvc{display:flex;flex-direction:column;border-radius:10px;background:#1c0f17;border:1px solid #000;overflow:hidden}.jvc.on{box-shadow:0 0 0 2px var(--gold) inset}
+.jvb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 10px;border:0;border-radius:0;background:transparent;text-align:left;min-height:0}
+.jvb b{font-size:13.5px}.jvb span{font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 7px}.jvb span small{font-size:9.5px;color:var(--gold);margin-left:1px;vertical-align:super}
+.jvu{min-height:30px;border:0;border-top:1px solid #000;border-radius:0;font-size:12px}.jvc.on .jvu{background:var(--gold);color:#1c0a13}
+.lnk{min-height:26px;padding:0 8px;font-size:12px;margin-left:6px}
+.jschool{margin-bottom:14px}.jsc{border-top:1px solid #000;padding:6px 0}.jsc summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:4px 0;font-size:15px}
+.jsn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0d070b;color:var(--gold);font-weight:900;font-size:13px}
+.jsc p{margin:6px 0 4px;font-weight:700}.jsc ul{margin:0 0 8px;padding-left:20px;line-height:1.45;font-size:14px;color:var(--txt,#fbefe8)}.jsc li{margin:3px 0}
 </style>
 <script>
 // Pantalla de clave: solo en el enlace de GitHub Pages (no en el programa de Windows ni en Claude).
@@ -963,6 +974,7 @@ html.land .lcd.pos{display:none}
   <div id="kres"></div>
   <button class="pri" id="kplib"></button>
  </div>
+ <div class="card jschool"><h2>Escuela de jazz piano</h2><p class="k">Los 22 temas de <i>El libro del jazz piano</i> (Mark Levine), resumidos con palabras propias. “Pruébalo” lo aplica a tu acorde. Los voicings están en Patrón, debajo de las escalas.</p><div id="jsch"></div></div>
  <div class="sgh"><h2 id="libh">Biblioteca de progresiones</h2><button id="tmo" class="tmo"></button><span class="chips" id="tf"><button data-v="all">Todas</button><button data-v="jazz">Jazz</button><button data-v="blues">Blues</button><button data-v="funk">Funk</button><button data-v="soul">Soul y R&amp;B</button><button data-v="neo">Neo-soul</button><button data-v="gospel">Gospel</button><button data-v="hiphop">Hip hop</button><button data-v="reggae">Reggae</button><button data-v="bossa">Bossa nova</button><button data-v="latin">Latino</button><button data-v="odd">3/4 · 6/8 · otros</button></span></div>
  <div class="cg">
   <div><svg id="wheel" viewBox="0 0 320 320" role="img" aria-label="Círculo de quintas"></svg>
@@ -1484,6 +1496,7 @@ function detect(notes){
   if(!best||sc>best.sc)best={r,q:k,sc,bass}}
  return best}
 function voice(c,prev){
+ if(S.jv&&S.jv!=='auto'&&Q[c.q]){const up=jvPlace(c,S.jv,prev);if(up)return {bass:40+md((c.bass??c.r)-4),up}}
  let up=Q[c.q].i.filter(x=>x!==0);if(up.length>=4)up=up.filter(x=>x!==7);
  const pcs=up.map(x=>md(c.r+x));let best=null;
  for(let rot=0;rot<pcs.length;rot++)for(const lo of [50,54,58]){
@@ -2129,6 +2142,87 @@ $('#kpmm').onclick=e=>{const b=e.target.closest('button');if(b){S.kmm=b.dataset.
 $('#kplib').onclick=()=>{S.tmo=true;S.tf='all';save();renderTpl();$('#libh').scrollIntoView({behavior:'smooth',block:'start'})};
 $('#tmo').onclick=()=>{S.tmo=S.tmo===false;save();renderTpl()};
 
+// ---------- JAZZ PIANO: voicings y escuela (ideas de "El libro del jazz piano", resumidas con palabras propias)
+const JV={auto:'Normal (la app elige)',shell:'3 notas (fundamental, 3ª y 7ª)',lh:'Mano izquierda A/B (sin fundamental)',sowhat:'So What (cuartas + 3ª)',cuartas:'Acordes de cuartas',us:'Estructura superior (tríada sobre trítono)',bloque:'Bloque (drop 2)',powell:'Bud Powell (2 notas)'};
+const JVS={shell:'3 notas',lh:'Mano izq. A/B',sowhat:'So What',cuartas:'Cuartas',us:'Estructura sup.',bloque:'Bloque',powell:'Bud Powell'};
+const JVW={shell:'Fundamental, 3ª y 7ª: el esqueleto del acorde. Alterna 1-3-7 y 1-7-3 para que la 7ª baje medio tono a la 3ª del siguiente acorde.',
+ lh:'Sin fundamental (la toca el bajo). Dos posiciones: A con la 3ª abajo y B con la 7ª abajo. En un ii–V–I casi no se mueven: solo baja la 7ª.',
+ sowhat:'Tres cuartas justas y una 3ª mayor arriba. En un acorde menor arranca en la fundamental; en maj7 arranca en la 3ª. Sonido modal, abierto.',
+ cuartas:'Notas de la escala apiladas en cuartas. Ambiguo y moderno: sirve para varios acordes de la misma escala (McCoy Tyner, Herbie Hancock).',
+ us:'Una tríada mayor arriba sobre el trítono (3ª y 7ª) abajo. Da tensiones brillantes: II = 13(#11), bVI = alterado (#9 b13), VI = 13(b9).',
+ bloque:'4 notas en posición cerrada y la segunda desde arriba baja una octava (drop 2). Es el sonido de las secciones de saxos y de los acordes en bloque.',
+ powell:'Solo dos notas en la izquierda: fundamental y 7ª, o fundamental y 10ª. Deja la mano derecha libre para frases bebop.'};
+function jvFam(q){if(q==='9sus'||q==='7sus')return 'sus';if(q==='mmaj7')return 'mmaj';if(q==='aug'||q==='maj7s5')return 'aug';return FAM[q]}
+// cada forma: semitonos sobre la fundamental, de abajo hacia arriba; dos formas = A y B
+function jvShapes(c,t){const q=c.q,f=jvFam(q),alt=q==='7b9'||q==='7s9',six=q==='6'||q==='69';
+ const T={
+  maj:{shell:[[0,4,11],[0,11,16]],lh:six?[[4,7,9,14],[9,14,16,19]]:[[4,7,11,14],[11,14,16,19]],sowhat:[[4,9,14,19,23]],cuartas:[[4,9,14,19],[11,16,21,26]],us:[[4,11,14,18,21]],bloque:[[-1,4,7,14],[2,7,11,16]],powell:[[0,11],[0,16]]},
+  min:{shell:[[0,3,10],[0,10,15]],lh:q==='m6'?[[3,7,9,14],[9,14,15,19]]:[[3,7,10,14],[10,14,15,19]],sowhat:[[0,5,10,15,19]],cuartas:[[2,7,12,17],[7,12,17,22]],us:[[3,7,10,14,17]],bloque:[[-2,3,7,14],[2,7,10,15]],powell:[[0,10],[0,15]]},
+  dom:{shell:[[0,4,10],[0,10,16]],lh:alt?[[10,15,16,20],[4,8,10,15]]:[[10,14,16,21],[4,9,10,14]],sowhat:null,cuartas:[[4,9,14,19],[10,16,21,26]],
+   us:q==='7s9'?[[4,10,20,24,27]]:q==='7b9'?[[4,10,21,25,28]]:[[4,10,14,18,21]],bloque:alt?[[-2,4,8,15],[3,8,10,16]]:[[-2,4,9,14],[2,9,10,16]],powell:[[0,10],[0,16]]},
+  sus:{shell:[[0,5,10],[0,10,17]],lh:[[10,14,17,21],[5,10,14,19]],sowhat:[[0,5,10,15,19]],cuartas:[[5,10,15,19],[10,15,19,24]],bloque:[[-2,5,7,14]],powell:[[0,10],[0,17]],us:[[10,14,17,21]]},
+  hdim:{shell:[[0,6,10],[0,10,15]],lh:[[3,6,10,14],[10,14,15,18]],bloque:[[-2,3,6,14]],powell:[[0,10],[0,15]]},
+  dim:{shell:[[0,3,9],[0,9,15]],lh:[[3,6,9,14],[9,14,15,18]],bloque:[[-3,3,6,12]],powell:[[0,9],[0,15]]},
+  mmaj:{shell:[[0,3,11],[0,11,15]],lh:[[3,7,11,14],[11,14,15,19]],powell:[[0,11],[0,15]]},
+  aug:{shell:[[0,4,11],[0,11,16]],lh:[[4,8,11,14],[11,14,16,20]],powell:[[0,11],[0,16]]}};
+ const F=T[f]||T.maj;if(t==='sowhat'&&!F.sowhat)return null;return F[t]||F.lh||T.maj.lh}
+function jvPlace(c,t,prev){let best=null;const r=c.r;
+ for(const sh of (jvShapes(c,t)||jvShapes(c,'lh')))for(let lo=47;lo<=59;lo++){const n0=r+sh[0];if(md(n0-lo))continue;const ns=sh.map(x=>lo+x-sh[0]);
+  let cost=Math.abs(ns.reduce((a,b)=>a+b)/ns.length-(t==='powell'||t==='shell'?55:61))*.5+(ns.at(-1)>84?30:0)+(ns[0]<45?30:0);
+  if(prev&&prev.length)cost+=ns.reduce((a,x)=>a+Math.min(...prev.map(p=>Math.abs(p-x))),0)*.5;
+  if(!best||cost<best.cost)best={cost,up:ns}}
+ return best?best.up:null}
+// pentatónicas para la mano derecha (cap. 15)
+function jvPents(c){const f=jvFam(c.q),r=c.r,P=(d,why,m)=>({r:md(r+d),m:!!m,why});
+ if(c.q==='7b9'||c.q==='7s9')return [P(6,'Pentatónica mayor sobre bV: suena alterado (b9, #9, b5, b13)'),P(3,'Pentatónica menor sobre bIII: blues alterado',1)];
+ return {maj:[P(7,'Sobre la 5ª: la más usada en maj7, evita la fundamental'),P(0,'Sobre la fundamental: sonido claro'),P(2,'Sobre la 2ª: sonido lidio (#11)')],
+  min:[P(3,'Sobre bIII: dórica, la más usada'),P(5,'Sobre la 4ª: suena moderna'),P(10,'Sobre bVII: dórica abierta')],
+  dom:[P(0,'Mayor sobre la fundamental: mixolidia'),P(7,'Menor sobre la 5ª: 9ª y 11ª, suena moderna',1),P(0,'Menor sobre la fundamental: blues',1)],
+  sus:[P(10,'Sobre bVII: el sonido sus perfecto'),P(5,'Sobre la 4ª')],
+  hdim:[P(8,'Sobre bVI: locria #2 (la del iiø en jazz)')],
+  mmaj:[P(5,'Sobre la 4ª: menor melódica')],aug:[P(2,'Sobre la 2ª: lidia aumentada')]}[f]||[]}
+const PEN=[0,2,4,7,9],PENm=[0,3,5,7,10];
+function jvPrev(c,t){audio();A.ac.resume();const up=t==='auto'?voice(c).up:jvPlace(c,t);if(!up)return;const tm=A.ac.currentTime+.02,bs=40+md((c.bass??c.r)-4);
+ up.forEach((n,i)=>play(S.compInst,n,tm+i*.02,.7,A.keys)(tm+1.8));if(S.bassInst==='syn')bassSyn(bs,tm,1.8);else play(S.bassInst,bs,tm,.8,A.bass)(tm+1.8);paintKb({up,bass:bs})}
+function jvNotes(c,t){const up=jvPlace(c,t);if(!up)return '';const r=c.r;return up.map(n=>nn(n)+'<small>'+ivName(c,md(n-r))+'</small>').join(' ')}
+function jvHtml(c){const cur=S.jv||'auto';let h=`<div class="jvx"><p class="tlab">Voicings de jazz piano para ${esc(cname(c))} <span>· toca para oírlo · “Usar” cambia cómo acompaña la banda</span></p><div class="jvl">`;
+ for(const t of Object.keys(JVS)){if(t==='sowhat'&&!jvShapes(c,'sowhat'))continue;h+=`<div class="jvc${cur===t?' on':''}"><button data-a="jvp" data-k="${t}" class="jvb"><b>${JVS[t]}</b><span>${jvNotes(c,t)}</span></button><button data-a="jvu" data-k="${t}" class="jvu">${cur===t?'✓ En uso':'Usar'}</button></div>`}
+ h+=`</div><p class="tscw">${esc(JVW[cur==='auto'?'lh':cur]||'')}${cur!=='auto'?' <button data-a="jvu" data-k="auto" class="lnk">Volver a normal</button>':''}</p>`;
+ const PS=jvPents(c);if(PS.length)h+=`<p class="tlab">Pentatónicas para el solo <span>· 5 notas, fáciles y modernas</span></p><div class="tscl">${PS.map(p=>`<button data-a="jvpen" data-r="${p.r}" data-m="${p.m?1:''}"><b>${nn(p.r)} pentatónica ${p.m?'menor':'mayor'}</b><small>${(p.m?PENm:PEN).map(v=>nn(p.r+v)).join(' ')}</small><small>${esc(p.why)}</small></button>`).join('')}</div>`;
+ return h+'</div>'}
+// escuela: un resumen por capítulo, con palabras propias
+const JSCH=[
+ ['1','Intervalos y tríadas','Antes de los acordes de jazz hay que reconocer los intervalos de oído y en el teclado.',['Un intervalo invertido cambia de mayor a menor (y al revés); los justos siguen justos y el trítono sigue trítono. El intervalo y su inversión suman 9 (3ª ↔ 6ª).','Canta cada intervalo antes de tocarlo: si lo cantas, lo encuentras improvisando.','Tríadas: mayor, menor, aumentada y disminuida, y sus inversiones. Son la base de las estructuras superiores (cap. 14).'],null],
+ ['2','Los modos y el ii–V–I','Cada acorde de la escala mayor tiene su modo. El ii–V–I es la progresión más importante del jazz.',['ii = dórico, V = mixolidio, I = jónico: las tres escalas tienen las mismas notas; cambia solo el centro.','Piensa el ii–V–I como una unidad: tensión (ii–V) que se resuelve (I).','Practica el ii–V–I en las 12 tonalidades siguiendo el círculo de quintas.'],'cad'],
+ ['3','Acordes de 3 notas','Fundamental, 3ª y 7ª: lo esencial de cualquier acorde.',['Dos posiciones: 1-3-7 y 1-7-3. Al ir de un acorde a otro por quintas, alterna entre ellas.','La 7ª del ii baja medio tono y se vuelve la 3ª del V; la 7ª del V baja y se vuelve la 3ª del I. Es la conducción de voces del jazz.','Con estas voces ya puedes acompañar casi cualquier standard.'],'shell'],
+ ['4','Acordes sus y frigios','El acorde sus (suspendido) cambia la 3ª por la 4ª: suena suspendido, modal.',['Un 7sus4 es como un ii y un V juntos: Csus = Gm7 sobre C, o la tríada de Bb sobre C.','Se toca a menudo como tríada de bVII sobre la fundamental (Bb/C).','El acorde frigio (sus con b9) suena español, oscuro: tríada menor de bVII sobre la fundamental… o usa la escala frigia.'],'sus'],
+ ['5','Agregar notas a los acordes de 3','A la base de 3 notas se le suman 9as, 11as y 13as.',['maj7: agrega la 9ª o la 6ª. m7: agrega la 9ª o la 11ª. 7: agrega 9ª y 13ª.','Las alteraciones del V7 (b9, #9, #11, b13) dan más tensión antes de resolver.','El disminuido de 7ª: cuatro notas a distancia de 3ª menor; cualquier nota puede ser la fundamental.'],null],
+ ['6','Sustitutos tritonales','Un V7 se puede cambiar por el 7 que está a 3 tonos (un trítono).',['G7 y Db7 comparten la 3ª y la 7ª (B y F) intercambiadas: por eso se reemplazan.','El bajo baja por semitonos: Dm7 – Db7 – Cmaj7. Muy usado en bebop, bossa y R&B.','También el ii–V completo se puede sustituir: Abm7 – Db7 – C.'],'tri'],
+ ['7','Voces de mano izquierda (A y B)','Sin fundamental: el bajo la toca. La izquierda se queda en el centro del teclado.',['Posición A: 3-5-7-9. Posición B: 7-9-3-5. En el V7 la 5ª se cambia por la 13ª.','En un ii–V–I solo una nota se mueve: la 7ª que baja medio tono. Las demás se quedan.','Mantén la nota más grave entre el Do de una octava abajo y el Do central.'],'lh'],
+ ['8','Alterar las voces de mano izquierda','Las mismas posiciones A/B, pero con b5, #5, b9, #9 en el dominante.',['V7 alterado en posición A: 3-b13-7-#9; en B: 7-#9-3-b13.','Para el semidisminuido (iiø) usa 3-b5-7-9: la 9ª natural suena muy jazz.','Cuál elegir depende de la melodía y de qué acorde viene antes y después.'],'lhalt'],
+ ['9','Teoría de escalas','Cada acorde tiene una escala; tres familias explican casi todo: mayor, menor melódica y disminuida.',['Escala mayor: jónico (I), dórico (ii), frigio (iii), lidio (IV), mixolidio (V), eólico (vi), locrio (vii).','Menor melódica (sube 6ª y 7ª): menor-mayor, lidio aumentado, lidio dominante (#11), mixolidio b6, locrio #2 (iiø) y alterada (V7alt).','Disminuida (semitono-tono) para el V7b9; tonos enteros para el V7#5. Las notas "a evitar" (como la 4ª sobre maj7) se usan de paso, no se apoyan.'],'esc'],
+ ['10','Poner en práctica las escalas','Las escalas no son para tocarlas de arriba abajo: son el vocabulario.',['Empieza frases en notas que no sean la fundamental: 3ª, 7ª, 9ª.','Une los acordes por semitono: la 7ª de un acorde va a la 3ª del siguiente.','Mezcla escala y arpegio; deja silencios.'],null],
+ ['11','Practicar las escalas','Practica pensando en acordes, no en dedos.',['Toca cada escala sobre su acorde en la izquierda, en las 12 tonalidades.','Patrones: terceras, grupos de 4 notas, arpegios desde la 3ª o la 9ª.','Cambia de escala cuando cambia el acorde, sin parar.'],null],
+ ['12','Acordes estilo So What','Cinco notas: tres cuartas y una 3ª mayor arriba. Sonido modal de los 60.',['En m7 empieza en la fundamental (R-11-7-3-5). En maj7 empieza en la 3ª. En lidio, en la 7ª.','Se puede mover por la escala dórica, nota a nota, siguiendo la melodía.','Usa el pedal y escucha cómo suena abierto, sin la 3ª abajo.'],'sowhat'],
+ ['13','Acordes de cuartas','Notas de la escala apiladas en cuartas: suenan ambiguos y modernos.',['Una pila de cuartas sirve para varios acordes de la misma escala (Dm7, G7sus, Cmaj7…).','Muévelos en paralelo por la escala para acompañar temas modales.','Combinados con quintas en el bajo dan el sonido de McCoy Tyner.'],'cuartas'],
+ ['14','Estructuras superiores','Una tríada mayor arriba sobre el trítono (3ª y 7ª) del V7 abajo.',['Tríada de II: 13(#11). Tríada de bVI: alterado (#9, b13). Tríada de VI: 13(b9). Tríada de bV: b9 y #11. Tríada de bIII: #9.','En la derecha la tríada, en la izquierda 3ª y 7ª.','Elige la estructura según la nota de la melodía.'],'us'],
+ ['15','Escalas pentatónicas','5 notas sin semitonos: fáciles, abiertas y modernas sobre cualquier acorde.',['maj7: pentatónica sobre la 5ª o la 2ª (lidio). m7: sobre bIII, IV o bVII. V7alt: sobre bV. iiø: sobre bVI.','Tócalas en grupos de 4 notas y en cuartas para sonar como McCoy Tyner.','La escala de blues es casi una pentatónica menor con la b5.'],'pent'],
+ ['16','Voces, voces y más voces','Más formas para acordes de 5 notas y dos manos.',['So What + estructura superior + voces de mano izquierda combinadas.','Voces con un semitono abajo dan "garra" (el sonido de Duke Ellington y Coltrane).','Duplica la estructura en las dos manos para sonar grande.'],null],
+ ['17','Stride y voces de Bud Powell','Dos estilos de mano izquierda con fundamental.',['Stride: bajo en el tiempo 1 y 3, acorde en el 2 y 4 (o décimas caminantes).','Bud Powell: solo dos notas, fundamental + 7ª o fundamental + 10ª, y la derecha libre para el bebop.','Sirve cuando tocas solo, sin bajista.'],'powell'],
+ ['18','Escalas de cuatro notas','Grupos de 4 notas para improvisar con ángulos.',['Elige 4 notas de la escala del acorde (por ejemplo 1-2-3-5 o 1-2-4-5) y transpórtalas por el acorde.','Suenan menos "escala" y más melodía.','Úsalas en cambios rápidos: un grupo por acorde.'],null],
+ ['19','Acordes en bloque','La melodía arriba y el acorde pegado debajo, en las dos manos.',['Estilo George Shearing: melodía doblada a la octava con el acorde en medio.','Drop 2: en una voz de 4 notas cerrada, la segunda desde arriba baja una octava.','Notas de paso entre notas del acorde: usa el disminuido para armonizarlas.'],'bloque'],
+ ['20','Salsa y jazz latino','Todo gira alrededor de la clave (3-2 o 2-3).',['El piano toca montunos: figuras repetidas que caen con la clave, con octavas y acordes partidos.','La armonía suele ser simple (i–iv–V, ii–V) y el ritmo es estricto.','Escucha cómo encaja tu figura con el bajo tumbao y las congas.'],null],
+ ['21','El comping (acompañar)','Acompañar es conversar con el solista, no tapar.',['Toca corto y con espacio; deja que respire el solista.','En el V7 puedes agregar tensiones (b9, #9, b13) si el solista no las choca.','Escucha al bajista y al baterista; varía el ritmo de los acordes.'],null],
+ ['22','Atando cabos','Ideas avanzadas para tocar más profundo.',['Cambios de Coltrane: dividir la octava en tres terceras mayores (Giant Steps).','Armonía sus y eólica; la escala mayor armónica para colores nuevos en maj7.','Practica en todas las tonalidades, dentro de temas reales, y transcribe a los grandes: escucha, escucha, escucha.'],null]];
+function renderSchool(){const el=$('#jsch');if(!el)return;el.innerHTML=JSCH.map(([n,t,i,L,a])=>`<details class="jsc"><summary><span class="jsn">${n}</span><b>${t}</b></summary><p>${i}</p><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>${a?`<button data-js="${a}" class="pri">Pruébalo en tu acorde</button>`:''}</details>`).join('')}
+function jsTry(a){const c=curChord();const go=t=>{S.jv=t;save();jvPrev(c,t);render();toast('Acompañamiento: '+JV[t])};
+ if(JVS[a])return go(a);if(a==='lhalt'){const d={r:md(c.r),q:'7s9'};jvPrev(d,'lh');return toast(cname(d)+': voces alteradas')}
+ if(a==='sus'){const d={r:c.r,q:'9sus'};jvPrev(d,'lh');return toast(cname(d))}
+ if(a==='cad'||a==='tri'){setTab('prog');$('#kres details:last-of-type')?.setAttribute('open','');$('#kres')?.scrollIntoView({behavior:'smooth'});return}
+ if(a==='esc'||a==='pent'){setTab('trk');setTimeout(()=>$('#tedit .jvx')?.scrollIntoView({behavior:'smooth',block:'center'}),150)}}
+$('#jsch').addEventListener('click',e=>{const b=e.target.closest('[data-js]');if(b)jsTry(b.dataset.js)});
+
+renderSchool();
 // teclado en pantalla
 const LO=36,HI=84,isB=m=>[1,3,6,8,10].includes(md(m)),KE={};
 function buildKb(){const wh=[];for(let m=LO;m<=HI;m++)if(!isB(m))wh.push(m);const W=100/wh.length;let h='';
@@ -2420,6 +2514,7 @@ function renderTedit(){if(document.activeElement&&document.activeElement.classLi
  if(x.prog.length||live){const L=advise(cc).filter(o=>S.lv[o.lv]!==false).slice(0,8);TRK.sug=L;
   h+=`<div><p class="tlab">Siguiente acorde después de ${esc(cname(cc))} <span>· toca para agregarlo</span></p><div class="tsug">${L.map((o,i)=>`<button data-a="sg" data-k="${i}" style="--c:${LV[o.lv][1]}"><b>${chtml(o)}</b><small>${LV[o.lv][0]}</small></button>`).join('')}</div></div>`;
   const SL=scales(cc),si=Math.min(S.impK||0,SL.length-1);if(SL.length)h+=`<div class="tsc"><span class="tlab">Mano derecha · improvisa sobre ${esc(cname(cc))} (${roman(cc)})</span><div class="tscl">${SL.map((x,k)=>`<button data-a="sc" data-k="${k}"${k===si?' aria-pressed="true"':''}>${x.tag?'<em>'+x.tag+'</em>':''}<b>${SC[x.k].n} de ${nn(x.r)}</b><small>${SC[x.k].i.map(v=>nn(x.r+v)).join(' ')}</small></button>`).join('')}</div><p class="tscw">${esc((SL[si]||{}).why||'')}</p></div>`;
+  h+=jvHtml(cc);
   h+=`<div class="row"><button data-a="jz">Jazzear ${x.t}</button><button data-a="tpo">Otra progresión</button><button data-a="un">Deshacer</button></div>`}
  if(live)h=`<div class="tlive"><span class="tlab">Mano izquierda</span> <b>${chtml(live)}</b> <button class="pri" data-a="lv">+ Escribir en ${x.t}</button></div>`+h;
  $('#tedit').innerHTML=h}
@@ -2498,7 +2593,7 @@ addEventListener('pointerup',()=>trkDrop(true));addEventListener('pointercancel'
 $('#tscroll').addEventListener('touchmove',e=>{if(TD&&TD.on)e.preventDefault()},{passive:false});
 $('#tscroll').addEventListener('wheel',()=>trkTouch=Date.now(),{passive:true});
 // editor de la parte
-$('#tedit').onclick=e=>{const b0=e.target.closest('button');if(b0){const a0=b0.dataset.a;if(a0==='g1'){S.rkv='bank';setTab('beat');$('#panel').scrollTop=0;return}if(a0==='g2'){setTab('prog');$('#panel').scrollTop=0;return}if(a0==='rec')return recoverPrev();if(a0==='sc'){S.impK=+b0.dataset.k;save();IMP.k='';renderTedit();paintKb();return impStep(0)}if(a0==='pm'){const r=b0.getBoundingClientRect();return openPM(S.cur,-1,r.right-250,r.bottom+6)}}
+$('#tedit').onclick=e=>{const b0=e.target.closest('button');if(b0){const a0=b0.dataset.a;if(a0==='g1'){S.rkv='bank';setTab('beat');$('#panel').scrollTop=0;return}if(a0==='g2'){setTab('prog');$('#panel').scrollTop=0;return}if(a0==='rec')return recoverPrev();if(a0==='sc'){S.impK=+b0.dataset.k;save();IMP.k='';renderTedit();paintKb();return impStep(0)}if(a0==='jvp'){const cc=curChord();return jvPrev(cc,b0.dataset.k)}if(a0==='jvu'){S.jv=b0.dataset.k;save();render();if(S.jv!=='auto')jvPrev(curChord(),S.jv);return toast('Acompañamiento: '+JV[S.jv])}if(a0==='jvpen'){audio();A.ac.resume();const r0=+b0.dataset.r,t0=A.ac.currentTime+.02,base=60+md(r0-60);[...(b0.dataset.m?PENm:PEN),12].forEach((v,k)=>play(S.liveInst,base+v,t0+k*.16,.7,A.live)(t0+k*.16+.3));return}if(a0==='pm'){const r=b0.getBoundingClientRect();return openPM(S.cur,-1,r.right-250,r.bottom+6)}}
  const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,x=sec(),p=S.prog,i=S.sel,g=S.song,ts=trkSel();
  if(a==='nk'){S.tadd=false;addSec(b.dataset.k);S.tsel=S.song.length-1;S.ttpl=false;render();return}
  if(a==='nkx'){S.tadd=false;renderTedit();return}
@@ -2724,8 +2819,21 @@ Campo "ritmo" (batería de la banda): ponle usar=true cuando el usuario pida un 
 - Filas: kick (bombo), snare (caja), rim (aro), hat (hi-hat cerrado), ride, shaker, bell (cencerro), clave, congaH (conga aguda o quinto), congaL (conga grave o tumba). Deja en puntos las que no se usan.
 - swing de 50 (recto) a 70 (muy swingueado); swing_en 16 si el swing va en semicorcheas (neo-soul, hip hop, R&B) u 8 si va en corcheas (jazz, shuffle).
 Campo "acordes": usar=true solo cuando propones acordes concretos para una parte; parte = la etiqueta de la parte (por ejemplo "C1") a la que van; cada acorde con raiz (C, C#, D, Eb, E, F, F#, G, Ab, A, Bb, B), calidad (una de la lista) y tiempos = duración en cuartos de compás, sea cual sea el compás: 4 = 1 compás, 8 = 2 compases, 2 = medio compás. Si no, usar=false y lista vacía.
-Campo "tempo": un BPM sugerido, o 0 si no sugieres cambiarlo.`;
-const AI_SCHEMA={type:'object',additionalProperties:false,required:['texto','ritmo','acordes','tempo'],properties:{
+Campo "tempo": un BPM sugerido, o 0 si no sugieres cambiarlo.
+Campo "voicing": cómo toca los acordes el acompañamiento de la app. Pon uno solo cuando recomiendes un tipo de voicing concreto; si no, "ninguno". Opciones: shell (fundamental, 3ª y 7ª), lh (mano izquierda A/B sin fundamental: A = 3-5-7-9, B = 7-9-3-5; en el V7 la 13ª en vez de la 5ª), sowhat (tres cuartas y una 3ª mayor), cuartas, us (estructura superior: tríada mayor sobre la 3ª y 7ª del V7), bloque (drop 2), powell (fundamental + 7ª o 10ª).
+Conocimiento de jazz piano que la app enseña (basado en las ideas de "El libro del jazz piano" de Mark Levine; explícalo con tus palabras y aplícalo a SU canción, con notas concretas):
+- ii–V–I: el ii es dórico, el V mixolidio, el I jónico (mismas notas). La 7ª de cada acorde baja medio tono a la 3ª del siguiente.
+- Voces de 3 notas (1-3-7 / 1-7-3) y de mano izquierda A/B; alternarlas para mover lo mínimo. Rango de la izquierda: entre el Do de una octava abajo y el Do central.
+- Alteraciones del V7: b9, #9, #11, b13. Posición A alterada 3-b13-7-#9; B 7-#9-3-b13. iiø: 3-b5-7-9 (locria #2).
+- Escalas por familia: mayor (7 modos), menor melódica (menor-mayor, lidio aumentado, lidio b7 para 7#11, mixolidio b6, locrio #2 para iiø, alterada para V7alt), disminuida semitono-tono para 7b9, tonos enteros para 7#5. Notas a evitar: la 4ª sobre maj7 y sobre el V7 (salvo sus), se usan de paso.
+- Acordes sus: 3ª cambiada por 4ª; tríada de bVII sobre la fundamental. Frigio: sus con b9.
+- Sustituto tritonal: el V7 por el 7 a un trítono (comparten 3ª y 7ª); bajo cromático ii–bII7–I.
+- So What: R-11-7-3-5 en m7 (tres cuartas + 3ª mayor); en maj7 empieza en la 3ª. Acordes de cuartas: notas de la escala apiladas en cuartas, se mueven en paralelo.
+- Estructuras superiores sobre V7 (3ª y 7ª en la izquierda): tríada de II = 13#11, bVI = #9 b13, VI = 13b9, bV = b9 #11, bIII = #9.
+- Pentatónicas: maj7 sobre la 5ª o la 2ª; m7 sobre bIII, IV o bVII; V7alt sobre bV; iiø sobre bVI; sus sobre bVII. Escala de blues ≈ pentatónica menor + b5. In-sen para sonido oriental.
+- Escalas de 4 notas (1-2-3-5, 1-2-4-5) para frases con ángulos. Bud Powell: izquierda con fundamental + 7ª o 10ª. Stride: bajo en 1 y 3, acorde en 2 y 4. Acordes en bloque: melodía doblada a la octava con el acorde en medio; drop 2.
+- Comping: corto, con espacio, conversando con el solista. Salsa: todo cae en la clave; montunos. Cambios de Coltrane: la octava dividida en tres terceras mayores. Practica en las 12 tonalidades y dentro de temas reales; escucha y transcribe.`;
+const AI_SCHEMA={type:'object',additionalProperties:false,required:['texto','ritmo','acordes','tempo','voicing'],properties:{
  texto:{type:'string'},
  ritmo:{type:'object',additionalProperties:false,required:['usar','nombre','pasos','swing','swing_en','filas'],properties:{
   usar:{type:'boolean'},nombre:{type:'string'},pasos:{type:'integer'},swing:{type:'integer'},swing_en:{type:'integer'},
@@ -2734,11 +2842,11 @@ const AI_SCHEMA={type:'object',additionalProperties:false,required:['texto','rit
   usar:{type:'boolean'},parte:{type:'string'},
   lista:{type:'array',items:{type:'object',additionalProperties:false,required:['raiz','calidad','tiempos'],properties:{
    raiz:{type:'string',enum:AI_ROOTS},calidad:{type:'string',enum:Object.keys(Q)},tiempos:{type:'integer'}}}}}},
- tempo:{type:'integer'}}};
+ tempo:{type:'integer'},voicing:{type:'string',enum:['ninguno','shell','lh','sowhat','cuartas','us','bloque','powell']}}};
 function aiContext(){const km={maj:'mayor',min:'menor',blues:'blues'}[S.key.m]||S.key.m,B=S.beat;
  const secs=S.song.map(t=>{const s=S.secs.find(x=>x.t===t);if(!s)return null;return `${t}${s.reps>1?' ×'+s.reps:''}: ${s.prog.length?s.prog.map(c=>cname(c,'en')+(c.b!==4?'('+c.b+')':'')).join(' | '):'(vacía)'}`}).filter(Boolean);
  const extra=S.secs.filter(s=>!S.song.includes(s.t)).map(s=>s.t);
- let t=`[Estado de mi canción]\nTonalidad: ${nn(S.key.t,'en')} ${km}\nEstilo de acordes: ${(STY[S.style]||{}).n||S.style}\nRitmo elegido: ${S.rhy?rhyName():'ninguno todavía'} (la banda acompaña al estilo ${(PAT[S.pat]||{}).n||S.pat})\nTempo: ${S.bpm} BPM (negra)\nCompás: ${mtr()} (${BS()} semicorcheas por compás)\nPartes en orden (acordes en cifrado americano; entre paréntesis la duración en cuartos de compás si no es 1 compás):\n${secs.join('\n')||'(sin partes)'}`;
+ let t=`[Estado de mi canción]\nTonalidad: ${nn(S.key.t,'en')} ${km}\nEstilo de acordes: ${(STY[S.style]||{}).n||S.style}\nVoicing del acompañamiento: ${JV[S.jv||'auto']}\nRitmo elegido: ${S.rhy?rhyName():'ninguno todavía'} (la banda acompaña al estilo ${(PAT[S.pat]||{}).n||S.pat})\nTempo: ${S.bpm} BPM (negra)\nCompás: ${mtr()} (${BS()} semicorcheas por compás)\nPartes en orden (acordes en cifrado americano; entre paréntesis la duración en cuartos de compás si no es 1 compás):\n${secs.join('\n')||'(sin partes)'}`;
  if(extra.length)t+=`\nPartes guardadas fuera de la canción: ${extra.join(', ')}`;
  t+=`\nParte abierta ahora: ${sec().t}`;
  if(beatHasNotes())t+=`\nMi ritmo (${B.on?'encendido':'apagado'}, ${B.L} pasos, swing ${B.sw}):\n`+BIDS.filter(id=>/[xg]/.test(B.r[id])).map(id=>id+': '+B.r[id]).join('\n');
@@ -2754,6 +2862,7 @@ function aiItem(it,i){if(it.who==='u')return `<div class="aim u">${esc(it.text)}
  if(d.acordes&&d.acordes.usar){const cs=aiChordsOf(d.acordes);if(cs.length){const pt=S.secs.find(s=>s.t===d.acordes.parte)?d.acordes.parte:sec().t;
   h+=`<div class="aix"><h3>Acordes para ${esc(pt)}</h3><div class="aixr">${cs.map(c=>`<span class="aich">${esc(cname(c))}${c.b!==4?` <small>${esc(durName(c.b))}</small>`:''}</span>`).join('')}</div><button data-ai="chords" data-i="${i}">Poner en ${esc(pt)}</button></div>`}}
  if(d.tempo>=40&&d.tempo<=240&&d.tempo!==S.bpm)h+=`<div class="aix"><div class="aixr">Tempo sugerido: <b>${d.tempo} BPM</b></div><button data-ai="bpm" data-i="${i}">Usar ${d.tempo} BPM</button></div>`;
+ if(d.voicing&&JVS[d.voicing]&&d.voicing!==S.jv)h+=`<div class="aix"><div class="aixr">Voicing sugerido: <b>${esc(JV[d.voicing])}</b></div><button data-ai="jv" data-i="${i}">Usar en el acompañamiento</button></div>`;
  return h+'</div>'}
 function aiRender(){const L=$('#ailog');if(!aiKey()){aiKeyForm();return}
  L.innerHTML=AI.log.length?AI.log.map(aiItem).join('')+(AI.busy?'<div class="aim w">Claude está pensando…</div>':''):
@@ -2763,7 +2872,9 @@ function aiRender(){const L=$('#ailog');if(!aiKey()){aiKeyForm();return}
   ['Crea un ritmo',`Créame un ritmo de batería para este tema que calce con el estilo. Explícame en simple qué hace cada instrumento.`],
   ['¿Qué parte sigue?','Mira la estructura de mi canción y dime qué parte agregar o cambiar, con qué acordes.'],
   ['Arreglo completo','Sugiéreme cómo desarrollar el arreglo de toda la canción: qué pasa en cada parte (intensidad, ritmo, mano derecha).'],
-  ['Mano derecha','¿Qué escalas y notas me recomiendas para improvisar o hacer la melodía con la mano derecha sobre estos acordes?']]
+  ['Mano derecha','¿Qué escalas y notas me recomiendas para improvisar o hacer la melodía con la mano derecha sobre estos acordes?'],
+  ['Voicings de jazz',`¿Qué voicings de jazz piano me recomiendas para los acordes de ${sec().t}? Dame las notas exactas de cada mano y por qué suenan bien.`],
+  ['Reharmoniza',`Reharmoniza ${sec().t} con recursos de jazz (ii–V secundarios, sustitutos tritonales, acordes prestados, sus). Explícame cada cambio.`]]
   .map(([l,q])=>`<button type="button" data-q="${esc(q)}">${esc(l)}</button>`).join('');
  $('#aisend').disabled=AI.busy;$('#aichips').hidden=false;$('#aiform').hidden=false}
 function aiKeyForm(){$('#aichips').hidden=true;$('#aiform').hidden=true;const has=!!aiKey();
@@ -2815,7 +2926,8 @@ $('#ailog').onclick=e=>{const b=e.target.closest('[data-ai]');if(!b)return;const
   if(si<0&&/^(I|B|PC|C|P|S|F)\d+$/.test(pt)){S.secs.push({t:pt,k:pt.replace(/\d+$/,''),prog:[],reps:1});S.song.push(pt);si=S.secs.length-1}const k=si>=0?si:S.cur;
   if(S.secs[k].prog.length&&!confirm('¿Reemplazar los acordes de '+S.secs[k].t+' por los que propone Claude?'))return;
   if(P)stop();S.cur=k;pushU();S.secs[k].prog=cs;S.sel=cs.length-1;live=null;save();render();toast('Acordes puestos en '+S.secs[k].t);setTab('trk');shut()}
- else if(b.dataset.ai==='bpm'){setBpm(d.tempo);toast('Tempo: '+d.tempo+' BPM');aiRender()}};
+ else if(b.dataset.ai==='bpm'){setBpm(d.tempo);toast('Tempo: '+d.tempo+' BPM');aiRender()}
+ else if(b.dataset.ai==='jv'&&JVS[d.voicing]){S.jv=d.voicing;save();render();toast('Acompañamiento: '+JV[S.jv]);aiRender()}};
 function fillPat(){const ks=patsOf(mtr()),G={};ks.forEach(k=>(G[PAT[k].g]=G[PAT[k].g]||[]).push(k));
  $('#pat').innerHTML=Object.entries(G).map(([g,a])=>`<optgroup label="${esc(g)}">${a.map(k=>`<option value="${k}">${esc(PAT[k].n)}</option>`).join('')}</optgroup>`).join('');$('#pat').value=S.pat}
 function setMeter(v,quiet){if(!METERS[v])v='4/4';const ch=v!==mtr();S.meter=v;if(ch&&P)stop();
@@ -2832,7 +2944,7 @@ function layoutMode(){const on=landMQ.matches,r=document.documentElement,t0=$('.
  requestAnimationFrame(()=>{try{renderTrk()}catch(e){}})}
 (landMQ.addEventListener?landMQ.addEventListener('change',layoutMode):landMQ.addListener(layoutMode));layoutMode();
 // ---------- PROYECTOS: Nuevo · Abrir · Guardar (archivo .amus en el equipo)
-const PJ_KEYS=['secs','song','cur','key','style','pat','bpm','acc','tz','beat','meter','rhy'];
+const PJ_KEYS=['secs','song','cur','key','style','pat','bpm','acc','tz','beat','meter','rhy','jv'];
 if(!S.v9&&S.psig&&S.psig===JSON.stringify(PJ_KEYS.slice(0,-2).map(k=>S[k])))S.psig=JSON.stringify(PJ_KEYS.map(k=>S[k]));if(!S.v10&&S.psig&&S.psig===JSON.stringify(PJ_KEYS.slice(0,-1).map(k=>S[k])))S.psig=JSON.stringify(PJ_KEYS.map(k=>S[k]));S.v9=1;S.v10=1;
 const projSig=()=>JSON.stringify(PJ_KEYS.map(k=>S[k]));
 const pjName=()=>(S.pname||'Mi tema').trim()||'Mi tema';
