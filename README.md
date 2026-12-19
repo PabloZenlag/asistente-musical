@@ -6,6 +6,7 @@ Versión 3.0.
 
 ## Qué hace
 
+- **⚡ Crear (pantalla de inicio):** eliges la tonalidad (mayor o menor), el ritmo, el estilo y, si quieres, el ánimo (alegre, relajado, romántico, sensual, melancólico, misterioso, épico, tenso), y la app crea 6 progresiones con la teoría de *El libro del jazz piano*: ii–V–I, turnarounds, cadenas de dominantes, sustitutos tritonales, backdoor, plagal gospel, disminuidos de paso, sus, lidio, Coltrane, blues de jazz y menor, andaluza, dórico, So What, frigio, picardía y más (40 recetas). Cada una dice en breve **por qué** funciona, **qué expresa** y de qué capítulo sale. **▶ Escuchar** la toca con tu ritmo, **↻ Variar** le aplica otra técnica del libro (sustituto tritonal, ii–V, dominante secundaria, tensiones alteradas, sus, disminuido de paso), **Usar** la pone en la parte y **＋** la agrega al final.
 - **Pantalla tipo estudio** en vertical u horizontal (celular, tablet y computador), en el orden de trabajo de un DAW:
   1. **Barra de transporte:** PAT / CANCIÓN, ▶, ■, posición, tempo, **compás** (4/4, 3/4, 2/4, 5/4, 6/8, 3/8, 7/8, 9/8, 12/8), tonalidad, MIDI y pantalla completa.
   2. **Playlist:** una pista con las partes de la canción (B1, B2, C1…) y sus acordes alineados en el tiempo. Toca una parte para editarla; mantenla apretada y arrástrala para cambiar el orden.
