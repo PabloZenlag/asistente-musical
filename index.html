@@ -167,6 +167,43 @@ b.fT{color:#43d3c8}b.fSD{color:#f4c04e}b.fD{color:#ff6a4a}
 #kb .wk.gh.on,#kb .bk.gh.on{background:#1fd655!important}
 @media(max-width:420px){.impl,#impi{display:none}}@media(max-width:700px){#guidev span{display:none}.gvc small{display:none}.gvc{max-width:160px}}
 
+/* ---- Una sola pantalla: track + navegador por carpetas + parte abierta ---- */
+.studio .wins,html.land .wins{display:none!important}
+.panel{display:flex;padding:0!important;overflow:hidden;position:relative}
+.dock{flex:none;width:350px;display:flex;flex-direction:column;min-height:0;overflow:auto;overscroll-behavior:contain;background:#160b12;border-right:1px solid #000;padding:8px 8px 40px}
+html.nodock .dock{display:none}
+.work{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;padding:10px 10px 40px}
+.dkh{display:flex;align-items:center;gap:6px;margin:0 2px 8px;font-size:15px}#dkx{display:none;min-height:34px}
+.dks{display:flex;gap:6px}#nvq{flex:1;min-width:0;min-height:40px;font-size:14px;padding:0 10px}#nvx{min-height:40px}
+.nvres{margin:6px 2px 0}.nvres:empty{display:none}.nvhide{display:none!important}
+.dkf{margin-top:6px}.fold{border-bottom:1px solid #000}.fold[hidden]{display:none}
+.fold>summary{display:flex;align-items:center;gap:8px;padding:11px 4px;cursor:pointer;list-style:none;font-size:14px;user-select:none}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:'▸';color:var(--mut);width:10px}.fold[open]>summary::before{content:'▾'}.fold>summary:hover{background:#1f1019}
+.fi{font-size:16px}.fc{margin-left:auto;font-style:normal;font-weight:800;color:var(--gold);font-size:12px}
+.fbd{padding:2px 2px 12px}.fbd>.card,.fbd .card{padding:0;margin:0 0 10px;background:none;border:0;box-shadow:none}
+.dock .kph h2{font-size:16px}.dock .kfield{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+.dock .cg{grid-template-columns:minmax(0,1fr);gap:12px}.dock #wheel{max-width:300px;margin:auto;display:block}.dock #tpls{grid-template-columns:minmax(0,1fr)}
+.dock .rkgrid{grid-template-columns:minmax(0,1fr)}.dock .rkhd{margin-bottom:6px}.dock .jschool>h2,.dock .jschool>p.k{display:none}
+.dock .sgh{flex-direction:column;align-items:stretch}.dock .cpmolds{max-height:none}.dock .cpbar{flex-wrap:wrap}
+.dockb{min-height:30px;padding:0 10px;font-size:12px;font-weight:700;border-radius:8px}.dockb[aria-pressed=true]{background:var(--pan2);box-shadow:inset 0 -2px 0 var(--acc)}
+.tbx .ttempo{width:auto;flex-direction:row;align-items:center;gap:4px;padding:0 10px;font-size:13px;font-weight:700}
+html.nokb .pfoot{display:none}
+.whd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1400px;margin:0 auto 8px;padding:8px 10px;border-radius:12px;background:#1c0f17;border:1px solid #000}
+.whd[hidden]{display:none}.whd .tg{font:800 15px/1 ui-monospace,monospace;color:var(--c,var(--gold));padding:6px 8px;border-radius:7px;background:#0d070b}.whd b{font-size:16px}
+#wmode button{min-height:38px;padding:0 14px;font-size:13.5px}#wclose{min-height:38px}
+.pfr{display:flex;gap:10px;max-width:1400px;margin:0 auto 10px;padding:10px 12px;border-radius:12px;background:#1f1019;border:1px solid #000;border-left:3px solid var(--gold)}.pfr[hidden]{display:none}
+.pfr .cpmsg p{margin:0 0 6px;font-size:14px;line-height:1.45}.pfr .cpca{display:flex;gap:6px;flex-wrap:wrap}.pfr .cpca button{min-height:38px}
+.home{max-width:1000px;margin:0 auto}.home h3{margin:16px 0 8px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.hkinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.hkinds button,.hparts button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;min-height:64px;border-left:3px solid var(--c)}
+.hkinds small,.hparts small{font-size:11.5px;color:var(--mut);font-weight:400;line-height:1.3}
+.hparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.hparts .tg{font:800 12px ui-monospace,monospace;color:var(--c)}
+#cpsteps{display:none!important}
+.mdlg{position:fixed;inset:0;z-index:80;background:rgba(5,2,4,.6);display:flex;align-items:flex-start;justify-content:center;padding:6vh 10px 10px;overflow:auto}.mdlg[hidden]{display:none}
+.mbox{width:min(760px,100%);background:#1c0f17;border:1px solid #000;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.mhd{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #000;font-size:16px}.mbd{padding:12px 14px;max-height:78vh;overflow:auto}
+.mbd .card{margin:0 0 10px}.mbd .pgrid{display:flex;flex-direction:column;gap:10px}#npdlg .mbox{width:min(440px,100%)}.npf{display:flex;flex-direction:column;gap:10px}.npf .xf{display:flex;flex-direction:column;gap:4px}.npf input,.npf select{min-height:42px;font-size:15px}
+@media(max-width:899px){.dock{position:absolute;inset:0;z-index:30;width:auto;display:none;border-right:0}html.dockm .dock{display:flex}#dkx{display:inline-flex}.ttempo span,.dockb span{display:none}}
 /* ---- Ritmo (tempo) y Navegador ---- */
 .tempo .tmrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}.tmrow button{min-height:44px;min-width:48px;font-size:15px}
 .tmv{display:flex;flex-direction:column;align-items:center;min-width:110px;padding:4px 10px;border-radius:12px;background:#0d070b;border:1px solid #000}.tmv b{font:700 34px/1 ui-monospace,monospace;color:#5dfc9d}.tmv small{font-size:10px;letter-spacing:.1em;color:var(--mut)}.tmv span{font-size:11.5px;color:var(--gold)}
@@ -821,7 +858,7 @@ html.st .panel{padding-bottom:72px}
 }
 @media(min-width:1100px) and (max-width:1319px){.logo{display:none}.fb{padding:2px 10px}}
 /* celular horizontal */
-html.land .studio{--kbh:clamp(60px,23dvh,96px);--bh:34px;--ch:28px;display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"tb tb" "wn pl" "wn main" "kb kb"}
+html.land .studio{--kbh:clamp(60px,23dvh,96px);--bh:34px;--ch:28px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"tb" "pl" "main" "kb"}
 html.land .tbx{grid-area:tb;display:flex;flex-direction:row;align-items:center;gap:6px;padding:4px 8px}
 html.land .tb1,html.land .tb2{flex-wrap:nowrap;gap:5px}
 html.land .tb2{flex:1 1 auto;justify-content:flex-end;min-width:0}
@@ -960,7 +997,7 @@ html.land .lcd.pos{display:none}
     <label class="pedsn">Ajuste<select id="pedsnap"><option value="0.5">⅛ compás</option><option value="1">1 tiempo</option><option value="2">½ compás</option><option value="4">1 compás</option></select></label>
     <button data-pa="zo" title="Alejar">−</button><button data-pa="zi" title="Acercar">+</button>
     <span class="grow"></span>
-    <button data-pa="add" title="Agregar un acorde al final (o doble clic en la rejilla)">+ Acorde</button><button data-pa="comp" title="Crear otra parte con el asistente">⚡ Nueva parte</button>
+    <button data-pa="add" title="Agregar un acorde al final (o doble clic en la rejilla)">+ Acorde</button><button data-pa="comp" title="Agregar otra parte al track">+ Nueva parte</button>
    </div>
    <p class="pedinfo" id="pedinfo"></p>
    <div class="pedsc"><div class="pedgrid" id="pedgrid"><div class="pedrul" id="pedrul"></div><div class="pedlane" id="pedlane"></div><div class="pedroll" id="pedroll"></div><div class="pedph" id="pedph"></div></div></div>
@@ -1228,10 +1265,7 @@ html.land .lcd.pos{display:none}
     <select id="antic"><option value="0">Ninguna</option><option value="1">Una semicorchea</option><option value="2">Una corchea</option></select></label>
   </div>
  </details>
- <div class="card">
-  <h2>Créditos</h2>
-  <p class="k">Sonidos sampleados: Fluid R3 GM SoundFont, de Frank Wen (licencia Creative Commons Attribution 3.0), en la versión del proyecto midi-js-soundfonts de Benjamin Gleitzman (MIT).</p>
- </div>
+ <!-- Sonidos: Fluid R3 GM SoundFont (Frank Wen, CC BY 3.0) vía midi-js-soundfonts (Benjamin Gleitzman, MIT). -->
 </section>
 
 <section class="wrap kbw">
@@ -1882,7 +1916,7 @@ function addChord(c){pushU();const i=S.sel>=0?S.sel+1:S.prog.length;S.prog.splic
  requestAnimationFrame(()=>$(`#tl [data-i="${i}"]`)?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}))}
 function preview(c){audio();A.ac.resume();const v=voice(c,(timeline().V[S.sel]||{}).up);const t=A.ac.currentTime+.02;
  v.up.forEach((n,i)=>play(S.compInst,n,t+i*.025,.7,A.keys)(t+1.6));if(S.bassInst==='syn')bassSyn(v.bass,t,1.6);else play(S.bassInst,v.bass,t,.8,A.bass)(t+1.6);paintKb(v)}
-function render(){save();renderSecs();if(S.tab==='exp')try{renderExp()}catch(err){console.error(err)}if(S.tab==='trk')try{renderPed()}catch(err){console.error(err)}
+function render(){save();renderSecs();if($('#whd'))try{wHead();renderFriend();if(!S.open)renderHome();dockRender()}catch(err){console.error(err)}if(S.tab==='exp')try{renderExp()}catch(err){console.error(err)}if(S.tab==='trk')try{renderPed()}catch(err){console.error(err)}
  $('#kt').value=S.key.t;$('#km').value=S.key.m;
  [...$('#kt').options].forEach((o,i)=>o.textContent=nn(i));
  $('#sty').value=S.style;$('#hands').checked=S.hands;
@@ -2056,8 +2090,8 @@ function renderSel(){const c=S.prog[S.sel];if(!c){$('#seledit').innerHTML='';ret
  <label class="inl">Dura<select data-a="dur">${DUR.map(([v,t])=>`<option value="${v}"${v===c.b?' selected':''}>${durName(v)}</option>`).join('')}${DUR.some(d=>d[0]===c.b)?'':`<option value="${c.b}" selected>${c.b} tiempos</option>`}</select></label>
  <button data-a="l" aria-label="Mover antes">◀</button><button data-a="r" aria-label="Mover después">▶</button><button data-a="p">Escuchar</button><button data-a="x">✕ Quitar</button>`}
 let nowCi=-1;function paintTl(ci){if(ci===nowCi)return;nowCi=ci;$$('#tl [data-i]').forEach(e=>e.classList.toggle('now',+e.dataset.i===ci))}
-function setTab(t){if(!['exp','trk','beat','prog','snd'].includes(t))t='exp';S.tab=t;save();$$('.wins button[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
- for(const k of ['exp','trk','beat','prog','snd'])$('#pv-'+k).hidden=k!==t;document.documentElement.classList.toggle('xm',t==='exp');if(t==='exp')xGen();if(t==='beat'){if(S.beat.L%BS())S.beat=beatEmpty(BS());renderRk()}renderTrk();if(t==='trk')try{renderPed()}catch(err){console.error(err)}if(t==='snd')renderPerf();if(t==='prog'){renderTpl();try{renderCpLib()}catch(err){console.error(err)}nvFilter()}if(t==='beat')renderTempo();paintKb()}
+function setTab(t){if(t==='snd'){openDlg('setdlg');try{renderPerf()}catch(err){}return}if(t==='beat'){openDlg('tmpdlg');renderTempo();return}if(t==='prog'){showDock(true);return}
+ if(t!=='exp')t='trk';S.tab=t;S.open=true;save();applyWork()}
 
 // tocar: panel
 const MH={rehar:'Tú tocas tus cambios básicos (una nota o una tríada: Do, Sol, La menor…) y suena la versión jazz según la progresión elegida: Sol pasa a Sol13, La menor a Lam9, Do a Domaj9. Con la mano izquierda (bajo la línea roja) basta una nota: suena el bajo y el acorde completo.',full:'Cualquier tecla toca el acorde completo de la progresión. Más grave o más agudo según dónde toques: tú pones el ritmo.',snap:'Cada nota se corrige a la nota del acorde más cercana. Para bajos y melodías que nunca desafinan.',scale:'Cada nota se corrige a la escala recomendada para el acorde. Para improvisar sin miedo.',free:'Tu teclado suena tal cual lo tocas. El asesor de arriba escucha tus acordes y te va sugiriendo qué viene después.'};
@@ -2506,7 +2540,7 @@ function renderExp(){const box=$('#pv-exp');if(!box||box.hidden&&S.tab!=='exp')r
  $('#cpideas').innerHTML=(c.ideas||[]).map((q,j)=>{q.key=cpKey();const m=MO.MOLDS.find(x=>x.id===(q.meta.molds||[])[0])||{};const k=CPKIND[m.kind==='doc'?'doc':m.kind==='guia'?'guia':'motor'];
   const vs=q.meta.verse;return `<button class="cpid${p&&JSON.stringify(p.chords.map(x=>x.d+x.q))===JSON.stringify(q.chords.map(x=>x.d+x.q))?' on':''}" data-j="${j}"><span class="cpidt"><span class="cpidk" style="--c:${vs?'#ff8f6b':k[1]}">${vs?'Tu verso':k[0]}</span>${j===c.rec?'<span class="cprec">★ Te la recomiendo</span>':''}</span><b>${esc(vs?'Tu verso con un cambio ('+q.meta.vnote+')':m.n||'Idea')}</b><span class="cpidc">${q.chords.map(x=>esc(cpName(x,q))).join(' · ')}</span><small>${esc(q.mood||'')}${q.meta.tx.length?' · + '+q.meta.tx.map(t=>GE.TX[t].n.toLowerCase()).join(', '):''}</small></button>`}).join('')||'';
  renderCoach();const emp=$('#cpempty');emp.hidden=true;$('#cpwork').hidden=!p;if(!p){renderCpLib();return}
- $('#cpuse').innerHTML='➕ Agregar al Pattern <small>como '+esc(SE.SECS[cpStep()].n)+'</small>';
+ $('#cpuse').innerHTML='✔ Usar en «'+esc(sec()?secName(sec()):'')+'»';
  if(c.sel>=p.chords.length)c.sel=p.chords.length-1;
  // cabecera
  $('#cpname').value=c.name||'';const v=p.valid||GE.validate(p,null);
@@ -2537,7 +2571,7 @@ function renderExp(){const box=$('#pv-exp');if(!box||box.hidden&&S.tab!=='exp')r
   <div><h4>Para componer encima</h4><p>Escala base: ${esc(EX.scaleTip({...p,genre:c.genre},L))}. ${esc(EX.STIP[c.genre]||'')}</p></div>
   <div><h4>Ritmos que le vienen</h4><p class="cprks">${ks.slice(0,4).map(k=>`<button data-rk="${k}"${c.rk===k?' aria-pressed="true"':''}>${esc(PAT[k].n)}</button>`).join('')||'—'}</p></div>`;
  renderCpLib()}
-function renderCpLib(){const box=$('#cplib');if(!box||!LB)return;const c=CPS(),q=c.lq||'',f=c.lf||'';
+function renderCpLib(){const box=$('#cpmolds');if(!box||!LB)return;const c=CPS(),q=c.lq||'',f=c.lf||'';
  const L=LB.search(q,{fav:f==='fav'}),st=LB.stats(),sug=LB.suggest(3);
  const top=Object.entries(st.tech).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>`${esc(k.startsWith('tx:')?GE.TX[k.slice(3)]?.n||k:k)} (${n})`).join(', ');
  $('#cplist').innerHTML=L.length?L.map(it=>`<div class="cpli${it.id===c.libId?' on':''}" data-id="${it.id}"><button class="cpfav" data-x="fav" title="Favorito">${it.fav?'★':'☆'}</button><div class="cplt"><b>${esc(it.name)}</b><span>${esc(it.chords.slice(0,6).map(x=>{try{return TH.chordName(x,it.key,cpL())}catch(e){return '?'}}).join(' · '))}${it.chords.length>6?' …':''}</span><small>${esc(MO.GEN[it.genre]||'')} · ${esc(it.mood||'')}${(it.tags||[]).length?' · #'+it.tags.map(esc).join(' #'):''}${it.notes?' · 📝':''}${(it.hist||[]).length?' · '+it.hist.length+' cambios':''}</small></div><div class="cplb"><button data-x="open" class="pri">Abrir</button><button data-x="tag" title="Etiquetas">#</button><button data-x="note" title="Notas">📝</button><button data-x="del" title="Borrar">✕</button></div></div>`).join(''):`<p class="cpmeta">${st.total?'Nada coincide con la búsqueda.':'Aún no guardas progresiones. Toca 💾 Guardar en una idea que te guste.'}</p>`;
@@ -2564,7 +2598,7 @@ function cpClick(e){const b=e.target.closest('button,.cpc');if(!b)return;const c
  if(b.id==='cpplay'){cpPlay(0);return}
  if(b.id==='cpundo'){if(!CPU.length){toast('Nada que deshacer');return}p.chords=JSON.parse(CPU.pop());cpTouch();return}
  if(b.id==='cptd'||b.id==='cptu'){if(CPP.on)cpStop();$('#kt').value=(S.key.t+(b.id==='cptu'?1:11))%12;$('#kt').dispatchEvent(new Event('change'));toast('Transportado a '+nn(S.key.t));return}
- if(b.id==='cpsave'){cpSaveLib();return}if(b.id==='cpmidi'){cpExportMidi();return}if(b.id==='cpuse'){cpDlg();return}
+ if(b.id==='cpsave'){cpSaveLib();return}if(b.id==='cpmidi'){cpExportMidi();return}if(b.id==='cpuse'){cpUseHere();return}
  if(b.id==='cpadd'){cpPush();const l=p.chords[p.chords.length-1];p.chords.push({d:l?l.d:'I',q:l?l.q:'maj7',b:4,src:{k:'usuario'}});c.sel=p.chords.length-1;cpTouch();return}
  if(b.classList.contains('cpc')){const i=+b.dataset.i;c.sel=i;save();renderExp();cpHear([p.chords[i]],2);return}
  if(b.closest('#cpinv')){cpSet(c.sel,{inv:+b.dataset.v,pb:null});return}
@@ -2610,7 +2644,7 @@ function renderCoach(){const c=CPS(),k=cpStep(),s=SE.SECS[k],L=cpL(),parts=cpPar
  else if(!p){h=`<p>${parts.length?esc(s.ask):'<b>¡Hola! Vamos a componer juntos.</b> '+esc(s.ask)}</p><p class="cptip">💡 ${esc(s.tip)}</p>`+(prev?`<p class="cpk2">Viene después de <b>${esc(prev.name)}</b>, que termina en ${esc(cpName(prev.ch,{key:cpKey()}))}.</p>`:'')+`<p class="cpk2">Cuando estés listo, toca <b>⚡ Generar ideas</b>.</p>`}
  else{const j=c.rec,q=c.ideas&&c.ideas[j],why=q?SE.verdict(q,k,L):'';
   const link=prev?SE.connect(prev.ch,p.chords[0],p.key,L,prev.name):'';
-  h=`<p>${q?`Te dejo ${c.ideas.length} ideas para ${esc(s.n.toLowerCase())}. Te recomiendo la marcada con ★: ${esc(why)}`:'Esta es tu idea.'}</p>${link?`<p>🔗 ${esc(link)}</p>`:''}<p class="cpk2">Escúchala, toca un acorde para ver por qué va ahí o cámbialo. Cuando te guste: <b>➕ Agregar al Pattern</b>.</p>`}
+  h=`<p>${q?`Te dejo ${c.ideas.length} ideas para ${esc(s.n.toLowerCase())}. Te recomiendo la marcada con ★: ${esc(why)}`:'Esta es tu idea.'}</p>${link?`<p>🔗 ${esc(link)}</p>`:''}<p class="cpk2">Escúchala, toca un acorde para ver por qué va ahí o cámbialo. Cuando te guste: <b>✔ Usar en esta parte</b>.</p>`}
  $('#cpcoach').innerHTML=`<div class="cpav" aria-hidden="true">🎹</div><div class="cpmsg"><small>${esc(s.n.toUpperCase())} · ${esc(s.role)}</small>${h}</div>`}
 function cpDlg(){const p=cpProg();if(!p)return;const k=cpStep(),n=1+S.secs.filter(x=>x.k===k&&x.prog.length).length,d=$('#cpdlg');
  $('#cpdn').value=CPS().name||(SE.SECS[k].n+(n>1?' '+n:''));$('#cpdk').innerHTML=CPSTEPS.map(x=>`<option value="${x}">${esc(SE.SECS[x].n)}</option>`).join('');$('#cpdk').value=k;
@@ -2701,7 +2735,7 @@ $('#pedbar').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)re
  if(a==='all'){PE.sel=x.prog.map((_,i)=>i);return renderPed()}
  if(a==='newp'){addSec('B');PE.si=-1;return}
  if(a==='ren'){renamePart(x);return render()}
- if(a==='comp'){setTab('exp');$('#panel').scrollTop=0}};
+ if(a==='comp'){newPartDlg(SE.next(cpDone()))}};
 $('#pedbar').onchange=e=>{const t=e.target;if(t.id==='pedpart'){S.cur=+t.value;S.sel=-1;PE.si=-1;const k=S.song.indexOf(peX().t);if(k>=0)S.tsel=k;render()}
  if(t.id==='pedreps'){peX().reps=+t.value;render()}if(t.id==='pedsnap'){PE.snap=+t.value;renderPed()}};
 $('#pedins').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=PE.sel[0],c=peX().prog[i];if(!c)return;
@@ -3051,7 +3085,7 @@ function trkPlayhead(){const ph=$('#tph');if(!ph)return;if(!P||!A){if(ph.style.d
  const sc=$('#tscroll');if(!TD&&Date.now()-trkTouch>2500&&(x<sc.scrollLeft+10||x>sc.scrollLeft+sc.clientWidth-30))sc.scrollLeft=x-40}
 // toques en la pista
 $('#tin').onclick=e=>{if(trkDragged)return;const b=e.target.closest('button');
- if(b&&b.id==='tadd'){setTab('exp');$('#panel').scrollTop=0;return}
+ if(b&&b.id==='tadd'){newPartDlg(SE.next(cpDone()));return}
  if(b&&b.classList.contains('tcc')){const si=+b.dataset.s;S.cur=si;live=null;if(b.dataset.add){S.sel=-1;S.ttpl=false;render();return}
   S.sel=+b.dataset.j;S.pi=S.sel;preview(S.prog[S.sel]);render();return}
  const sg=e.target.closest('.tseg');if(sg){const i=+sg.dataset.i,si=S.secs.findIndex(x=>x.t===S.song[i]);if(si<0)return;S.tsel=i;S.cur=si;S.sel=S.prog.length-1;S.pi=0;live=null;S.ttpl=false;render()}};
@@ -3209,42 +3243,125 @@ $('#tempocard').addEventListener('click',e=>{const b=e.target.closest('button');
  if(b.closest('#tma')){S.acc=b.dataset.v;$('#acc').value=S.acc;save();renderTempo();toast(b.textContent.trim())}});
 $('#tmr').addEventListener('input',e=>{setBpm(+e.target.value);$('#tmbpm').textContent=S.bpm;$('#tmname').textContent=TMN.find(x=>S.bpm<x[0])[1]});
 $('#tmclk').onchange=e=>{S.click=e.target.checked;$('#clk').checked=S.click;save()};
-addEventListener('keydown',e=>{if(S.tab!=='beat'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;if(e.key.toLowerCase()==='t'){e.preventDefault();tapTempo()}});
-// ---------- NAVEGADOR: todo lo que sabe la app, con búsqueda y categorías (como el Browser de FL Studio)
-const NVC=[['all','Todo','📁'],['ideas','Mis ideas','⭐'],['molds','Moldes','🧩'],['prog','Progresiones','🎼'],['key','Campo armónico','🎹'],['jazz','Escuela de jazz','🎷']];
-(()=>{const wrap=$('#t-prog > .wrap');if(!wrap)return;
- const nav=document.createElement('div');nav.className='card nvbar';nav.id='nvbar';
- nav.innerHTML=`<div class="nvtop"><h2>Navegador</h2><input id="nvq" type="search" placeholder="Buscar en todo: «ii-V», «gospel», «Rem9», «coro», «tritono»…" aria-label="Buscar en el navegador"><button id="nvx" aria-label="Borrar búsqueda" hidden>✕</button></div><div class="nvc" id="nvc" role="group" aria-label="Categorías"></div><p class="k nvres" id="nvres"></p>`;
- wrap.prepend(nav);
- // Mis ideas y Moldes salen de Componer y vienen aquí
- const lib=$('#cplib'),ideas=document.createElement('div'),molds=document.createElement('div');ideas.className='card nvsec';molds.className='card nvsec';
- ideas.dataset.nv='ideas';molds.dataset.nv='molds';ideas.id='nvideas';molds.id='nvmolds';
+addEventListener('keydown',e=>{if($('#tmpdlg').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;if(e.key.toLowerCase()==='t'){e.preventDefault();tapTempo()}});
+// ---------- UNA SOLA PANTALLA, como un programa de edición:
+//   arriba el transporte · el TRACK con las partes (siempre a la vista) · a la izquierda el NAVEGADOR por carpetas
+//   · a la derecha la parte abierta (✏ Acordes o ⚡ Ideas) · abajo el piano. Tempo y Ajustes se abren en ventanitas.
+const FOLD=[['acordes','🎹','Acordes y campo armónico'],['prog','🎼','Progresiones'],['molds','🧩','Moldes'],['ideas','⭐','Mis ideas'],['rit','🥁','Ritmos de fondo'],['jazz','🎷','Escuela de jazz']];
+function mkDlg(id,title,nodes){const d=document.createElement('div');d.className='mdlg';d.id=id;d.hidden=true;
+ d.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mhd"><b>${title}</b><span class="grow"></span><button data-mx aria-label="Cerrar">✕</button></div><div class="mbd"></div></div>`;
+ d.querySelector('.mbd').append(...nodes.filter(Boolean));d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-mx]'))d.hidden=true});$('#studio').appendChild(d);return d}
+const openDlg=id=>{$$('.mdlg').forEach(d=>d.hidden=d.id!==id)};
+(()=>{const panel=$('#panel'),wrap=$('#t-prog > .wrap');
+ // Mis ideas y Moldes (antes en Componer)
+ const lib=$('#cplib'),ideas=document.createElement('div'),molds=document.createElement('div');ideas.id='nvideas';molds.id='nvmolds';
  const kids=[...lib.children],mi=kids.findIndex(k=>k.tagName==='H3'&&/Moldes/.test(k.textContent));
- kids.forEach((k,i)=>(i<mi?ideas:molds).appendChild(k));
- ideas.querySelector('h3').outerHTML='<h2>⭐ Mis ideas</h2>';molds.querySelector('h3').outerHTML='<h2>🧩 Moldes</h2><p class="k">Progresiones-modelo sacadas de tus documentos (libro y guía) y del motor. Toca una para abrirla en Componer, ya en tu tonalidad.</p>';
- ideas.insertAdjacentHTML('beforeend','<p class="k">Aquí queda todo lo que guardas con 💾 en Componer. Toca «Abrir» para seguir trabajándola.</p>');
- lib.id='cplib-old';lib.hidden=true;const box=document.createElement('section');box.id='cplib';box.className='nvlib';box.append(ideas,molds);
- nav.after(box);
- $('#kp').dataset.nv='key';$('.jschool').dataset.nv='jazz';
- const pg=document.createElement('div');pg.className='nvsec nvprog';pg.dataset.nv='prog';$('.sgh').before(pg);pg.append($('.sgh'),$('.cg'));
- const order=['ideas','molds','prog','key','jazz'];order.forEach(k=>{const el=$(`[data-nv="${k}"]`);if(el)wrap.appendChild(el)});
- wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#nvideas,#nvmolds'))return;const goC=b.dataset.mold||b.dataset.x==='open';cpClick(e);if(goC){setTab('exp');$('#panel').scrollTop=0}});
- wrap.addEventListener('change',e=>{if(e.target.id==='cplq'){CPS().lq=e.target.value;renderCpLib()}});
- const mo=new MutationObserver(()=>{if(!nvBusy)nvFilter()});['#cplist','#cpmolds','#tpls','#jsch'].forEach(s=>{const el=$(s);if(el)mo.observe(el,{childList:true})});
+ kids.forEach((k,i)=>(i<mi?ideas:molds).appendChild(k));ideas.querySelector('h3').remove();
+ molds.querySelector('h3').outerHTML='<p class="k">Progresiones-modelo de tus documentos (libro y guía) y del motor. «Usar» la abre en ⚡ Ideas de la parte abierta, ya en tu tonalidad.</p>';
+ ideas.insertAdjacentHTML('beforeend','<p class="k">Lo que guardas con 💾 en ⚡ Ideas. «Abrir» la lleva a la parte abierta.</p>');
+ lib.id='cplib-old';lib.hidden=true;
+ const pg=document.createElement('div');pg.id='nvprog';pg.append($('.sgh'),$('.cg'));
+ // el navegador
+ const dock=document.createElement('aside');dock.className='dock';dock.id='dock';dock.setAttribute('aria-label','Navegador');
+ dock.innerHTML=`<div class="dkh"><b>📁 Navegador</b><span class="grow"></span><button id="dkx" aria-label="Cerrar el navegador">✕</button></div>
+  <div class="dks"><input id="nvq" type="search" placeholder="Buscar: «Rem9», «ii-V», «gospel», «tritono»…" aria-label="Buscar en el navegador"><button id="nvx" aria-label="Borrar búsqueda" hidden>✕</button></div><p class="k nvres" id="nvres"></p>
+  <div class="dkf">${FOLD.map(([k,i,n])=>`<details class="fold" data-f="${k}"><summary><span class="fi">${i}</span><b>${n}</b><i class="fc"></i></summary><div class="fbd"></div></details>`).join('')}</div>`;
+ const put=(k,...els)=>{const b=dock.querySelector(`[data-f="${k}"] .fbd`);els.forEach(el=>el&&b.appendChild(el))};
+ put('acordes',$('#kp'));put('prog',pg);put('molds',molds);put('ideas',ideas);put('rit',$('#pv-beat .rkhd'),$('#rkbank'));put('jazz',$('.jschool'));
+ // la zona de trabajo: la parte abierta
+ const work=document.createElement('section');work.className='work';work.id='work';
+ work.innerHTML=`<div class="whd" id="whd" hidden><span class="tg" id="whdt"></span><b id="whdn"></b><span class="k" id="whdi"></span><span class="grow"></span>
+  <div class="seg" id="wmode" role="group" aria-label="Modo"><button data-v="trk">✏ Acordes</button><button data-v="exp">⚡ Ideas</button></div><button id="wclose" title="Cerrar la parte y volver a la canción">✕ Cerrar</button></div>
+  <div class="pfr" id="pfr" hidden></div><div class="pv" id="pv-home" hidden></div>`;
+ [...panel.children].forEach(c=>work.appendChild(c));panel.append(dock,work);
+ // tempo y ajustes en ventanitas
+ mkDlg('tmpdlg','🥁 Tempo',[$('#tempocard')]);
+ const sg=$('#setgrid');[...sg.children].forEach(c=>{const h=c.querySelector('h2,summary');if(h&&/Créditos/.test(h.textContent))c.remove()});mkDlg('setdlg','⚙ Ajustes',[sg]);
+ // botones nuevos del transporte y del track
+ const tt=document.createElement('button');tt.className='tp ttempo';tt.id='ttempo';tt.title='Tempo, compás y metrónomo';tt.innerHTML='🥁<span> Tempo</span>';$('#tmeter').closest('label').after(tt);
+ const ts=document.createElement('button');ts.className='tp';ts.id='tset';ts.title='Ajustes';ts.setAttribute('aria-label','Ajustes');ts.textContent='⚙';$('#slot-midi').before(ts);
+ const db=document.createElement('button');db.className='dockb';db.id='dockb';db.innerHTML='📁<span> Navegador</span>';db.title='Mostrar u ocultar el navegador';$('.plh .ttl').after(db);
+ const kb=document.createElement('button');kb.className='dockb';kb.id='kbb';kb.innerHTML='🎹<span> Piano</span>';kb.title='Mostrar u ocultar el piano de abajo';db.after(kb);
+ // en el navegador: Mis ideas y Moldes usan las acciones de ⚡ Ideas
+ dock.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#nvideas,#nvmolds'))return;const goC=b.dataset.mold||b.dataset.x==='open';cpClick(e);if(goC){setTab('exp');dockMobileClose()}});
+ dock.addEventListener('change',e=>{if(e.target.id==='cplq'){CPS().lq=e.target.value;renderCpLib()}});
+ // si un acorde o una progresión del navegador llega a la parte, la parte se abre
+ let len0=0;dock.addEventListener('click',()=>{len0=(sec()&&sec().prog.length)||0},true);
+ dock.addEventListener('click',()=>setTimeout(()=>{const x=sec();if(x&&x.prog.length!==len0&&!S.open){S.open=true;S.tab='trk';applyWork()}else if(x&&x.prog.length!==len0)renderFriend()},0));
+ dock.addEventListener('toggle',e=>{const f=e.target.closest&&e.target.closest('.fold');if(!f||nvBusy)return;S.fo=S.fo||{};S.fo[f.dataset.f]=f.open;save();if(f.open)dockRender(true)},true);
+ const mo=new MutationObserver(()=>{if(!nvBusy)nvFilter()});['#cplist','#cpmolds','#tpls','#jsch','#rkl','#kfield'].forEach(s=>{const el=$(s);if(el)mo.observe(el,{childList:true})});
 })();
-let nvBusy=false;
+let nvBusy=false,DSIG='';
+function dockRender(force){const g=[S.key.t,S.key.m,S.tf,S.tmo,S.rhy&&S.rhy.k,mtr(),S.style,CPS().mode,CPS().mk,CPS().lf,CPS().lq].join('|');if(!force&&g===DSIG)return;DSIG=g;try{renderTpl()}catch(err){console.error(err)}try{renderCpLib()}catch(err){console.error(err)}try{renderRk()}catch(err){console.error(err)}try{renderSchool()}catch(err){}nvFilter()}
 const nvNorm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/–|—/g,'-');
-function nvFilter(){const nav=$('#nvbar');if(!nav)return;nvBusy=true;const cat=S.nvc||'all',q=nvNorm(S.nvq||'').trim(),words=q.split(/\s+/).filter(Boolean);
+function nvFilter(){if(!$('#dock'))return;nvBusy=true;const q=nvNorm(S.nvq||'').trim(),words=q.split(/\s+/).filter(Boolean),fo=S.fo||{acordes:true};
  const ok=el=>{const t=nvNorm(el.textContent);return words.every(w=>t.includes(w))};
- const items={ideas:'#cplist .cpli',molds:'#cpmolds .cpmo',prog:'#tpls .tp',jazz:'#jsch .jsc',key:'#kfield > *'},cnt={};
+ const items={acordes:'#kfield > *',prog:'#tpls .tp',molds:'#cpmolds .cpmo',ideas:'#cplist .cpli',rit:'#rkl .rkc',jazz:'#jsch .jsc'},cnt={};
  for(const [k,sel] of Object.entries(items)){let n=0;$$(sel).forEach(el=>{const m=!words.length||ok(el);el.classList.toggle('nvhide',!m);if(m)n++;if(k==='jazz'&&words.length&&m)el.open=true});cnt[k]=n}
- $$('[data-nv]').forEach(el=>{const k=el.dataset.nv;el.hidden=!(cat==='all'||cat===k)||(words.length>0&&!cnt[k])});
- $('#nvc').innerHTML=NVC.map(([k,n,i])=>`<button data-c="${k}" aria-pressed="${k===cat}">${i} ${n}${words.length&&k!=='all'?` <i>${cnt[k]||0}</i>`:''}</button>`).join('');
+ $$('#dock .fold').forEach(f=>{const k=f.dataset.f,n=cnt[k]||0;f.hidden=words.length>0&&!n;f.open=words.length?n>0:!!fo[k];f.querySelector('.fc').textContent=words.length?n:''});
  const tot=Object.values(cnt).reduce((a,b)=>a+b,0);$('#nvres').textContent=words.length?(tot?`${tot} resultados para «${S.nvq.trim()}»`:`Nada para «${S.nvq.trim()}». Prueba con otra palabra (p. ej. «menor», «blues», «dominante»).`):'';
  $('#nvx').hidden=!words.length;if($('#nvq').value!==(S.nvq||''))$('#nvq').value=S.nvq||'';setTimeout(()=>nvBusy=false,0)}
 $('#nvq').addEventListener('input',e=>{S.nvq=e.target.value;nvFilter()});
 $('#nvx').onclick=()=>{S.nvq='';nvFilter();$('#nvq').focus()};
-$('#nvc').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.nvc=b.dataset.c;save();nvFilter();$('#panel').scrollTop=0};
+// navegador visible / oculto (en el celular se abre encima)
+const isNarrow=()=>innerWidth<900;
+function applyDock(){const de=document.documentElement;de.classList.toggle('nodock',!isNarrow()&&S.dock===false);de.classList.toggle('dockm',isNarrow()&&!!DOCKM);$('#dockb').setAttribute('aria-pressed',isNarrow()?!!DOCKM:S.dock!==false)}
+let DOCKM=false;function dockMobileClose(){if(DOCKM){DOCKM=false;applyDock()}}
+function showDock(on){if(isNarrow())DOCKM=on;else{S.dock=on;save()}applyDock();if(on){try{renderTpl();renderCpLib()}catch(err){}nvFilter()}}
+function applyKb(){const on=S.kbv!=null?S.kbv:innerWidth>=600&&innerHeight>=500;document.documentElement.classList.toggle('nokb',!on);$('#kbb').setAttribute('aria-pressed',on)}
+$('#kbb').onclick=()=>{S.kbv=document.documentElement.classList.contains('nokb');save();applyKb()};
+$('#dockb').onclick=()=>showDock(isNarrow()?!DOCKM:S.dock===false);$('#dkx').onclick=()=>showDock(false);addEventListener('resize',applyDock);
+$('#ttempo').onclick=()=>{openDlg('tmpdlg');renderTempo()};$('#tset').onclick=()=>{openDlg('setdlg');try{renderPerf()}catch(err){}};
+// ---------- la parte abierta
+function applyWork(){const x=sec(),open=!!S.open&&!!x,t=S.tab==='exp'?'exp':'trk';
+ for(const k of ['exp','trk','beat','prog','snd'])$('#pv-'+k).hidden=!(open&&k===t);$('#pv-home').hidden=open;$('#whd').hidden=!open;
+ document.documentElement.classList.toggle('xm',open&&t==='exp');
+ wHead();
+ if(open&&t==='exp'){cpSync();xGen()}renderTrk();if(open&&t==='trk')try{renderPed()}catch(err){console.error(err)}if(!open)renderHome();renderFriend();paintKb()}
+function wHead(){const x=sec(),t=S.tab==='exp'?'exp':'trk';if(!S.open||!x)return;$('#whdt').textContent=x.t;$('#whdt').style.setProperty('--c',tcol(x.k));$('#whdn').textContent=secName(x);$('#whdi').textContent=x.prog.length?nAc(x.prog.length)+' · '+secBars(x)+' compases':'vacía';
+ $$('#wmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===t))}
+function cpSync(){const c=CPS(),k=sec()&&sec().k;if(!k||!SE.SECS[k])return;c.added=null;if(c.step!==k){c.step=k;c.pstep=k;c.bars=SE.SECS[k].bars;c.res=SE.SECS[k].res}}
+$('#wmode').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.v)};
+$('#wclose').onclick=()=>{S.open=false;save();applyWork()};
+// el amigo al lado: qué hace esta parte, cómo se une con la anterior y qué sigue
+function prevPart(x){const i=S.song.indexOf(x.t);for(let j=i-1;j>=0;j--){const y=S.secs.find(z=>z.t===S.song[j]);if(y&&y.prog.length)return y}return null}
+function renderFriend(){const el=$('#pfr');if(!el)return;const x=sec();if(!S.open||!x||S.tab==='exp'||!SE.SECS[x.k]){el.hidden=true;return}
+ const s=SE.SECS[x.k],L=cpL(),nx=SE.next(cpDone());let h='';
+ if(!x.prog.length)h=`<p><b>«${esc(secName(x))}» está vacía.</b> ${esc(s.role.replace(/\.$/,''))}. Suele tener ${s.bars} compases.</p><p class="cptip">💡 ${esc(s.tip)}</p><div class="cpca"><button class="pri" data-fr="ideas">⚡ Pedir ideas para ${esc(s.n.toLowerCase())}</button><button data-fr="dock">🎹 Elegir acordes en el Navegador</button></div>`;
+ else{const pv=prevPart(x);let link='';try{if(pv)link=SE.connect(appToDeg(pv.prog[pv.prog.length-1],cpKey()),appToDeg(x.prog[0],cpKey()),cpKey(),L,secName(pv))}catch(err){}
+  const bars=secBars(x),fit=bars<s.bars?` Suele tener ${s.bars} compases y lleva ${bars}: puedes alargar acordes o pedir más ideas.`:'';
+  h=`<p><b>${esc(s.n)}:</b> ${esc(s.role.replace(/\.$/,''))}.${esc(fit)}</p>${link?`<p>🔗 ${esc(link)}</p>`:''}<div class="cpca"><button data-fr="ideas">⚡ Otras ideas</button><button class="pri" data-fr="next" data-k="${nx}">+ Agregar ${esc(SE.SECS[nx].n.toLowerCase())}</button></div>`}
+ el.innerHTML=`<div class="cpav" aria-hidden="true">🎹</div><div class="cpmsg">${h}</div>`;el.hidden=false}
+$('#pfr').onclick=e=>{const b=e.target.closest('[data-fr]');if(!b)return;const a=b.dataset.fr;if(a==='ideas')setTab('exp');if(a==='dock'){S.fo=S.fo||{};S.fo.acordes=true;showDock(true)}if(a==='next')newPartDlg(b.dataset.k)};
+// la canción cuando no hay parte abierta
+function renderHome(){const el=$('#pv-home');if(!el)return;const parts=S.song.map(t=>S.secs.find(x=>x.t===t)).filter(Boolean),done=cpParts(),nx=SE.next(done.map(x=>x.k)),s=SE.SECS[nx];
+ const msg=!done.length?`<b>¡Hola! Armemos tu canción en el track.</b> Para empezar, hagamos la <b>introducción</b>: agrégala y te ayudo con los acordes.`:`Tu canción tiene ${done.length} parte${done.length>1?'s':''} (${done.reduce((a,x)=>a+secBars(x),0)} compases). Toca una parte en el track para abrirla, o sigue con <b>${esc(s.n.toLowerCase())}</b>: ${esc(s.role.toLowerCase().replace(/\.$/,''))}.`;
+ el.innerHTML=`<div class="home"><div class="pfr"><div class="cpav" aria-hidden="true">🎹</div><div class="cpmsg"><p>${msg}</p><div class="cpca"><button class="pri" data-np="${nx}">+ Agregar ${esc(s.n.toLowerCase())}</button></div></div></div>
+  <h3>Agregar otra parte al track</h3><div class="hkinds">${['I','B','PC','C','P','S','F'].map(k=>`<button data-np="${k}" style="--c:${tcol(k)}"><b>${esc(SE.SECS[k].n)}</b><small>${esc(SE.SECS[k].role)}</small></button>`).join('')}</div>
+  ${parts.some(x=>x.prog.length)?`<h3>Partes de tu canción</h3><div class="hparts">${parts.map((x,i)=>`<button data-op="${i}" style="--c:${tcol(x.k)}"><span class="tg">${esc(x.t)}</span><b>${esc(secName(x))}</b><small>${x.prog.length?esc(x.prog.slice(0,8).map(c=>cname(c)).join(' · '))+(x.prog.length>8?' …':''):'vacía'}</small></button>`).join('')}</div>`:''}</div>`}
+$('#work').addEventListener('click',e=>{const b=e.target.closest('[data-np],[data-op]');if(!b||!b.closest('#pv-home'))return;if(b.dataset.np)return newPartDlg(b.dataset.np);
+ const i=+b.dataset.op,si=S.secs.findIndex(x=>x.t===S.song[i]);if(si<0)return;S.tsel=i;S.cur=si;S.sel=S.prog.length-1;S.open=true;S.tab='trk';save();applyWork();render()});
+// nueva parte: tipo y nombre
+mkDlg('npdlg','Nueva parte en el track',[(()=>{const f=document.createElement('div');f.className='npf';
+ f.innerHTML=`<label class="xf"><span>Tipo de parte</span><select id="npk">${['I','B','PC','C','P','S','F'].map(k=>`<option value="${k}">${esc(SE.SECS[k].n)}</option>`).join('')}</select></label>
+ <label class="xf"><span>¿Cómo se llama?</span><input id="npn" maxlength="40" autocomplete="off"></label><p class="k" id="npi"></p>
+ <div class="cpbar"><span class="grow"></span><button data-mx>Cancelar</button><button class="pri" id="npok">Agregar al track</button></div>`;return f})()]);
+function npName(k){const n=1+S.secs.filter(x=>x.k===k&&(x.prog.length||S.song.length>1)).length;return SE.SECS[k].n+(n>1?' '+n:'')}
+function newPartDlg(k){k=SE.SECS[k]?k:'B';$('#npk').value=k;$('#npn').value=npName(k);$('#npi').textContent=SE.SECS[k].role+'. Suele tener '+SE.SECS[k].bars+' compases.';openDlg('npdlg');setTimeout(()=>{$('#npn').focus();$('#npn').select()},30)}
+$('#npk').onchange=e=>{const k=e.target.value;$('#npn').value=npName(k);$('#npi').textContent=SE.SECS[k].role+'. Suele tener '+SE.SECS[k].bars+' compases.'};
+$('#npn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#npok').click()}};
+$('#npok').onclick=()=>{$('#npdlg').hidden=true;addPart($('#npk').value,$('#npn').value)};
+function addPart(k,name){if(P)stop();pushU();let x;
+ if(S.secs.length===1&&!S.secs[0].prog.length&&S.song.length<=1){x=S.secs[0];x.k=k;x.t=k+'1';x.reps=1;delete x.n;S.song=[x.t]}
+ else{const n=1+Math.max(0,...S.secs.filter(y=>y.k===k).map(y=>+tnum(y)||0));x={t:k+n,k,prog:[],reps:1};S.secs.push(x);S.song.push(x.t)}
+ const nm=(name||'').trim().slice(0,40);if(nm&&nm!==(TN[k]||k)+' '+tnum(x))x.n=nm;
+ S.cur=S.secs.indexOf(x);S.sel=-1;S.tsel=S.song.indexOf(x.t);live=null;S.open=true;S.tab='trk';save();applyWork();render();toast('Agregada al track: '+secName(x))}
+// usar la idea de ⚡ Ideas en la parte abierta
+function cpUseHere(){const p=cpProg(),x=sec();if(!p||!x)return;if(P)stop();cpStop();pushU();x.prog=p.chords.map(ch=>TH.toApp(ch,p.key));S.sel=0;S.pi=0;live=null;
+ if(!S.rhy&&PAT[S.pat])S.rhy={k:S.pat,v:'base',n:PAT[S.pat].n};const c=CPS();c.base=false;c.prog=null;c.ideas=[];c.name='';c.libId=null;
+ S.open=true;S.tab='trk';save();applyWork();render();toast('Listo: «'+secName(x)+'» tiene '+nAc(x.prog.length))}
+// al tocar una parte del track, se abre
+$('#tin').addEventListener('click',e=>{if(trkDragged)return;if(e.target.closest('#tadd'))return;if(e.target.closest('.tseg,.tcc')&&!S.open){S.open=true;if(S.tab!=='exp')S.tab='trk';save();applyWork()}else if(e.target.closest('.tseg,.tcc'))applyWork()});
 // ---------- RITMO: banco de ritmos + editor de pasos (como el Channel Rack)
 const BROWS=[['kick','Bombo','#ff6b4a'],['snare','Caja','#f3c14b'],['rim','Aro','#e8a54b'],['tom1','Tom agudo','#ffb36b'],['tom2','Tom grave','#d98a4a'],['hat','Hi-hat','#3fc1b0'],['ohat','Hi-hat abierto','#6fd8c8'],['ride','Ride','#5fb3d9'],['crash','Platillo','#9fc7ff'],['shaker','Shaker','#8fd17a'],['bell','Cencerro','#c58bff'],['clave','Clave','#f08bb8'],['congaH','Quinto','#ff9a7a'],['congaL','Tumba','#d9775a']];
 const BIDS=BROWS.map(r=>r[0]);
@@ -3471,7 +3588,7 @@ function studioTick(){let s='1:1';
   s=(Math.floor(b/4)+1)+':'+(Math.floor((b%4)/4*BS()/PULSE())+1)}
  if(s!==posK){posK=s;$('#tpos').textContent=s}
  const on=!!P;if($('#tplay').classList.contains('on')!==on){$('#tplay').classList.toggle('on',on);$('#tplay').textContent=on?'❚❚':'▶'}}
-buildKb();fillSplit();syncCtl();setInst(S.inst);setGuide(S.guide!==false);setTab(S.tab||'trk');render();midi();
+buildKb();fillSplit();syncCtl();setInst(S.inst);setGuide(S.guide!==false);if(!['exp','trk'].includes(S.tab))S.tab='trk';if(S.open==null)S.open=S.secs.some(x=>x.prog.length);applyDock();applyKb();applyWork();dockRender(true);render();midi();
 requestAnimationFrame(()=>{const w=$('.kbw');if(w.scrollWidth>w.clientWidth)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2});
 [S.liveInst,S.compInst,S.bassInst].forEach(loadInst);
 requestAnimationFrame(raf);
